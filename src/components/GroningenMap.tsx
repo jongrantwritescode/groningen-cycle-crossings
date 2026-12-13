@@ -34,7 +34,7 @@ export type MapPin = {
   label?: string;
 };
 
-const pinScale = { step: 17, big: 8, small: 3 } as const;
+const pinScale = { step: 17, big: 8, small: 3.75 } as const;
 const pinOutline = { step: 4, big: 2.5, small: 1 } as const;
 
 let mapsLoader: Promise<void> | null = null;
