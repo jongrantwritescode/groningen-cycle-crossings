@@ -67,6 +67,21 @@ export const featured = featuredIds
   .map((id) => junctions.find((j) => j.id === id))
   .filter((j): j is JunctionSummary => j !== undefined);
 
+/** Shown under "See more" on the learning tab, ordered from the calmest layout to the busiest. */
+const harderIds: [id: string, level: string][] = [
+  ["meerstadlaan-and-driebondsweg", "Gentle start"],
+  ["granpre-moli-reweg-and-cuypersweg", "Easy"],
+  ["olgerweg-and-kieler-bocht", "Medium"],
+  ["paterswoldseweg-and-parkweg", "Busy"],
+  ["van-iddekingeweg-and-vondellaan", "Hard"],
+  ["europaweg-and-griffeweg", "Hardest"],
+];
+
+export const harder = harderIds.flatMap(([id, level]) => {
+  const junction = junctions.find((j) => j.id === id);
+  return junction ? [{ junction, level }] : [];
+});
+
 export async function fetchJunction(id: string): Promise<JunctionData> {
   const response = await fetch(`/junctions/${encodeURIComponent(id)}.json`);
   if (!response.ok) throw new Error(`Junction ${id} could not be loaded (${response.status})`);

@@ -73,25 +73,31 @@ function SignalIcon({ x, y }: { x: number; y: number }) {
 export function JunctionScene({
   model,
   name,
-  active,
+  active = null,
   onActivate,
+  still = false,
 }: {
   model: SceneModel;
   name: string;
-  active: PartId | null;
-  onActivate: (part: PartId) => void;
+  active?: PartId | null;
+  onActivate?: (part: PartId) => void;
+  /** a plain picture: no motion, no letters, nothing to roll over */
+  still?: boolean;
 }) {
-  const hot = (part: PartId) => ({
-    className: cn("scene-part", active === part && "is-active"),
-    onMouseEnter: () => onActivate(part),
-    onClick: () => onActivate(part),
-  });
+  const hot = (part: PartId) =>
+    still
+      ? {}
+      : {
+          className: cn("scene-part", active === part && "is-active"),
+          onMouseEnter: () => onActivate?.(part),
+          onClick: () => onActivate?.(part),
+        };
 
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className="block h-auto w-full"
-      role="group"
+      className={cn("block h-auto w-full", still && "scene-still")}
+      role={still ? "img" : "group"}
       aria-label={`Drawing of ${name}`}
     >
       <defs>
@@ -109,7 +115,8 @@ export function JunctionScene({
             <path d="M0 0L10 5L0 10z" fill={`var(--scene-flow-${kind})`} />
           </marker>
         ))}
-        {model.labels.map((label) => (
+        {/* label paths are looked up by id, which several still pictures on one page would share */}
+        {!still && model.labels.map((label) => (
           <path key={label.id} id={label.id} d={label.d} />
         ))}
       </defs>
@@ -155,7 +162,7 @@ export function JunctionScene({
       </g>
 
       <g aria-hidden="true" className="scene-label">
-        {model.labels.map((label) => (
+        {!still && model.labels.map((label) => (
           <text key={label.id}>
             <textPath href={`#${label.id}`} startOffset="50%">
               {label.text}
@@ -164,7 +171,7 @@ export function JunctionScene({
         ))}
       </g>
 
-      {model.badges.map((badge) => (
+      {!still && model.badges.map((badge) => (
         <g
           key={badge.part}
           role="button"
@@ -172,9 +179,9 @@ export function JunctionScene({
           aria-label={parts[badge.part].label}
           aria-pressed={active === badge.part}
           className={cn("scene-part scene-badge", active === badge.part && "is-active")}
-          onMouseEnter={() => onActivate(badge.part)}
-          onFocus={() => onActivate(badge.part)}
-          onClick={() => onActivate(badge.part)}
+          onMouseEnter={() => onActivate?.(badge.part)}
+          onFocus={() => onActivate?.(badge.part)}
+          onClick={() => onActivate?.(badge.part)}
         >
           <circle cx={badge.x} cy={badge.y} r={13} />
           <text x={badge.x} y={badge.y}>

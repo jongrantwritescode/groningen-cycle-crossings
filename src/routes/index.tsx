@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Images } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
 import { GroningenMap, type MapPin } from "@/components/GroningenMap";
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
+import { MoreModal } from "@/components/MoreModal";
 import { featured, junctions, type JunctionKind } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
 import { kinds } from "@/lib/rules";
@@ -84,11 +85,33 @@ function Index() {
     setOpenId(id);
     setVisited((prev) => new Set(prev).add(id));
   }, []);
-  const close = useCallback(() => setOpenId(null), []);
+  // the "See more" gallery on the learning tab, and whether the open junction was picked from it
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [fromMore, setFromMore] = useState(false);
+  const close = useCallback(() => {
+    setOpenId(null);
+    setMoreOpen(false);
+    setFromMore(false);
+  }, []);
 
   const stepIndex = exploring ? -1 : lessons.findIndex((l) => l.id === openId);
   const lesson = lessons[stepIndex] ?? null;
-  const junction = exploring ? (junctions.find((j) => j.id === openId) ?? null) : null;
+  const junction = lesson ? null : (junctions.find((j) => j.id === openId) ?? null);
+  const pickFromMore = (id: string) => {
+    setMoreOpen(false);
+    setFromMore(true);
+    open(id);
+  };
+  const backFromJunction = () => {
+    setOpenId(null);
+    if (fromMore) setMoreOpen(true);
+    setFromMore(false);
+  };
+  const previousStep = () => {
+    const previous = lessons[stepIndex - 1];
+    if (previous) open(previous.id);
+    else close();
+  };
   const stepsDone = useMemo(() => lessons.filter((l) => visited.has(l.id)).length, [visited]);
   const allDone = stepsDone === lessons.length;
   const nextStep = () => {
@@ -269,6 +292,14 @@ function Index() {
               })}
             </ol>
 
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              className={cn(actionLink, "bg-secondary text-secondary-foreground")}
+            >
+              <Images className="h-4 w-4" /> See more: six harder junctions
+            </button>
+
             {allDone ? (
               <div className="rounded-xl border-2 border-foreground bg-secondary p-4 text-secondary-foreground shadow-pop">
                 <p className="font-display text-lg font-extrabold">All six steps done!</p>
@@ -306,9 +337,16 @@ function Index() {
         step={stepIndex + 1}
         total={lessons.length}
         onNext={nextStep}
+        onBack={previousStep}
         onClose={close}
       />
-      <JunctionModal junction={junction} onClose={close} />
+      <MoreModal open={moreOpen && !exploring} onPick={pickFromMore} onBack={close} />
+      <JunctionModal
+        junction={junction}
+        backLabel={fromMore ? "Back to the six junctions" : "Back to the map"}
+        onBack={backFromJunction}
+        onClose={close}
+      />
     </div>
   );
 }

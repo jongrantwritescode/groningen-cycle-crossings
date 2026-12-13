@@ -243,6 +243,9 @@
     animation: flow-move 1.1s linear infinite;
   }
 }
+.scene-still .flow {
+  animation: none;
+}
 @keyframes flow-move {
   from {
     stroke-dashoffset: 20;

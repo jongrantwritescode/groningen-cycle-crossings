@@ -39,3 +39,5 @@ use the editor.
 - Drawing colours are `--scene-*` tokens in `src/styles.css`; only Google Maps pin colours are literals, because the Maps API needs plain values.
 - The map uses the Maps JavaScript API loaded by script tag with the managed browser key; the junction picker beside it must always work without the map.
 - Keep the OpenStreetMap credit in the drawing pop-up (ODbL requires it).
+- The "See more" gallery (`src/components/MoreModal.tsx`) reuses `JunctionScene` with `still` for its pictures; its junctions and difficulty labels are the `harder` list in `src/lib/junctions.ts`, labelled with words, not numbers. Why: numbers are reserved for priority and the six steps.
+- Every pop-up takes an `onBack` and shows the shared `backButton` at its top-left; the page decides where back leads. Why: the owner wants a back arrow in every pop-up.

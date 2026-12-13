@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { JunctionScene } from "@/components/JunctionScene";
@@ -9,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { backButton } from "@/components/MoreModal";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
 import { buildScene } from "@/lib/scene-model";
@@ -152,14 +154,23 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
 
 export function JunctionModal({
   junction,
+  backLabel,
+  onBack,
   onClose,
 }: {
   junction: JunctionSummary | null;
+  backLabel: string;
+  onBack: () => void;
   onClose: () => void;
 }) {
   return (
     <Dialog open={junction !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border-2 border-foreground p-0 sm:rounded-2xl">
+        <div className="border-b-2 border-foreground px-4 py-2.5 sm:px-6">
+          <button type="button" onClick={onBack} className={backButton}>
+            <ArrowLeft className="h-4 w-4" /> {backLabel}
+          </button>
+        </div>
         {junction && <LessonBody key={junction.id} junction={junction} />}
       </DialogContent>
     </Dialog>
