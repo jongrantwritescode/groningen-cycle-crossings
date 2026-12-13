@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { JunctionScene } from "@/components/JunctionScene";
+import { DrawingOrStreetView } from "@/components/StreetView";
 import {
   Dialog,
   DialogContent,
@@ -37,23 +38,32 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
-        <div className="overflow-hidden rounded-xl border-2 border-foreground shadow-pop">
+        <DrawingOrStreetView lat={junction.lat} lng={junction.lng} name={junction.name}>
           {model ? (
-            <JunctionScene model={model} name={junction.name} active={active} onActivate={setActive} />
+            <JunctionScene
+              model={model}
+              name={junction.name}
+              active={active}
+              onActivate={setActive}
+            />
           ) : (
             <div className="flex aspect-square items-center justify-center bg-card p-6 text-center text-sm text-muted-foreground">
               {isPending && "Drawing the junction…"}
               {isError && (
                 <span>
                   This drawing couldn't be loaded.{" "}
-                  <button type="button" className="font-semibold text-primary underline" onClick={() => refetch()}>
+                  <button
+                    type="button"
+                    className="font-semibold text-primary underline"
+                    onClick={() => refetch()}
+                  >
                     Try again
                   </button>
                 </span>
               )}
             </div>
           )}
-        </div>
+        </DrawingOrStreetView>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
           {legend.map((item) => (
             <li key={item.label} className="flex items-center gap-1.5">
@@ -78,7 +88,9 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
 
       <div className="flex min-w-0 flex-col gap-4 p-5 sm:p-6">
         <DialogHeader>
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">{kind.label}</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+            {kind.label}
+          </p>
           <DialogTitle className="font-display text-2xl leading-tight sm:text-3xl">
             {junction.name}
           </DialogTitle>
@@ -127,7 +139,10 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
           </>
         )}
 
-        <section aria-labelledby="who-goes-first" className="rounded-lg border-2 border-foreground bg-card px-4 py-3">
+        <section
+          aria-labelledby="who-goes-first"
+          className="rounded-lg border-2 border-foreground bg-card px-4 py-3"
+        >
           <h3 id="who-goes-first" className="font-display text-base font-extrabold">
             Who goes first
           </h3>

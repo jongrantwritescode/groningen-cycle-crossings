@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 
 import { backButton } from "@/components/MoreModal";
 import { LessonScene } from "@/components/scenes/LessonScene";
+import { DrawingOrStreetView } from "@/components/StreetView";
 import { SceneContext } from "@/components/scenes/primitives";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,11 +45,15 @@ function LessonBody({
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
-        <div className="overflow-hidden rounded-xl border-2 border-foreground shadow-pop">
+        <DrawingOrStreetView
+          lat={intersection.lat}
+          lng={intersection.lng}
+          name={intersection.location}
+        >
           <SceneContext.Provider value={ctx}>
             <LessonScene scene={intersection.scene} title={intersection.title} />
           </SceneContext.Provider>
-        </div>
+        </DrawingOrStreetView>
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted-foreground">
           {legend.map((item) => (
             <li key={item.label} className="flex items-center gap-1.5">
@@ -182,7 +187,8 @@ export function LessonModal({
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border-2 border-foreground p-0 sm:rounded-2xl">
         <div className="border-b-2 border-foreground px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
-            <ArrowLeft className="h-4 w-4" /> {backLabel ?? (step > 1 ? `Back to step ${step - 1}` : "Back to the steps")}
+            <ArrowLeft className="h-4 w-4" />{" "}
+            {backLabel ?? (step > 1 ? `Back to step ${step - 1}` : "Back to the steps")}
           </button>
         </div>
         {lesson && (

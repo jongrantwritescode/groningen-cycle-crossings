@@ -2,13 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import type { JunctionKind } from "@/lib/junctions";
-
-declare global {
-  interface Window {
-    __fietswijsMapsReady?: () => void;
-    gm_authFailure?: () => void;
-  }
-}
+import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 
 // The Maps API draws markers itself and needs plain colour values. These mirror the
 // --primary, --kind-* and --success tokens in src/styles.css.
@@ -36,35 +30,6 @@ export type MapPin = {
 
 const pinScale = { step: 17, small: 3.75 } as const;
 const pinOutline = { step: 4, small: 1 } as const;
-
-let mapsLoader: Promise<void> | null = null;
-
-function loadMaps(): Promise<void> {
-  if (mapsLoader) return mapsLoader;
-  mapsLoader = new Promise<void>((resolve, reject) => {
-    const key: unknown = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"];
-    const channel: unknown = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID"];
-    if (typeof key !== "string" || key === "") {
-      reject(new Error("Google Maps key is missing"));
-      return;
-    }
-    window.__fietswijsMapsReady = () => resolve();
-    const params = new URLSearchParams({
-      key,
-      loading: "async",
-      callback: "__fietswijsMapsReady",
-      language: "en",
-      region: "NL",
-    });
-    if (typeof channel === "string" && channel !== "") params.set("channel", channel);
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?${params.toString()}`;
-    script.async = true;
-    script.onerror = () => reject(new Error("Google Maps failed to load"));
-    document.head.appendChild(script);
-  });
-  return mapsLoader;
-}
 
 function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
   return {
@@ -112,7 +77,7 @@ export function GroningenMap({
   useEffect(() => {
     let cancelled = false;
     const markers = markersRef.current;
-    window.gm_authFailure = () => setStatus("failed");
+    const stop = onMapsRefused(() => setStatus("failed"));
 
     loadMaps()
       .then(() => {
@@ -168,6 +133,7 @@ export function GroningenMap({
 
     return () => {
       cancelled = true;
+      stop();
       markers.forEach((m) => m.setMap(null));
       markers.clear();
     };
