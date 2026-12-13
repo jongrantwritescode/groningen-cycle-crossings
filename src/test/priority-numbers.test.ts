@@ -30,4 +30,14 @@ describe("priority numbers in a real drawing", () => {
   it("shows no numbers where the markings don't say who waits", () => {
     expect(buildScene(junction("signals")).order).toEqual([]);
   });
+
+  it("draws a bike box as a lettered part, not as someone who waits for priority", () => {
+    const base = junction("priority");
+    const scene = buildScene({
+      ...base,
+      marks: [...base.marks, { t: "box", x: 0, y: 14, a: 270, w: 6.4, h: 1, on: "road" }],
+    });
+    expect(scene.badges.some((b) => b.part === "bikebox")).toBe(true);
+    expect(scene.order).toHaveLength(2);
+  });
 });

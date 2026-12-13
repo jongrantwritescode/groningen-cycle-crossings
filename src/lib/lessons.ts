@@ -153,22 +153,22 @@ export const lessons: Lesson[] = [
   {
     id: "bikebox",
     junction: {
-      id: "paterswoldseweg-and-parkweg",
-      name: "Paterswoldseweg & Parkweg",
+      id: "westersingel-and-verlengde-visserstraat",
+      name: "Westersingel & Verlengde Visserstraat",
       kind: "signals",
-      lat: 53.20665,
-      lng: 6.558111,
+      lat: 53.218362,
+      lng: 6.556246,
     },
     title: "Bike box & blind spot",
     dutch: "Fietsopstelstrook",
     intro:
-      "At a red light, cyclists often get a waiting area in front of the cars — look for a red box on the road at lights like these. It keeps you visible, especially to lorry drivers.",
+      "At these lights cyclists get a red waiting area in front of the cars — find the red boxes with a white bicycle in the drawing. Waiting there keeps you visible, especially to lorry drivers.",
     order: [
       "Traffic on the crossing road, while your light is red.",
-      "When your light turns green: cyclists waiting at the front set off first.",
-      "Cars and lorries behind them follow.",
+      "When your light turns green: cyclists waiting in the red box set off first.",
+      "Cars and lorries behind the box follow.",
     ],
-    spots: [[[-24, 10]], [[16, 24]], [[7, 32]]],
-    takeaway: "Wait in front where drivers can see you, never beside a lorry.",
+    spots: [[[-26, 6]], [[10, 12]], [[6, 26]]],
+    takeaway: "Wait in the box where drivers can see you, never beside a lorry.",
   },
 ];

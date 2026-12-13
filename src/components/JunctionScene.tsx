@@ -56,6 +56,34 @@ function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
       />
     );
   }
+  if (mark.type === "box") {
+    // a bike box: red waiting area running forward from the cars' stop line to the bikes' own
+    const depth = Math.max(4.5 * scale, 20);
+    const mid = (mark.from + mark.to) / 2;
+    const line = Math.max(0.35 * scale, 2);
+    return (
+      <g transform={transform}>
+        <rect
+          y={mark.from}
+          width={depth}
+          height={mark.to - mark.from}
+          fill="var(--scene-bikepath)"
+          stroke="var(--scene-ink)"
+          strokeWidth={1}
+        />
+        <g stroke="var(--scene-marking)" strokeWidth={line}>
+          <line y1={mark.from} y2={mark.to} />
+          <line x1={depth} x2={depth} y1={mark.from} y2={mark.to} />
+        </g>
+        {/* the white bicycle painted in the box */}
+        <g fill="none" stroke="var(--scene-marking)" strokeWidth={1.4}>
+          <circle cx={depth / 2 - 4} cy={mid} r={2.6} />
+          <circle cx={depth / 2 + 4} cy={mid} r={2.6} />
+          <line x1={depth / 2 - 4} x2={depth / 2 + 4} y1={mid} y2={mid} />
+        </g>
+      </g>
+    );
+  }
   if (mark.type === "stop") {
     return (
       <line

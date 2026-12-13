@@ -19,7 +19,7 @@ export type Stroke = {
 export type FlowLine = { d: string; kind: "bike" | "car"; head: boolean };
 export type CrossMark = {
   part: PartId;
-  type: "teeth" | "stop" | "zebra";
+  type: "teeth" | "stop" | "zebra" | "box";
   x: number;
   y: number;
   angle: number;
@@ -141,6 +141,7 @@ const drawRank: Record<PartId, number> = {
   contra: 9,
   teeth: 9,
   stop: 9,
+  bikebox: 9,
   signals: 9,
 };
 
@@ -289,7 +290,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
       continue;
     }
     const half = (m.w * s) / 2;
-    const part: PartId = m.t;
+    const part: PartId = m.t === "box" ? "bikebox" : m.t;
     const twoWay = m.t !== "zebra" && m.h === 1;
     marks.push({
       part,
@@ -332,7 +333,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     }
     if (!best) continue;
     let [x, y] = best;
-    if (part === "teeth" || part === "stop" || part === "signals") {
+    if (part === "teeth" || part === "stop" || part === "signals" || part === "bikebox") {
       // small markings: put the number beside them, not on top
       const dx = x - centre[0];
       const dy = y - centre[1];
@@ -359,7 +360,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     const far = (p: Pt, n: number, gap: number) =>
       order.every((o) => o.n !== n || Math.hypot(o.x - p[0], o.y - p[1]) > gap);
     const spots = marks
-      .filter((m) => m.type !== "zebra")
+      .filter((m) => m.type === "teeth" || m.type === "stop")
       .sort(
         (a, b) =>
           Math.hypot(a.x - centre[0], a.y - centre[1]) -
@@ -405,6 +406,8 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     );
   const free = (p: Pt, gap: number, letterGap = 30) =>
     badges.every((b) => Math.hypot(b.x - p[0], b.y - p[1]) > letterGap) &&
+    // a bike box is small: nothing may park on top of it
+    marks.every((m) => m.type !== "box" || Math.hypot(m.x - p[0], m.y - p[1]) > 44) &&
     order.every((o) => Math.hypot(o.x - p[0], o.y - p[1]) > 28) &&
     actors.every((a) => Math.hypot(a.x - p[0], a.y - p[1]) > gap);
   const rot = (angle: number) => (angle * 180) / Math.PI + 90;

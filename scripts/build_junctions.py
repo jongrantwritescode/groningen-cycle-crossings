@@ -11,7 +11,8 @@ public/junctions-minor.json (smaller junctions: drawn, reachable by clicking the
 QUERY:
 [out:json][timeout:180][bbox:53.170,6.490,53.265,6.640];
 (way[highway~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|service|busway|cycleway|footway|pedestrian|path)$"];
- node[highway~"^(traffic_signals|give_way|stop|crossing)$"];);
+ node[highway~"^(traffic_signals|give_way|stop|crossing)$"];
+ node[cycleway=asl];);
 out body geom qt;
 """
 import json, math, re, sys, collections, pathlib, shutil
@@ -194,8 +195,6 @@ def cluster(nodes, reach):
 # dotted junctions first, so their ids never depend on the smaller ones
 groups = [(m, False) for m in cluster(cands, 38)] + [(m, True) for m in cluster(minor_cands, 22)]
 
-sig_nodes = [e for e in point_nodes if e["tags"]["highway"] == "traffic_signals"]
-gw_nodes = [e for e in point_nodes if e["tags"]["highway"] == "give_way"]
 
 # which way does a marking node sit on? (for the direction of shark teeth)
 on_way = {}
@@ -315,10 +314,11 @@ for members, minor in groups:
         if abs(p[0]) > r or abs(p[1]) > r:
             continue
         t = e["tags"]
-        h = t["highway"]
+        h = t.get("highway")
+        box = t.get("cycleway") == "asl"  # advanced stop line: a bike box in front of the cars
         if h == "traffic_signals":
             marks.append({"t": "signal", "x": round(p[0], 1), "y": round(p[1], 1)})
-        elif h in ("give_way", "stop") and e["id"] in on_way:
+        elif (h in ("give_way", "stop") or box) and e["id"] in on_way:
             wi, i = on_way[e["id"]]
             w = ways[wi]
             n = len(w["pts"])
@@ -332,7 +332,9 @@ for members, minor in groups:
             ang = math.degrees(math.atan2(a1[1] - a0[1], a1[0] - a0[0]))
             if direction == "backward":
                 ang += 180
-            marks.append({"t": "teeth" if h == "give_way" else "stop", "x": round(p[0], 1), "y": round(p[1], 1),
+            if box and w["a"]["k"] == "cycle":
+                continue
+            marks.append({"t": "box" if box else "teeth" if h == "give_way" else "stop", "x": round(p[0], 1), "y": round(p[1], 1),
                           "a": round(ang % 360), "w": w["a"]["w"], "h": 0 if w["a"]["o"] else 1,
                           "on": "cycle" if w["a"]["k"] == "cycle" else "road"})
         elif h == "crossing" and (t.get("crossing") == "zebra" or t.get("crossing:markings") == "zebra") and e["id"] in on_way:
@@ -360,7 +362,8 @@ for members, minor in groups:
         ("cycle", has(lambda w: w["k"] == "cycle")), ("lane", has(lambda w: w.get("bl") or w.get("br"))),
         ("fs", has(lambda w: w.get("fs"))), ("bus", has(lambda w: w["k"] == "bus")),
         ("zebra", has(lambda w: w["k"] == "zebra") or any(m["t"] == "zebra" for m in marks)),
-        ("teeth", any(m["t"] == "teeth" for m in marks)), ("contra", has(lambda w: w.get("ct")))) if ok]
+        ("teeth", any(m["t"] == "teeth" for m in marks)),
+        ("box", any(m["t"] == "box" for m in marks)), ("contra", has(lambda w: w.get("ct")))) if ok]
     (OUT / f"{jid}.json").write_text(json.dumps(
         {"id": jid, "name": name, "kind": kind, "r": round(r, 1), "ways": out_ways, "marks": marks}, separators=(",", ":"), ensure_ascii=False))
     if minor:

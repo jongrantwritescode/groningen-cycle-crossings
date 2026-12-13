@@ -1,2136 +1,1466 @@
 [
-{
-"id": "amkemaheerd-and-beijumerweg",
-"name": "Amkemaheerd & Beijumerweg",
-"kind": "plain",
-"lat": 53.253135,
-"lng": 6.592081,
-"f": [
-"cycle",
-"fs",
-"zebra"
-]
-},
-{
-"id": "amkemaheerd-and-cuypersweg",
-"name": "Amkemaheerd & Cuypersweg",
-"kind": "plain",
-"lat": 53.246342,
-"lng": 6.582392,
-"f": [
-"zebra"
-]
-},
-{
-"id": "aweg-and-hoendiepskade",
-"name": "Aweg & Hoendiepskade",
-"kind": "plain",
-"lat": 53.215748,
-"lng": 6.555476,
-"f": [
-"cycle",
-"lane",
-"bus",
-"contra"
-]
-},
-{
-"id": "bakboordswal-and-lichtboei",
-"name": "Bakboordswal & Lichtboei",
-"kind": "roundabout",
-"lat": 53.234857,
-"lng": 6.614493,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "bakboordswal-and-lijzijde",
-"name": "Bakboordswal & Lijzijde",
-"kind": "priority",
-"lat": 53.235031,
-"lng": 6.624901,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "bakboordswal-and-stuurboordswal",
-"name": "Bakboordswal & Stuurboordswal",
-"kind": "priority",
-"lat": 53.236482,
-"lng": 6.611681,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "bedumerweg-and-molukkenstraat",
-"name": "Bedumerweg & Molukkenstraat",
-"kind": "priority",
-"lat": 53.236028,
-"lng": 6.565707,
-"f": [
-"cycle",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "bedumerweg-and-smirnoffstraat",
-"name": "Bedumerweg & Smirnoffstraat",
-"kind": "roundabout",
-"lat": 53.237329,
-"lng": 6.565898,
-"f": [
-"cycle"
-]
-},
-{
-"id": "bedumerweg-and-sumatralaan",
-"name": "Bedumerweg & Sumatralaan",
-"kind": "signals",
-"lat": 53.231789,
-"lng": 6.562958,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "berlageweg",
-"name": "Berlageweg",
-"kind": "roundabout",
-"lat": 53.24119,
-"lng": 6.584651,
-"f": [
-"cycle"
-]
-},
-{
-"id": "bessemoerstraat-and-concordiastraat",
-"name": "Bessemoerstraat & Concordiastraat",
-"kind": "plain",
-"lat": 53.228211,
-"lng": 6.549611,
-"f": [
-"fs"
-]
-},
-{
-"id": "bessemoerstraat-and-fruitstraat",
-"name": "Bessemoerstraat & Fruitstraat",
-"kind": "plain",
-"lat": 53.227625,
-"lng": 6.550286,
-"f": [
-"fs"
-]
-},
-{
-"id": "bessemoerstraat-and-radijsstraat",
-"name": "Bessemoerstraat & Radijsstraat",
-"kind": "plain",
-"lat": 53.228676,
-"lng": 6.549077,
-"f": [
-"fs",
-"contra"
-]
-},
-{
-"id": "blauwborgje-and-professor-uilkensweg",
-"name": "Blauwborgje & Professor Uilkensweg",
-"kind": "priority",
-"lat": 53.244003,
-"lng": 6.527096,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "bloemsingel-and-oostersingel",
-"name": "Bloemsingel & Oostersingel",
-"kind": "plain",
-"lat": 53.223503,
-"lng": 6.570085,
-"f": [
-"cycle",
-"lane",
-"contra"
-]
-},
-{
-"id": "bloemsingel-and-vrydemalaan",
-"name": "Bloemsingel & Vrydemalaan",
-"kind": "plain",
-"lat": 53.224635,
-"lng": 6.567765,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra"
-]
-},
-{
-"id": "bornholmstraat-and-antwerpenweg",
-"name": "Bornholmstraat & Antwerpenweg",
-"kind": "priority",
-"lat": 53.203692,
-"lng": 6.602399,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "bornholmstraat-and-bergenweg",
-"name": "Bornholmstraat & Bergenweg",
-"kind": "plain",
-"lat": 53.212358,
-"lng": 6.595093,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "bornholmstraat-and-gotenburgweg",
-"name": "Bornholmstraat & Gotenburgweg",
-"kind": "priority",
-"lat": 53.204812,
-"lng": 6.611633,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "bornholmstraat-and-herningweg",
-"name": "Bornholmstraat & Herningweg",
-"kind": "priority",
-"lat": 53.210377,
-"lng": 6.595819,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "bornholmstraat-and-osloweg",
-"name": "Bornholmstraat & Osloweg",
-"kind": "roundabout",
-"lat": 53.213227,
-"lng": 6.594741,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "bornholmstraat-and-sint-petersburgweg",
-"name": "Bornholmstraat & Sint-Petersburgweg",
-"kind": "signals",
-"lat": 53.218329,
-"lng": 6.592655,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "boterdiep-and-noorderbinnensingel",
-"name": "Boterdiep & Noorderbinnensingel",
-"kind": "plain",
-"lat": 53.225816,
-"lng": 6.562032,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "boterdiep-and-turfsingel",
-"name": "Boterdiep & Turfsingel",
-"kind": "priority",
-"lat": 53.222843,
-"lng": 6.566026,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "boteringesingel-and-boterdiep",
-"name": "Boteringesingel & Boterdiep",
-"kind": "priority",
-"lat": 53.22615,
-"lng": 6.561508,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "boumaboulevard-and-eelkemastraat",
-"name": "Boumaboulevard & Eelkemastraat",
-"kind": "plain",
-"lat": 53.206918,
-"lng": 6.58949,
-"f": [
-"cycle"
-]
-},
-{
-"id": "boumaboulevard-and-europaweg",
-"name": "Boumaboulevard & Europaweg",
-"kind": "signals",
-"lat": 53.208738,
-"lng": 6.592701,
-"f": [
-"cycle",
-"lane",
-"bus",
-"teeth",
-"contra"
-]
-},
-{
-"id": "boumaboulevard-and-wittop-koningstraat",
-"name": "Boumaboulevard & Wittop Koningstraat",
-"kind": "signals",
-"lat": 53.208103,
-"lng": 6.591531,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "brailleweg-and-emmaviaduct",
-"name": "Brailleweg & Emmaviaduct",
-"kind": "roundabout",
-"lat": 53.203876,
-"lng": 6.564334,
-"f": [
-"cycle",
-"bus",
-"teeth",
-"contra"
-]
-},
-{
-"id": "brailleweg-and-vondellaan",
-"name": "Brailleweg & Vondellaan",
-"kind": "signals",
-"lat": 53.199977,
-"lng": 6.567231,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "c-g-wichmannstraat-and-van-swietenlaan",
-"name": "C.G. Wichmannstraat & Van Swietenlaan",
-"kind": "roundabout",
-"lat": 53.189737,
-"lng": 6.549713,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "damsterdiep-and-eltjo-ruggeweg",
-"name": "Damsterdiep & Eltjo Ruggeweg",
-"kind": "signals",
-"lat": 53.222291,
-"lng": 6.58915,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "damsterdiep-and-oostersluisweg",
-"name": "Damsterdiep & Oostersluisweg",
-"kind": "priority",
-"lat": 53.225585,
-"lng": 6.593187,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "damsterdiep-and-oostersluisweg-2",
-"name": "Damsterdiep & Oostersluisweg",
-"kind": "priority",
-"lat": 53.226172,
-"lng": 6.594512,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "damsterdiep-and-petrus-campersingel",
-"name": "Damsterdiep & Petrus Campersingel",
-"kind": "signals",
-"lat": 53.21849,
-"lng": 6.578463,
-"f": [
-"cycle",
-"zebra",
-"contra"
-]
-},
-{
-"id": "damsterdiep-and-schuitendiep",
-"name": "Damsterdiep & Schuitendiep",
-"kind": "plain",
-"lat": 53.216993,
-"lng": 6.574398,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "damsterdiep-and-zaagmuldersweg",
-"name": "Damsterdiep & Zaagmuldersweg",
-"kind": "plain",
-"lat": 53.220509,
-"lng": 6.583477,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "de-held-and-johan-van-zwedenlaan",
-"name": "De Held & Johan van Zwedenlaan",
-"kind": "roundabout",
-"lat": 53.222342,
-"lng": 6.513446,
-"f": [
-"cycle",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "diamantlaan-and-dolomietstraat",
-"name": "Diamantlaan & Dolomietstraat",
-"kind": "plain",
-"lat": 53.22216,
-"lng": 6.52828,
-"f": [
-"lane"
-]
-},
-{
-"id": "diamantlaan-and-metaallaan",
-"name": "Diamantlaan & Metaallaan",
-"kind": "plain",
-"lat": 53.221098,
-"lng": 6.528768,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "diamantlaan-and-siersteenlaan",
-"name": "Diamantlaan & Siersteenlaan",
-"kind": "roundabout",
-"lat": 53.225494,
-"lng": 6.526587,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "duinkerkenstraat-and-antwerpenweg",
-"name": "Duinkerkenstraat & Antwerpenweg",
-"kind": "priority",
-"lat": 53.2008,
-"lng": 6.599805,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "duinkerkenstraat-and-helperpark",
-"name": "Duinkerkenstraat & Helperpark",
-"kind": "priority",
-"lat": 53.202195,
-"lng": 6.593751,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "duinkerkenstraat-and-helperweg",
-"name": "Duinkerkenstraat & Helperweg",
-"kind": "signals",
-"lat": 53.201925,
-"lng": 6.594955,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "edelsteenlaan-and-goudlaan",
-"name": "Edelsteenlaan & Goudlaan",
-"kind": "priority",
-"lat": 53.230204,
-"lng": 6.529232,
-"f": [
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "eendrachtskade-and-hoendiepskade",
-"name": "Eendrachtskade & Hoendiepskade",
-"kind": "priority",
-"lat": 53.214763,
-"lng": 6.551961,
-"f": [
-"cycle",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "eikenlaan-and-dierenriemstraat",
-"name": "Eikenlaan & Dierenriemstraat",
-"kind": "signals",
-"lat": 53.231374,
-"lng": 6.545231,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "eikenlaan-and-kastanjelaan",
-"name": "Eikenlaan & Kastanjelaan",
-"kind": "priority",
-"lat": 53.232829,
-"lng": 6.553076,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "emingaheerd-and-albrondaheerd",
-"name": "Emingaheerd & Albrondaheerd",
-"kind": "priority",
-"lat": 53.246708,
-"lng": 6.590284,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "emingaheerd-and-berlageweg",
-"name": "Emingaheerd & Berlageweg",
-"kind": "roundabout",
-"lat": 53.242081,
-"lng": 6.58637,
-"f": [
-"cycle",
-"bus"
-]
-},
-{
-"id": "emmaviaduct-and-stationsweg",
-"name": "Emmaviaduct & Stationsweg",
-"kind": "signals",
-"lat": 53.212199,
-"lng": 6.561613,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "europaweg-and-griffeweg",
-"name": "Europaweg & Griffeweg",
-"kind": "signals",
-"lat": 53.215744,
-"lng": 6.581795,
-"f": [
-"cycle",
-"bus",
-"teeth"
-]
-},
-{
-"id": "europaweg-and-kieler-bocht",
-"name": "Europaweg & Kieler Bocht",
-"kind": "signals",
-"lat": 53.205186,
-"lng": 6.625699,
-"f": [
-"cycle"
-]
-},
-{
-"id": "friesestraatweg-and-edelsteenlaan",
-"name": "Friesestraatweg & Edelsteenlaan",
-"kind": "signals",
-"lat": 53.230651,
-"lng": 6.530926,
-"f": []
-},
-{
-"id": "friesestraatweg-and-friesestraatweg",
-"name": "Friesestraatweg & Friesestraatweg",
-"kind": "plain",
-"lat": 53.220248,
-"lng": 6.540827,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "friesestraatweg-and-hoendiep",
-"name": "Friesestraatweg & Hoendiep",
-"kind": "priority",
-"lat": 53.214893,
-"lng": 6.549818,
-"f": [
-"cycle",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "friesestraatweg-and-kraneweg",
-"name": "Friesestraatweg & Kraneweg",
-"kind": "signals",
-"lat": 53.216387,
-"lng": 6.5474,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "friesestraatweg-and-laan-1940-1945",
-"name": "Friesestraatweg & Laan 1940-1945",
-"kind": "signals",
-"lat": 53.220259,
-"lng": 6.539833,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "friesestraatweg-and-metaallaan",
-"name": "Friesestraatweg & Metaallaan",
-"kind": "signals",
-"lat": 53.222872,
-"lng": 6.5375,
-"f": []
-},
-{
-"id": "friesestraatweg-and-plataanlaan",
-"name": "Friesestraatweg & Plataanlaan",
-"kind": "plain",
-"lat": 53.234344,
-"lng": 6.52551,
-"f": [
-"cycle"
-]
-},
-{
-"id": "friesestraatweg-and-pleiadenlaan",
-"name": "Friesestraatweg & Pleiadenlaan",
-"kind": "signals",
-"lat": 53.226918,
-"lng": 6.534154,
-"f": [
-"cycle"
-]
-},
-{
-"id": "gideonweg-and-oude-stamspoor",
-"name": "Gideonweg & Oude Stamspoor",
-"kind": "plain",
-"lat": 53.204046,
-"lng": 6.59373,
-"f": [
-"fs"
-]
-},
-{
-"id": "gotenburgweg-and-kieler-bocht",
-"name": "Gotenburgweg & Kieler Bocht",
-"kind": "roundabout",
-"lat": 53.214248,
-"lng": 6.602681,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "goudlaan-and-siersteenlaan",
-"name": "Goudlaan & Siersteenlaan",
-"kind": "roundabout",
-"lat": 53.226535,
-"lng": 6.531972,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "granpre-moli-reweg-and-cuypersweg",
-"name": "Granpré Molièreweg & Cuypersweg",
-"kind": "priority",
-"lat": 53.24569,
-"lng": 6.57778,
-"f": [
-"teeth"
-]
-},
-{
-"id": "groningerweg-and-borchsingel",
-"name": "Groningerweg & Borchsingel",
-"kind": "roundabout",
-"lat": 53.197076,
-"lng": 6.512627,
-"f": [
-"cycle",
-"bus",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "groningerweg-and-noordzeeweg",
-"name": "Groningerweg & Noordzeeweg",
-"kind": "priority",
-"lat": 53.243403,
-"lng": 6.571661,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "groningerweg-and-winsumerweg",
-"name": "Groningerweg & Winsumerweg",
-"kind": "signals",
-"lat": 53.242791,
-"lng": 6.572968,
-"f": [
-"cycle",
-"lane"
-]
-},
-{
-"id": "h-w-mesdagplein-and-h-w-mesdagstraat",
-"name": "H.W. Mesdagplein & H.W. Mesdagstraat",
-"kind": "roundabout",
-"lat": 53.216268,
-"lng": 6.550989,
-"f": [
-"cycle",
-"contra"
-]
-},
-{
-"id": "hanzeplein-and-l-j-zielstraweg",
-"name": "Hanzeplein & L.J. Zielstraweg",
-"kind": "priority",
-"lat": 53.220372,
-"lng": 6.577451,
-"f": [
-"zebra",
-"teeth"
-]
-},
-{
-"id": "hanzeplein-and-petrus-campersingel",
-"name": "Hanzeplein & Petrus Campersingel",
-"kind": "signals",
-"lat": 53.221078,
-"lng": 6.578573,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "helperzoom-and-groenendaal",
-"name": "Helperzoom & Groenendaal",
-"kind": "plain",
-"lat": 53.202535,
-"lng": 6.588382,
-"f": [
-"fs",
-"contra"
-]
-},
-{
-"id": "helperzoom-and-helperweg",
-"name": "Helperzoom & Helperweg",
-"kind": "priority",
-"lat": 53.200383,
-"lng": 6.590902,
-"f": [
-"cycle",
-"lane",
-"fs",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "hereweg-and-waterloolaan",
-"name": "Hereweg & Waterloolaan",
-"kind": "signals",
-"lat": 53.206111,
-"lng": 6.573791,
-"f": [
-"cycle",
-"lane"
-]
-},
-{
-"id": "hereweg-and-zuiderpark",
-"name": "Hereweg & Zuiderpark",
-"kind": "signals",
-"lat": 53.212242,
-"lng": 6.570454,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "herman-colleniusstraat-and-prinsesseweg",
-"name": "Herman Colleniusstraat & Prinsesseweg",
-"kind": "priority",
-"lat": 53.219424,
-"lng": 6.548361,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "hoendiep-and-diamantlaan",
-"name": "Hoendiep & Diamantlaan",
-"kind": "signals",
-"lat": 53.214584,
-"lng": 6.530473,
-"f": [
-"cycle"
-]
-},
-{
-"id": "hoendiep-and-energieweg",
-"name": "Hoendiep & Energieweg",
-"kind": "plain",
-"lat": 53.213091,
-"lng": 6.538031,
-"f": [
-"cycle"
-]
-},
-{
-"id": "hoendiep-and-johan-van-zwedenlaan",
-"name": "Hoendiep & Johan van Zwedenlaan",
-"kind": "roundabout",
-"lat": 53.216355,
-"lng": 6.512922,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "hoendiep-and-laan-1940-1945",
-"name": "Hoendiep & Laan 1940-1945",
-"kind": "roundabout",
-"lat": 53.213074,
-"lng": 6.54173,
-"f": [
-"cycle",
-"teeth",
-"contra"
-]
-},
-{
-"id": "hoendiep-and-vierverlatenweg",
-"name": "Hoendiep & Vierverlatenweg",
-"kind": "priority",
-"lat": 53.216968,
-"lng": 6.508615,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "hunsingolaan-and-peizerweg",
-"name": "Hunsingolaan & Peizerweg",
-"kind": "priority",
-"lat": 53.20378,
-"lng": 6.528174,
-"f": [
-"cycle",
-"bus",
-"teeth"
-]
-},
-{
-"id": "iepenlaan-and-eikenlaan",
-"name": "Iepenlaan & Eikenlaan",
-"kind": "priority",
-"lat": 53.233564,
-"lng": 6.556304,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "iepenlaan-and-plataanlaan",
-"name": "Iepenlaan & Plataanlaan",
-"kind": "priority",
-"lat": 53.238151,
-"lng": 6.554537,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "j-c-kapteynlaan-and-oosterhamrikkade",
-"name": "J.C. Kapteynlaan & Oosterhamrikkade",
-"kind": "signals",
-"lat": 53.227377,
-"lng": 6.570645,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"contra"
-]
-},
-{
-"id": "johan-van-zwedenlaan-and-bangeweer",
-"name": "Johan van Zwedenlaan & Bangeweer",
-"kind": "priority",
-"lat": 53.210333,
-"lng": 6.513861,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "k-de-vriezestraat-and-dierenriemstraat",
-"name": "K. de Vriezestraat & Dierenriemstraat",
-"kind": "plain",
-"lat": 53.22685,
-"lng": 6.551177,
-"f": [
-"cycle",
-"lane",
-"fs",
-"contra"
-]
-},
-{
-"id": "kaapse-baan",
-"name": "Kaapse Baan",
-"kind": "roundabout",
-"lat": 53.180039,
-"lng": 6.552463,
-"f": [
-"cycle"
-]
-},
-{
-"id": "kardingerweg",
-"name": "Kardingerweg",
-"kind": "roundabout",
-"lat": 53.236141,
-"lng": 6.593294,
-"f": [
-"cycle",
-"bus"
-]
-},
-{
-"id": "kardingerweg-and-kardingerweg",
-"name": "Kardingerweg & Kardingerweg",
-"kind": "roundabout",
-"lat": 53.237487,
-"lng": 6.593979,
-"f": [
-"cycle",
-"bus",
-"zebra"
-]
-},
-{
-"id": "kastanjelaan-and-moesstraat",
-"name": "Kastanjelaan & Moesstraat",
-"kind": "plain",
-"lat": 53.231108,
-"lng": 6.55395,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "kerklaan-and-baanstraat",
-"name": "Kerklaan & Baanstraat",
-"kind": "plain",
-"lat": 53.224481,
-"lng": 6.55271,
-"f": [
-"fs",
-"contra"
-]
-},
-{
-"id": "kerklaan-and-kloosterstraat",
-"name": "Kerklaan & Kloosterstraat",
-"kind": "plain",
-"lat": 53.224865,
-"lng": 6.55228,
-"f": [
-"fs",
-"zebra",
-"contra"
-]
-},
-{
-"id": "kerklaan-and-kolfstraat",
-"name": "Kerklaan & Kolfstraat",
-"kind": "plain",
-"lat": 53.224128,
-"lng": 6.553066,
-"f": [
-"fs",
-"contra"
-]
-},
-{
-"id": "kerklaan-and-louise-henriettestraat",
-"name": "Kerklaan & Louise Henriettestraat",
-"kind": "plain",
-"lat": 53.225444,
-"lng": 6.551591,
-"f": [
-"fs",
-"zebra",
-"contra"
-]
-},
-{
-"id": "kerklaan-and-prof-dr-j-c-schoutelaan",
-"name": "Kerklaan & Prof. Dr. J.C. Schoutelaan",
-"kind": "plain",
-"lat": 53.17668,
-"lng": 6.606382,
-"f": [
-"cycle",
-"fs"
-]
-},
-{
-"id": "kerklaan-and-stadhouderslaan",
-"name": "Kerklaan & Stadhouderslaan",
-"kind": "plain",
-"lat": 53.225961,
-"lng": 6.550937,
-"f": [
-"cycle",
-"fs",
-"zebra",
-"contra"
-]
-},
-{
-"id": "kerklaan-and-verlengde-grachtstraat",
-"name": "Kerklaan & Verlengde Grachtstraat",
-"kind": "priority",
-"lat": 53.223589,
-"lng": 6.553541,
-"f": [
-"fs",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "kieler-bocht-and-kattegat",
-"name": "Kieler Bocht & Kattegat",
-"kind": "signals",
-"lat": 53.205629,
-"lng": 6.62559,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "kijk-in-t-jatbrug-and-lopendediep",
-"name": "Kijk in 't Jatbrug & Lopendediep",
-"kind": "priority",
-"lat": 53.220964,
-"lng": 6.56072,
-"f": [
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "kluiverboom-and-akeleiweg",
-"name": "Kluiverboom & Akeleiweg",
-"kind": "roundabout",
-"lat": 53.234935,
-"lng": 6.603198,
-"f": []
-},
-{
-"id": "koningsweg",
-"name": "Koningsweg",
-"kind": "roundabout",
-"lat": 53.226575,
-"lng": 6.60634,
-"f": []
-},
-{
-"id": "korreweg-and-borneoplein",
-"name": "Korreweg & Borneoplein",
-"kind": "roundabout",
-"lat": 53.229698,
-"lng": 6.567451,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "korreweg-and-rodeweg",
-"name": "Korreweg & Rodeweg",
-"kind": "priority",
-"lat": 53.226948,
-"lng": 6.561482,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "kraneweg-and-herman-colleniusstraat",
-"name": "Kraneweg & Herman Colleniusstraat",
-"kind": "priority",
-"lat": 53.217138,
-"lng": 6.550323,
-"f": [
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "laan-1940-1945-and-suikerlaan",
-"name": "Laan 1940-1945 & Suikerlaan",
-"kind": "roundabout",
-"lat": 53.211336,
-"lng": 6.543982,
-"f": []
-},
-{
-"id": "laan-corpus-den-hoorn",
-"name": "Laan Corpus den Hoorn",
-"kind": "roundabout",
-"lat": 53.198029,
-"lng": 6.54679,
-"f": [
-"cycle",
-"bus",
-"teeth"
-]
-},
-{
-"id": "laan-corpus-den-hoorn-and-paterswoldseweg",
-"name": "Laan Corpus den Hoorn & Paterswoldseweg",
-"kind": "signals",
-"lat": 53.19399,
-"lng": 6.555205,
-"f": [
-"cycle"
-]
-},
-{
-"id": "laan-corpus-den-hoorn-and-stadsparkweg",
-"name": "Laan Corpus den Hoorn & Stadsparkweg",
-"kind": "roundabout",
-"lat": 53.198865,
-"lng": 6.546059,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "lijzijde-and-stuurboordswal",
-"name": "Lijzijde & Stuurboordswal",
-"kind": "plain",
-"lat": 53.241975,
-"lng": 6.622663,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "meerstadlaan-and-driebondsweg",
-"name": "Meerstadlaan & Driebondsweg",
-"kind": "plain",
-"lat": 53.225457,
-"lng": 6.619111,
-"f": [
-"cycle"
-]
-},
-{
-"id": "maximaweg-and-hereweg",
-"name": "Máximaweg & Hereweg",
-"kind": "signals",
-"lat": 53.205506,
-"lng": 6.574171,
-"f": [
-"cycle"
-]
-},
-{
-"id": "nieuwe-ebbingestraat-and-bedumerweg",
-"name": "Nieuwe Ebbingestraat & Bedumerweg",
-"kind": "priority",
-"lat": 53.228601,
-"lng": 6.560543,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "nieuwe-ebbingestraat-and-korreweg",
-"name": "Nieuwe Ebbingestraat & Korreweg",
-"kind": "priority",
-"lat": 53.226658,
-"lng": 6.560811,
-"f": [
-"cycle",
-"bus",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "nijensteinheerd-and-wibenaheerd",
-"name": "Nijensteinheerd & Wibenaheerd",
-"kind": "roundabout",
-"lat": 53.247013,
-"lng": 6.605444,
-"f": []
-},
-{
-"id": "noorderstationsstraat-and-nieuwe-ebbingestraat",
-"name": "Noorderstationsstraat & Nieuwe Ebbingestraat",
-"kind": "priority",
-"lat": 53.228148,
-"lng": 6.560024,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "odenseweg",
-"name": "Odenseweg",
-"kind": "roundabout",
-"lat": 53.223685,
-"lng": 6.61197,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "odenseweg-and-meerstadlaan",
-"name": "Odenseweg & Meerstadlaan",
-"kind": "roundabout",
-"lat": 53.224437,
-"lng": 6.614774,
-"f": [
-"cycle",
-"bus",
-"teeth"
-]
-},
-{
-"id": "olgerweg-and-kieler-bocht",
-"name": "Olgerweg & Kieler Bocht",
-"kind": "priority",
-"lat": 53.209528,
-"lng": 6.625096,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "oostersingel-and-damsterdiep",
-"name": "Oostersingel & Damsterdiep",
-"kind": "priority",
-"lat": 53.218161,
-"lng": 6.577147,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "oostersingel-and-hanzeplein",
-"name": "Oostersingel & Hanzeplein",
-"kind": "priority",
-"lat": 53.22024,
-"lng": 6.57581,
-"f": [
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "oosterweg-and-rummerinkhof",
-"name": "Oosterweg & Rummerinkhof",
-"kind": "plain",
-"lat": 53.176405,
-"lng": 6.612267,
-"f": [
-"fs",
-"contra"
-]
-},
-{
-"id": "osloweg-and-bornholmstraat",
-"name": "Osloweg & Bornholmstraat",
-"kind": "plain",
-"lat": 53.213538,
-"lng": 6.595595,
-"f": [
-"cycle"
-]
-},
-{
-"id": "osloweg-and-gotenburgweg",
-"name": "Osloweg & Gotenburgweg",
-"kind": "priority",
-"lat": 53.214902,
-"lng": 6.602406,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "parkweg-and-emmaviaduct",
-"name": "Parkweg & Emmaviaduct",
-"kind": "signals",
-"lat": 53.20752,
-"lng": 6.5618,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "paterswoldseweg-and-eeldersingel",
-"name": "Paterswoldseweg & Eeldersingel",
-"kind": "signals",
-"lat": 53.213713,
-"lng": 6.555976,
-"f": [
-"cycle",
-"lane",
-"bus",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "paterswoldseweg-and-flemingstraat",
-"name": "Paterswoldseweg & Flemingstraat",
-"kind": "plain",
-"lat": 53.197776,
-"lng": 6.557683,
-"f": [
-"cycle",
-"contra"
-]
-},
-{
-"id": "paterswoldseweg-and-groningerweg",
-"name": "Paterswoldseweg & Groningerweg",
-"kind": "roundabout",
-"lat": 53.178551,
-"lng": 6.542803,
-"f": [
-"cycle"
-]
-},
-{
-"id": "paterswoldseweg-and-laan-van-de-vrijheid",
-"name": "Paterswoldseweg & Laan van de Vrijheid",
-"kind": "signals",
-"lat": 53.198437,
-"lng": 6.558219,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "paterswoldseweg-and-leonard-springerlaan",
-"name": "Paterswoldseweg & Leonard Springerlaan",
-"kind": "signals",
-"lat": 53.204056,
-"lng": 6.55832,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "paterswoldseweg-and-parkweg",
-"name": "Paterswoldseweg & Parkweg",
-"kind": "signals",
-"lat": 53.20665,
-"lng": 6.558111,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "paterswoldseweg-and-peizerweg",
-"name": "Paterswoldseweg & Peizerweg",
-"kind": "signals",
-"lat": 53.212069,
-"lng": 6.555583,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "paterswoldseweg-and-zwaan",
-"name": "Paterswoldseweg & Zwaan",
-"kind": "plain",
-"lat": 53.180115,
-"lng": 6.545443,
-"f": [
-"cycle"
-]
-},
-{
-"id": "peizerweg-and-laan-1940-1945",
-"name": "Peizerweg & Laan 1940-1945",
-"kind": "plain",
-"lat": 53.209981,
-"lng": 6.547797,
-"f": [
-"cycle",
-"contra"
-]
-},
-{
-"id": "petrus-campersingel-and-l-j-zielstraweg",
-"name": "Petrus Campersingel & L.J. Zielstraweg",
-"kind": "plain",
-"lat": 53.219296,
-"lng": 6.578358,
-"f": [
-"cycle",
-"contra"
-]
-},
-{
-"id": "plataanlaan-and-zonnelaan",
-"name": "Plataanlaan & Zonnelaan",
-"kind": "signals",
-"lat": 53.235698,
-"lng": 6.538737,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "pleiadenlaan-and-zonnelaan",
-"name": "Pleiadenlaan & Zonnelaan",
-"kind": "signals",
-"lat": 53.2288,
-"lng": 6.543136,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "pop-dijkemaweg-and-akeleiweg",
-"name": "Pop Dijkemaweg & Akeleiweg",
-"kind": "priority",
-"lat": 53.229458,
-"lng": 6.592631,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "professor-uilkensweg-and-friesestraatweg",
-"name": "Professor Uilkensweg & Friesestraatweg",
-"kind": "roundabout",
-"lat": 53.235837,
-"lng": 6.5199,
-"f": [
-"cycle"
-]
-},
-{
-"id": "professor-uilkensweg-and-hoogeweg",
-"name": "Professor Uilkensweg & Hoogeweg",
-"kind": "priority",
-"lat": 53.242209,
-"lng": 6.521139,
-"f": [
-"cycle",
-"lane",
-"teeth"
-]
-},
-{
-"id": "professor-uilkensweg-and-wadwerd",
-"name": "Professor Uilkensweg & Wadwerd",
-"kind": "roundabout",
-"lat": 53.237213,
-"lng": 6.52052,
-"f": [
-"cycle",
-"lane"
-]
-},
-{
-"id": "rijksweg-and-beneluxweg",
-"name": "Rijksweg & Beneluxweg",
-"kind": "signals",
-"lat": 53.228887,
-"lng": 6.610944,
-"f": [
-"cycle"
-]
-},
-{
-"id": "rijksweg-and-beneluxweg-2",
-"name": "Rijksweg & Beneluxweg",
-"kind": "signals",
-"lat": 53.228621,
-"lng": 6.609585,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "rijksweg-and-pop-dijkemaweg",
-"name": "Rijksweg & Pop Dijkemaweg",
-"kind": "signals",
-"lat": 53.226048,
-"lng": 6.597182,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "rummerinkhof-and-emdaborg",
-"name": "Rummerinkhof & Emdaborg",
-"kind": "priority",
-"lat": 53.176026,
-"lng": 6.615377,
-"f": [
-"fs",
-"teeth",
-"contra"
-]
-},
-{
-"id": "rummerinkhof-and-ossewei",
-"name": "Rummerinkhof & Ossewei",
-"kind": "priority",
-"lat": 53.176601,
-"lng": 6.614912,
-"f": [
-"fs",
-"teeth",
-"contra"
-]
-},
-{
-"id": "ruskenveen-and-groningerweg",
-"name": "Ruskenveen & Groningerweg",
-"kind": "roundabout",
-"lat": 53.199361,
-"lng": 6.509845,
-"f": [
-"bus",
-"teeth"
-]
-},
-{
-"id": "ruskenveen-and-roderwolderdijk",
-"name": "Ruskenveen & Roderwolderdijk",
-"kind": "roundabout",
-"lat": 53.200457,
-"lng": 6.510848,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "sint-petersburgweg-and-stettinweg",
-"name": "Sint-Petersburgweg & Stettinweg",
-"kind": "priority",
-"lat": 53.221041,
-"lng": 6.602059,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "sontweg-and-eltjo-ruggeweg",
-"name": "Sontweg & Eltjo Ruggeweg",
-"kind": "signals",
-"lat": 53.21904,
-"lng": 6.591255,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "spilsluizen-and-ebbingebrug",
-"name": "Spilsluizen & Ebbingebrug",
-"kind": "signals",
-"lat": 53.222214,
-"lng": 6.565085,
-"f": [
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "sportlaan-and-laan-corpus-den-hoorn",
-"name": "Sportlaan & Laan Corpus den Hoorn",
-"kind": "signals",
-"lat": 53.193215,
-"lng": 6.55847,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "sportlaan-and-s-o-j-palmelaan",
-"name": "Sportlaan & S.O.J. Palmelaan",
-"kind": "roundabout",
-"lat": 53.19184,
-"lng": 6.557736,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "stettinweg",
-"name": "Stettinweg",
-"kind": "roundabout",
-"lat": 53.216156,
-"lng": 6.605656,
-"f": []
-},
-{
-"id": "stettinweg-and-osloweg",
-"name": "Stettinweg & Osloweg",
-"kind": "priority",
-"lat": 53.216872,
-"lng": 6.605078,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "stuurboordswal-and-lijzijde",
-"name": "Stuurboordswal & Lijzijde",
-"kind": "priority",
-"lat": 53.241822,
-"lng": 6.621856,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "turfsingel-and-ebbingebrug",
-"name": "Turfsingel & Ebbingebrug",
-"kind": "signals",
-"lat": 53.221889,
-"lng": 6.565444,
-"f": [
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "turfsingel-and-maagdenbrug",
-"name": "Turfsingel & Maagdenbrug",
-"kind": "priority",
-"lat": 53.221996,
-"lng": 6.56841,
-"f": [
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "van-iddekingeweg-and-verweystraat",
-"name": "Van Iddekingeweg & Verweystraat",
-"kind": "plain",
-"lat": 53.197279,
-"lng": 6.567323,
-"f": [
-"lane",
-"zebra"
-]
-},
-{
-"id": "van-iddekingeweg-and-vondellaan",
-"name": "Van Iddekingeweg & Vondellaan",
-"kind": "roundabout",
-"lat": 53.197249,
-"lng": 6.570198,
-"f": [
-"cycle",
-"lane",
-"zebra"
-]
-},
-{
-"id": "van-ketwich-verschuurlaan-and-laan-corpus-den-hoorn",
-"name": "Van Ketwich Verschuurlaan & Laan Corpus den Hoorn",
-"kind": "signals",
-"lat": 53.192754,
-"lng": 6.563194,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "van-ketwich-verschuurlaan-and-vestdijklaan",
-"name": "Van Ketwich Verschuurlaan & Vestdijklaan",
-"kind": "signals",
-"lat": 53.193047,
-"lng": 6.569408,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "van-ketwich-verschuurlaan-and-vondellaan",
-"name": "Van Ketwich Verschuurlaan & Vondellaan",
-"kind": "signals",
-"lat": 53.19312,
-"lng": 6.571015,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "van-swietenlaan-and-laan-corpus-den-hoorn",
-"name": "Van Swietenlaan & Laan Corpus den Hoorn",
-"kind": "roundabout",
-"lat": 53.194661,
-"lng": 6.55056,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "veemarktstraat-and-meeuwerderweg",
-"name": "Veemarktstraat & Meeuwerderweg",
-"kind": "priority",
-"lat": 53.214527,
-"lng": 6.57732,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "verlengde-hereweg-and-de-savornin-lohmanlaan",
-"name": "Verlengde Hereweg & De Savornin Lohmanlaan",
-"kind": "priority",
-"lat": 53.195834,
-"lng": 6.581446,
-"f": [
-"teeth",
-"contra"
-]
-},
-{
-"id": "verlengde-hereweg-and-goeman-borgesiuslaan",
-"name": "Verlengde Hereweg & Goeman Borgesiuslaan",
-"kind": "signals",
-"lat": 53.19482,
-"lng": 6.582046,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"contra"
-]
-},
-{
-"id": "verlengde-hereweg-and-van-iddekingeweg",
-"name": "Verlengde Hereweg & Van Iddekingeweg",
-"kind": "signals",
-"lat": 53.199006,
-"lng": 6.579463,
-"f": [
-"cycle",
-"lane",
-"contra"
-]
-},
-{
-"id": "verlengde-lodewijkstraat-and-boumaboulevard",
-"name": "Verlengde Lodewijkstraat & Boumaboulevard",
-"kind": "plain",
-"lat": 53.205346,
-"lng": 6.586896,
-"f": [
-"cycle"
-]
-},
-{
-"id": "vestdijklaan-and-verlengde-hereweg",
-"name": "Vestdijklaan & Verlengde Hereweg",
-"kind": "priority",
-"lat": 53.187616,
-"lng": 6.586178,
-"f": [
-"cycle",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "vrydemalaan-and-s-s-rosensteinlaan",
-"name": "Vrydemalaan & S.S. Rosensteinlaan",
-"kind": "signals",
-"lat": 53.226535,
-"lng": 6.571704,
-"f": [
-"cycle",
-"bus",
-"zebra",
-"contra"
-]
-},
-{
-"id": "westersingel-and-aweg",
-"name": "Westersingel & Aweg",
-"kind": "priority",
-"lat": 53.216382,
-"lng": 6.557525,
-"f": [
-"cycle",
-"bus",
-"teeth",
-"contra"
-]
-},
-{
-"id": "westersingel-and-verlengde-visserstraat",
-"name": "Westersingel & Verlengde Visserstraat",
-"kind": "signals",
-"lat": 53.218362,
-"lng": 6.556246,
-"f": [
-"lane",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "wilgenlaan-and-bessemoerstraat",
-"name": "Wilgenlaan & Bessemoerstraat",
-"kind": "priority",
-"lat": 53.229256,
-"lng": 6.548695,
-"f": [
-"fs",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "wilgenlaan-and-wilgenpad",
-"name": "Wilgenlaan & Wilgenpad",
-"kind": "priority",
-"lat": 53.229579,
-"lng": 6.548492,
-"f": [
-"fs",
-"zebra",
-"teeth"
-]
-},
-{
-"id": "wilhelminakade-and-westersingel",
-"name": "Wilhelminakade & Westersingel",
-"kind": "priority",
-"lat": 53.219381,
-"lng": 6.555655,
-"f": [
-"cycle",
-"lane",
-"zebra",
-"teeth",
-"contra"
-]
-},
-{
-"id": "winschoterweg-and-bornholmstraat",
-"name": "Winschoterweg & Bornholmstraat",
-"kind": "priority",
-"lat": 53.205644,
-"lng": 6.612805,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "winschoterweg-and-duinkerkenstraat",
-"name": "Winschoterweg & Duinkerkenstraat",
-"kind": "plain",
-"lat": 53.196874,
-"lng": 6.62237,
-"f": [
-"cycle"
-]
-},
-{
-"id": "winschoterweg-and-winschoterweg",
-"name": "Winschoterweg & Winschoterweg",
-"kind": "priority",
-"lat": 53.202843,
-"lng": 6.615069,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "zernikelaan-and-plataanlaan",
-"name": "Zernikelaan & Plataanlaan",
-"kind": "signals",
-"lat": 53.236277,
-"lng": 6.538449,
-"f": [
-"cycle",
-"teeth"
-]
-},
-{
-"id": "zonnelaan-and-eikenlaan",
-"name": "Zonnelaan & Eikenlaan",
-"kind": "signals",
-"lat": 53.230764,
-"lng": 6.541866,
-"f": [
-"cycle",
-"zebra"
-]
-},
-{
-"id": "zuiderweg-and-bangeweer",
-"name": "Zuiderweg & Bangeweer",
-"kind": "priority",
-"lat": 53.210445,
-"lng": 6.504409,
-"f": [
-"cycle",
-"teeth",
-"contra"
-]
-},
-{
-"id": "zuiderweg-and-ruskenveen",
-"name": "Zuiderweg & Ruskenveen",
-"kind": "roundabout",
-"lat": 53.201237,
-"lng": 6.512065,
-"f": [
-"cycle",
-"teeth"
-]
-}
+  {
+    "id": "amkemaheerd-and-beijumerweg",
+    "name": "Amkemaheerd & Beijumerweg",
+    "kind": "plain",
+    "lat": 53.253135,
+    "lng": 6.592081,
+    "f": ["cycle", "fs", "zebra"]
+  },
+  {
+    "id": "amkemaheerd-and-cuypersweg",
+    "name": "Amkemaheerd & Cuypersweg",
+    "kind": "plain",
+    "lat": 53.246342,
+    "lng": 6.582392,
+    "f": ["zebra"]
+  },
+  {
+    "id": "aweg-and-hoendiepskade",
+    "name": "Aweg & Hoendiepskade",
+    "kind": "plain",
+    "lat": 53.215748,
+    "lng": 6.555476,
+    "f": ["cycle", "lane", "bus", "contra"]
+  },
+  {
+    "id": "bakboordswal-and-lichtboei",
+    "name": "Bakboordswal & Lichtboei",
+    "kind": "roundabout",
+    "lat": 53.234857,
+    "lng": 6.614493,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "bakboordswal-and-lijzijde",
+    "name": "Bakboordswal & Lijzijde",
+    "kind": "priority",
+    "lat": 53.235031,
+    "lng": 6.624901,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "bakboordswal-and-stuurboordswal",
+    "name": "Bakboordswal & Stuurboordswal",
+    "kind": "priority",
+    "lat": 53.236482,
+    "lng": 6.611681,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "bedumerweg-and-molukkenstraat",
+    "name": "Bedumerweg & Molukkenstraat",
+    "kind": "priority",
+    "lat": 53.236028,
+    "lng": 6.565707,
+    "f": ["cycle", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "bedumerweg-and-smirnoffstraat",
+    "name": "Bedumerweg & Smirnoffstraat",
+    "kind": "roundabout",
+    "lat": 53.237329,
+    "lng": 6.565898,
+    "f": ["cycle"]
+  },
+  {
+    "id": "bedumerweg-and-sumatralaan",
+    "name": "Bedumerweg & Sumatralaan",
+    "kind": "signals",
+    "lat": 53.231789,
+    "lng": 6.562958,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "berlageweg",
+    "name": "Berlageweg",
+    "kind": "roundabout",
+    "lat": 53.24119,
+    "lng": 6.584651,
+    "f": ["cycle"]
+  },
+  {
+    "id": "bessemoerstraat-and-concordiastraat",
+    "name": "Bessemoerstraat & Concordiastraat",
+    "kind": "plain",
+    "lat": 53.228211,
+    "lng": 6.549611,
+    "f": ["fs"]
+  },
+  {
+    "id": "bessemoerstraat-and-fruitstraat",
+    "name": "Bessemoerstraat & Fruitstraat",
+    "kind": "plain",
+    "lat": 53.227625,
+    "lng": 6.550286,
+    "f": ["fs"]
+  },
+  {
+    "id": "bessemoerstraat-and-radijsstraat",
+    "name": "Bessemoerstraat & Radijsstraat",
+    "kind": "plain",
+    "lat": 53.228676,
+    "lng": 6.549077,
+    "f": ["fs", "contra"]
+  },
+  {
+    "id": "blauwborgje-and-professor-uilkensweg",
+    "name": "Blauwborgje & Professor Uilkensweg",
+    "kind": "priority",
+    "lat": 53.244003,
+    "lng": 6.527096,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "bloemsingel-and-oostersingel",
+    "name": "Bloemsingel & Oostersingel",
+    "kind": "plain",
+    "lat": 53.223503,
+    "lng": 6.570085,
+    "f": ["cycle", "lane", "contra"]
+  },
+  {
+    "id": "bloemsingel-and-vrydemalaan",
+    "name": "Bloemsingel & Vrydemalaan",
+    "kind": "plain",
+    "lat": 53.224635,
+    "lng": 6.567765,
+    "f": ["cycle", "lane", "bus", "zebra"]
+  },
+  {
+    "id": "bornholmstraat-and-antwerpenweg",
+    "name": "Bornholmstraat & Antwerpenweg",
+    "kind": "priority",
+    "lat": 53.203692,
+    "lng": 6.602399,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "bornholmstraat-and-bergenweg",
+    "name": "Bornholmstraat & Bergenweg",
+    "kind": "plain",
+    "lat": 53.212358,
+    "lng": 6.595093,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "bornholmstraat-and-gotenburgweg",
+    "name": "Bornholmstraat & Gotenburgweg",
+    "kind": "priority",
+    "lat": 53.204812,
+    "lng": 6.611633,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "bornholmstraat-and-herningweg",
+    "name": "Bornholmstraat & Herningweg",
+    "kind": "priority",
+    "lat": 53.210377,
+    "lng": 6.595819,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "bornholmstraat-and-osloweg",
+    "name": "Bornholmstraat & Osloweg",
+    "kind": "roundabout",
+    "lat": 53.213227,
+    "lng": 6.594741,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "bornholmstraat-and-sint-petersburgweg",
+    "name": "Bornholmstraat & Sint-Petersburgweg",
+    "kind": "signals",
+    "lat": 53.218329,
+    "lng": 6.592655,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "boterdiep-and-noorderbinnensingel",
+    "name": "Boterdiep & Noorderbinnensingel",
+    "kind": "plain",
+    "lat": 53.225816,
+    "lng": 6.562032,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "boterdiep-and-turfsingel",
+    "name": "Boterdiep & Turfsingel",
+    "kind": "priority",
+    "lat": 53.222843,
+    "lng": 6.566026,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "box", "contra"]
+  },
+  {
+    "id": "boteringesingel-and-boterdiep",
+    "name": "Boteringesingel & Boterdiep",
+    "kind": "priority",
+    "lat": 53.22615,
+    "lng": 6.561508,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "boumaboulevard-and-eelkemastraat",
+    "name": "Boumaboulevard & Eelkemastraat",
+    "kind": "plain",
+    "lat": 53.206918,
+    "lng": 6.58949,
+    "f": ["cycle"]
+  },
+  {
+    "id": "boumaboulevard-and-europaweg",
+    "name": "Boumaboulevard & Europaweg",
+    "kind": "signals",
+    "lat": 53.208738,
+    "lng": 6.592701,
+    "f": ["cycle", "lane", "bus", "teeth", "contra"]
+  },
+  {
+    "id": "boumaboulevard-and-wittop-koningstraat",
+    "name": "Boumaboulevard & Wittop Koningstraat",
+    "kind": "signals",
+    "lat": 53.208103,
+    "lng": 6.591531,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "brailleweg-and-emmaviaduct",
+    "name": "Brailleweg & Emmaviaduct",
+    "kind": "roundabout",
+    "lat": 53.203876,
+    "lng": 6.564334,
+    "f": ["cycle", "bus", "teeth", "contra"]
+  },
+  {
+    "id": "brailleweg-and-vondellaan",
+    "name": "Brailleweg & Vondellaan",
+    "kind": "signals",
+    "lat": 53.199977,
+    "lng": 6.567231,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "c-g-wichmannstraat-and-van-swietenlaan",
+    "name": "C.G. Wichmannstraat & Van Swietenlaan",
+    "kind": "roundabout",
+    "lat": 53.189737,
+    "lng": 6.549713,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "damsterdiep-and-eltjo-ruggeweg",
+    "name": "Damsterdiep & Eltjo Ruggeweg",
+    "kind": "signals",
+    "lat": 53.222291,
+    "lng": 6.58915,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "damsterdiep-and-oostersluisweg",
+    "name": "Damsterdiep & Oostersluisweg",
+    "kind": "priority",
+    "lat": 53.225585,
+    "lng": 6.593187,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "damsterdiep-and-oostersluisweg-2",
+    "name": "Damsterdiep & Oostersluisweg",
+    "kind": "priority",
+    "lat": 53.226172,
+    "lng": 6.594512,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "damsterdiep-and-petrus-campersingel",
+    "name": "Damsterdiep & Petrus Campersingel",
+    "kind": "signals",
+    "lat": 53.21849,
+    "lng": 6.578463,
+    "f": ["cycle", "zebra", "contra"]
+  },
+  {
+    "id": "damsterdiep-and-schuitendiep",
+    "name": "Damsterdiep & Schuitendiep",
+    "kind": "plain",
+    "lat": 53.216993,
+    "lng": 6.574398,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "damsterdiep-and-zaagmuldersweg",
+    "name": "Damsterdiep & Zaagmuldersweg",
+    "kind": "plain",
+    "lat": 53.220509,
+    "lng": 6.583477,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "de-held-and-johan-van-zwedenlaan",
+    "name": "De Held & Johan van Zwedenlaan",
+    "kind": "roundabout",
+    "lat": 53.222342,
+    "lng": 6.513446,
+    "f": ["cycle", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "diamantlaan-and-dolomietstraat",
+    "name": "Diamantlaan & Dolomietstraat",
+    "kind": "plain",
+    "lat": 53.22216,
+    "lng": 6.52828,
+    "f": ["lane"]
+  },
+  {
+    "id": "diamantlaan-and-metaallaan",
+    "name": "Diamantlaan & Metaallaan",
+    "kind": "plain",
+    "lat": 53.221098,
+    "lng": 6.528768,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "diamantlaan-and-siersteenlaan",
+    "name": "Diamantlaan & Siersteenlaan",
+    "kind": "roundabout",
+    "lat": 53.225494,
+    "lng": 6.526587,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "duinkerkenstraat-and-antwerpenweg",
+    "name": "Duinkerkenstraat & Antwerpenweg",
+    "kind": "priority",
+    "lat": 53.2008,
+    "lng": 6.599805,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "duinkerkenstraat-and-helperpark",
+    "name": "Duinkerkenstraat & Helperpark",
+    "kind": "priority",
+    "lat": 53.202195,
+    "lng": 6.593751,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "duinkerkenstraat-and-helperweg",
+    "name": "Duinkerkenstraat & Helperweg",
+    "kind": "signals",
+    "lat": 53.201925,
+    "lng": 6.594955,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "edelsteenlaan-and-goudlaan",
+    "name": "Edelsteenlaan & Goudlaan",
+    "kind": "priority",
+    "lat": 53.230204,
+    "lng": 6.529232,
+    "f": ["lane", "zebra", "teeth"]
+  },
+  {
+    "id": "eendrachtskade-and-hoendiepskade",
+    "name": "Eendrachtskade & Hoendiepskade",
+    "kind": "priority",
+    "lat": 53.214763,
+    "lng": 6.551961,
+    "f": ["cycle", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "eikenlaan-and-dierenriemstraat",
+    "name": "Eikenlaan & Dierenriemstraat",
+    "kind": "signals",
+    "lat": 53.231374,
+    "lng": 6.545231,
+    "f": ["cycle", "lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "eikenlaan-and-kastanjelaan",
+    "name": "Eikenlaan & Kastanjelaan",
+    "kind": "priority",
+    "lat": 53.232829,
+    "lng": 6.553076,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "emingaheerd-and-albrondaheerd",
+    "name": "Emingaheerd & Albrondaheerd",
+    "kind": "priority",
+    "lat": 53.246708,
+    "lng": 6.590284,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "emingaheerd-and-berlageweg",
+    "name": "Emingaheerd & Berlageweg",
+    "kind": "roundabout",
+    "lat": 53.242081,
+    "lng": 6.58637,
+    "f": ["cycle", "bus"]
+  },
+  {
+    "id": "emmaviaduct-and-stationsweg",
+    "name": "Emmaviaduct & Stationsweg",
+    "kind": "signals",
+    "lat": 53.212199,
+    "lng": 6.561613,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "europaweg-and-griffeweg",
+    "name": "Europaweg & Griffeweg",
+    "kind": "signals",
+    "lat": 53.215744,
+    "lng": 6.581795,
+    "f": ["cycle", "bus", "teeth"]
+  },
+  {
+    "id": "europaweg-and-kieler-bocht",
+    "name": "Europaweg & Kieler Bocht",
+    "kind": "signals",
+    "lat": 53.205186,
+    "lng": 6.625699,
+    "f": ["cycle"]
+  },
+  {
+    "id": "friesestraatweg-and-edelsteenlaan",
+    "name": "Friesestraatweg & Edelsteenlaan",
+    "kind": "signals",
+    "lat": 53.230651,
+    "lng": 6.530926,
+    "f": []
+  },
+  {
+    "id": "friesestraatweg-and-friesestraatweg",
+    "name": "Friesestraatweg & Friesestraatweg",
+    "kind": "plain",
+    "lat": 53.220248,
+    "lng": 6.540827,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "friesestraatweg-and-hoendiep",
+    "name": "Friesestraatweg & Hoendiep",
+    "kind": "priority",
+    "lat": 53.214893,
+    "lng": 6.549818,
+    "f": ["cycle", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "friesestraatweg-and-kraneweg",
+    "name": "Friesestraatweg & Kraneweg",
+    "kind": "signals",
+    "lat": 53.216387,
+    "lng": 6.5474,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "friesestraatweg-and-laan-1940-1945",
+    "name": "Friesestraatweg & Laan 1940-1945",
+    "kind": "signals",
+    "lat": 53.220259,
+    "lng": 6.539833,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "friesestraatweg-and-metaallaan",
+    "name": "Friesestraatweg & Metaallaan",
+    "kind": "signals",
+    "lat": 53.222872,
+    "lng": 6.5375,
+    "f": []
+  },
+  {
+    "id": "friesestraatweg-and-plataanlaan",
+    "name": "Friesestraatweg & Plataanlaan",
+    "kind": "plain",
+    "lat": 53.234344,
+    "lng": 6.52551,
+    "f": ["cycle"]
+  },
+  {
+    "id": "friesestraatweg-and-pleiadenlaan",
+    "name": "Friesestraatweg & Pleiadenlaan",
+    "kind": "signals",
+    "lat": 53.226918,
+    "lng": 6.534154,
+    "f": ["cycle"]
+  },
+  {
+    "id": "gideonweg-and-oude-stamspoor",
+    "name": "Gideonweg & Oude Stamspoor",
+    "kind": "plain",
+    "lat": 53.204046,
+    "lng": 6.59373,
+    "f": ["fs"]
+  },
+  {
+    "id": "gotenburgweg-and-kieler-bocht",
+    "name": "Gotenburgweg & Kieler Bocht",
+    "kind": "roundabout",
+    "lat": 53.214248,
+    "lng": 6.602681,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "goudlaan-and-siersteenlaan",
+    "name": "Goudlaan & Siersteenlaan",
+    "kind": "roundabout",
+    "lat": 53.226535,
+    "lng": 6.531972,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "granpre-moli-reweg-and-cuypersweg",
+    "name": "Granpré Molièreweg & Cuypersweg",
+    "kind": "priority",
+    "lat": 53.24569,
+    "lng": 6.57778,
+    "f": ["teeth"]
+  },
+  {
+    "id": "groningerweg-and-borchsingel",
+    "name": "Groningerweg & Borchsingel",
+    "kind": "roundabout",
+    "lat": 53.197076,
+    "lng": 6.512627,
+    "f": ["cycle", "bus", "zebra", "teeth"]
+  },
+  {
+    "id": "groningerweg-and-noordzeeweg",
+    "name": "Groningerweg & Noordzeeweg",
+    "kind": "priority",
+    "lat": 53.243403,
+    "lng": 6.571661,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "groningerweg-and-winsumerweg",
+    "name": "Groningerweg & Winsumerweg",
+    "kind": "signals",
+    "lat": 53.242791,
+    "lng": 6.572968,
+    "f": ["cycle", "lane"]
+  },
+  {
+    "id": "h-w-mesdagplein-and-h-w-mesdagstraat",
+    "name": "H.W. Mesdagplein & H.W. Mesdagstraat",
+    "kind": "roundabout",
+    "lat": 53.216268,
+    "lng": 6.550989,
+    "f": ["cycle", "contra"]
+  },
+  {
+    "id": "hanzeplein-and-l-j-zielstraweg",
+    "name": "Hanzeplein & L.J. Zielstraweg",
+    "kind": "priority",
+    "lat": 53.220372,
+    "lng": 6.577451,
+    "f": ["zebra", "teeth"]
+  },
+  {
+    "id": "hanzeplein-and-petrus-campersingel",
+    "name": "Hanzeplein & Petrus Campersingel",
+    "kind": "signals",
+    "lat": 53.221078,
+    "lng": 6.578573,
+    "f": ["cycle", "lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "helperzoom-and-groenendaal",
+    "name": "Helperzoom & Groenendaal",
+    "kind": "plain",
+    "lat": 53.202535,
+    "lng": 6.588382,
+    "f": ["fs", "contra"]
+  },
+  {
+    "id": "helperzoom-and-helperweg",
+    "name": "Helperzoom & Helperweg",
+    "kind": "priority",
+    "lat": 53.200383,
+    "lng": 6.590902,
+    "f": ["cycle", "lane", "fs", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "hereweg-and-waterloolaan",
+    "name": "Hereweg & Waterloolaan",
+    "kind": "signals",
+    "lat": 53.206111,
+    "lng": 6.573791,
+    "f": ["cycle", "lane"]
+  },
+  {
+    "id": "hereweg-and-zuiderpark",
+    "name": "Hereweg & Zuiderpark",
+    "kind": "signals",
+    "lat": 53.212242,
+    "lng": 6.570454,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "herman-colleniusstraat-and-prinsesseweg",
+    "name": "Herman Colleniusstraat & Prinsesseweg",
+    "kind": "priority",
+    "lat": 53.219424,
+    "lng": 6.548361,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "hoendiep-and-diamantlaan",
+    "name": "Hoendiep & Diamantlaan",
+    "kind": "signals",
+    "lat": 53.214584,
+    "lng": 6.530473,
+    "f": ["cycle"]
+  },
+  {
+    "id": "hoendiep-and-energieweg",
+    "name": "Hoendiep & Energieweg",
+    "kind": "plain",
+    "lat": 53.213091,
+    "lng": 6.538031,
+    "f": ["cycle"]
+  },
+  {
+    "id": "hoendiep-and-johan-van-zwedenlaan",
+    "name": "Hoendiep & Johan van Zwedenlaan",
+    "kind": "roundabout",
+    "lat": 53.216355,
+    "lng": 6.512922,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "hoendiep-and-laan-1940-1945",
+    "name": "Hoendiep & Laan 1940-1945",
+    "kind": "roundabout",
+    "lat": 53.213074,
+    "lng": 6.54173,
+    "f": ["cycle", "teeth", "contra"]
+  },
+  {
+    "id": "hoendiep-and-vierverlatenweg",
+    "name": "Hoendiep & Vierverlatenweg",
+    "kind": "priority",
+    "lat": 53.216968,
+    "lng": 6.508615,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "hunsingolaan-and-peizerweg",
+    "name": "Hunsingolaan & Peizerweg",
+    "kind": "priority",
+    "lat": 53.20378,
+    "lng": 6.528174,
+    "f": ["cycle", "bus", "teeth"]
+  },
+  {
+    "id": "iepenlaan-and-eikenlaan",
+    "name": "Iepenlaan & Eikenlaan",
+    "kind": "priority",
+    "lat": 53.233564,
+    "lng": 6.556304,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "iepenlaan-and-plataanlaan",
+    "name": "Iepenlaan & Plataanlaan",
+    "kind": "priority",
+    "lat": 53.238151,
+    "lng": 6.554537,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "j-c-kapteynlaan-and-oosterhamrikkade",
+    "name": "J.C. Kapteynlaan & Oosterhamrikkade",
+    "kind": "signals",
+    "lat": 53.227377,
+    "lng": 6.570645,
+    "f": ["cycle", "lane", "bus", "zebra", "contra"]
+  },
+  {
+    "id": "johan-van-zwedenlaan-and-bangeweer",
+    "name": "Johan van Zwedenlaan & Bangeweer",
+    "kind": "priority",
+    "lat": 53.210333,
+    "lng": 6.513861,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "k-de-vriezestraat-and-dierenriemstraat",
+    "name": "K. de Vriezestraat & Dierenriemstraat",
+    "kind": "plain",
+    "lat": 53.22685,
+    "lng": 6.551177,
+    "f": ["cycle", "lane", "fs", "contra"]
+  },
+  {
+    "id": "kaapse-baan",
+    "name": "Kaapse Baan",
+    "kind": "roundabout",
+    "lat": 53.180039,
+    "lng": 6.552463,
+    "f": ["cycle"]
+  },
+  {
+    "id": "kardingerweg",
+    "name": "Kardingerweg",
+    "kind": "roundabout",
+    "lat": 53.236141,
+    "lng": 6.593294,
+    "f": ["cycle", "bus"]
+  },
+  {
+    "id": "kardingerweg-and-kardingerweg",
+    "name": "Kardingerweg & Kardingerweg",
+    "kind": "roundabout",
+    "lat": 53.237487,
+    "lng": 6.593979,
+    "f": ["cycle", "bus", "zebra"]
+  },
+  {
+    "id": "kastanjelaan-and-moesstraat",
+    "name": "Kastanjelaan & Moesstraat",
+    "kind": "plain",
+    "lat": 53.231108,
+    "lng": 6.55395,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "kerklaan-and-baanstraat",
+    "name": "Kerklaan & Baanstraat",
+    "kind": "plain",
+    "lat": 53.224481,
+    "lng": 6.55271,
+    "f": ["fs", "contra"]
+  },
+  {
+    "id": "kerklaan-and-kloosterstraat",
+    "name": "Kerklaan & Kloosterstraat",
+    "kind": "plain",
+    "lat": 53.224865,
+    "lng": 6.55228,
+    "f": ["fs", "zebra", "contra"]
+  },
+  {
+    "id": "kerklaan-and-kolfstraat",
+    "name": "Kerklaan & Kolfstraat",
+    "kind": "plain",
+    "lat": 53.224128,
+    "lng": 6.553066,
+    "f": ["fs", "contra"]
+  },
+  {
+    "id": "kerklaan-and-louise-henriettestraat",
+    "name": "Kerklaan & Louise Henriettestraat",
+    "kind": "plain",
+    "lat": 53.225444,
+    "lng": 6.551591,
+    "f": ["fs", "zebra", "contra"]
+  },
+  {
+    "id": "kerklaan-and-prof-dr-j-c-schoutelaan",
+    "name": "Kerklaan & Prof. Dr. J.C. Schoutelaan",
+    "kind": "plain",
+    "lat": 53.17668,
+    "lng": 6.606382,
+    "f": ["cycle", "fs"]
+  },
+  {
+    "id": "kerklaan-and-stadhouderslaan",
+    "name": "Kerklaan & Stadhouderslaan",
+    "kind": "plain",
+    "lat": 53.225961,
+    "lng": 6.550937,
+    "f": ["cycle", "fs", "zebra", "contra"]
+  },
+  {
+    "id": "kerklaan-and-verlengde-grachtstraat",
+    "name": "Kerklaan & Verlengde Grachtstraat",
+    "kind": "priority",
+    "lat": 53.223589,
+    "lng": 6.553541,
+    "f": ["fs", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "kieler-bocht-and-kattegat",
+    "name": "Kieler Bocht & Kattegat",
+    "kind": "signals",
+    "lat": 53.205629,
+    "lng": 6.62559,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "kijk-in-t-jatbrug-and-lopendediep",
+    "name": "Kijk in 't Jatbrug & Lopendediep",
+    "kind": "priority",
+    "lat": 53.220964,
+    "lng": 6.56072,
+    "f": ["lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "kluiverboom-and-akeleiweg",
+    "name": "Kluiverboom & Akeleiweg",
+    "kind": "roundabout",
+    "lat": 53.234935,
+    "lng": 6.603198,
+    "f": []
+  },
+  {
+    "id": "koningsweg",
+    "name": "Koningsweg",
+    "kind": "roundabout",
+    "lat": 53.226575,
+    "lng": 6.60634,
+    "f": []
+  },
+  {
+    "id": "korreweg-and-borneoplein",
+    "name": "Korreweg & Borneoplein",
+    "kind": "roundabout",
+    "lat": 53.229698,
+    "lng": 6.567451,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "korreweg-and-rodeweg",
+    "name": "Korreweg & Rodeweg",
+    "kind": "priority",
+    "lat": 53.226948,
+    "lng": 6.561482,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "kraneweg-and-herman-colleniusstraat",
+    "name": "Kraneweg & Herman Colleniusstraat",
+    "kind": "priority",
+    "lat": 53.217138,
+    "lng": 6.550323,
+    "f": ["lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "laan-1940-1945-and-suikerlaan",
+    "name": "Laan 1940-1945 & Suikerlaan",
+    "kind": "roundabout",
+    "lat": 53.211336,
+    "lng": 6.543982,
+    "f": []
+  },
+  {
+    "id": "laan-corpus-den-hoorn",
+    "name": "Laan Corpus den Hoorn",
+    "kind": "roundabout",
+    "lat": 53.198029,
+    "lng": 6.54679,
+    "f": ["cycle", "bus", "teeth"]
+  },
+  {
+    "id": "laan-corpus-den-hoorn-and-paterswoldseweg",
+    "name": "Laan Corpus den Hoorn & Paterswoldseweg",
+    "kind": "signals",
+    "lat": 53.19399,
+    "lng": 6.555205,
+    "f": ["cycle"]
+  },
+  {
+    "id": "laan-corpus-den-hoorn-and-stadsparkweg",
+    "name": "Laan Corpus den Hoorn & Stadsparkweg",
+    "kind": "roundabout",
+    "lat": 53.198865,
+    "lng": 6.546059,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "lijzijde-and-stuurboordswal",
+    "name": "Lijzijde & Stuurboordswal",
+    "kind": "plain",
+    "lat": 53.241975,
+    "lng": 6.622663,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "meerstadlaan-and-driebondsweg",
+    "name": "Meerstadlaan & Driebondsweg",
+    "kind": "plain",
+    "lat": 53.225457,
+    "lng": 6.619111,
+    "f": ["cycle"]
+  },
+  {
+    "id": "maximaweg-and-hereweg",
+    "name": "Máximaweg & Hereweg",
+    "kind": "signals",
+    "lat": 53.205506,
+    "lng": 6.574171,
+    "f": ["cycle"]
+  },
+  {
+    "id": "nieuwe-ebbingestraat-and-bedumerweg",
+    "name": "Nieuwe Ebbingestraat & Bedumerweg",
+    "kind": "priority",
+    "lat": 53.228601,
+    "lng": 6.560543,
+    "f": ["cycle", "lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "nieuwe-ebbingestraat-and-korreweg",
+    "name": "Nieuwe Ebbingestraat & Korreweg",
+    "kind": "priority",
+    "lat": 53.226658,
+    "lng": 6.560811,
+    "f": ["cycle", "bus", "zebra", "teeth"]
+  },
+  {
+    "id": "nijensteinheerd-and-wibenaheerd",
+    "name": "Nijensteinheerd & Wibenaheerd",
+    "kind": "roundabout",
+    "lat": 53.247013,
+    "lng": 6.605444,
+    "f": []
+  },
+  {
+    "id": "noorderstationsstraat-and-nieuwe-ebbingestraat",
+    "name": "Noorderstationsstraat & Nieuwe Ebbingestraat",
+    "kind": "priority",
+    "lat": 53.228148,
+    "lng": 6.560024,
+    "f": ["cycle", "lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "odenseweg",
+    "name": "Odenseweg",
+    "kind": "roundabout",
+    "lat": 53.223685,
+    "lng": 6.61197,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "odenseweg-and-meerstadlaan",
+    "name": "Odenseweg & Meerstadlaan",
+    "kind": "roundabout",
+    "lat": 53.224437,
+    "lng": 6.614774,
+    "f": ["cycle", "bus", "teeth"]
+  },
+  {
+    "id": "olgerweg-and-kieler-bocht",
+    "name": "Olgerweg & Kieler Bocht",
+    "kind": "priority",
+    "lat": 53.209528,
+    "lng": 6.625096,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "oostersingel-and-damsterdiep",
+    "name": "Oostersingel & Damsterdiep",
+    "kind": "priority",
+    "lat": 53.218161,
+    "lng": 6.577147,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "oostersingel-and-hanzeplein",
+    "name": "Oostersingel & Hanzeplein",
+    "kind": "priority",
+    "lat": 53.22024,
+    "lng": 6.57581,
+    "f": ["zebra", "teeth", "contra"]
+  },
+  {
+    "id": "oosterweg-and-rummerinkhof",
+    "name": "Oosterweg & Rummerinkhof",
+    "kind": "plain",
+    "lat": 53.176405,
+    "lng": 6.612267,
+    "f": ["fs", "contra"]
+  },
+  {
+    "id": "osloweg-and-bornholmstraat",
+    "name": "Osloweg & Bornholmstraat",
+    "kind": "plain",
+    "lat": 53.213538,
+    "lng": 6.595595,
+    "f": ["cycle"]
+  },
+  {
+    "id": "osloweg-and-gotenburgweg",
+    "name": "Osloweg & Gotenburgweg",
+    "kind": "priority",
+    "lat": 53.214902,
+    "lng": 6.602406,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "parkweg-and-emmaviaduct",
+    "name": "Parkweg & Emmaviaduct",
+    "kind": "signals",
+    "lat": 53.20752,
+    "lng": 6.5618,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "paterswoldseweg-and-eeldersingel",
+    "name": "Paterswoldseweg & Eeldersingel",
+    "kind": "signals",
+    "lat": 53.213713,
+    "lng": 6.555976,
+    "f": ["cycle", "lane", "bus", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "paterswoldseweg-and-flemingstraat",
+    "name": "Paterswoldseweg & Flemingstraat",
+    "kind": "plain",
+    "lat": 53.197776,
+    "lng": 6.557683,
+    "f": ["cycle", "contra"]
+  },
+  {
+    "id": "paterswoldseweg-and-groningerweg",
+    "name": "Paterswoldseweg & Groningerweg",
+    "kind": "roundabout",
+    "lat": 53.178551,
+    "lng": 6.542803,
+    "f": ["cycle"]
+  },
+  {
+    "id": "paterswoldseweg-and-laan-van-de-vrijheid",
+    "name": "Paterswoldseweg & Laan van de Vrijheid",
+    "kind": "signals",
+    "lat": 53.198437,
+    "lng": 6.558219,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "paterswoldseweg-and-leonard-springerlaan",
+    "name": "Paterswoldseweg & Leonard Springerlaan",
+    "kind": "signals",
+    "lat": 53.204056,
+    "lng": 6.55832,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "paterswoldseweg-and-parkweg",
+    "name": "Paterswoldseweg & Parkweg",
+    "kind": "signals",
+    "lat": 53.20665,
+    "lng": 6.558111,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "paterswoldseweg-and-peizerweg",
+    "name": "Paterswoldseweg & Peizerweg",
+    "kind": "signals",
+    "lat": 53.212069,
+    "lng": 6.555583,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "paterswoldseweg-and-zwaan",
+    "name": "Paterswoldseweg & Zwaan",
+    "kind": "plain",
+    "lat": 53.180115,
+    "lng": 6.545443,
+    "f": ["cycle"]
+  },
+  {
+    "id": "peizerweg-and-laan-1940-1945",
+    "name": "Peizerweg & Laan 1940-1945",
+    "kind": "plain",
+    "lat": 53.209981,
+    "lng": 6.547797,
+    "f": ["cycle", "contra"]
+  },
+  {
+    "id": "petrus-campersingel-and-l-j-zielstraweg",
+    "name": "Petrus Campersingel & L.J. Zielstraweg",
+    "kind": "plain",
+    "lat": 53.219296,
+    "lng": 6.578358,
+    "f": ["cycle", "contra"]
+  },
+  {
+    "id": "plataanlaan-and-zonnelaan",
+    "name": "Plataanlaan & Zonnelaan",
+    "kind": "signals",
+    "lat": 53.235698,
+    "lng": 6.538737,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "pleiadenlaan-and-zonnelaan",
+    "name": "Pleiadenlaan & Zonnelaan",
+    "kind": "signals",
+    "lat": 53.2288,
+    "lng": 6.543136,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "pop-dijkemaweg-and-akeleiweg",
+    "name": "Pop Dijkemaweg & Akeleiweg",
+    "kind": "priority",
+    "lat": 53.229458,
+    "lng": 6.592631,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "professor-uilkensweg-and-friesestraatweg",
+    "name": "Professor Uilkensweg & Friesestraatweg",
+    "kind": "roundabout",
+    "lat": 53.235837,
+    "lng": 6.5199,
+    "f": ["cycle"]
+  },
+  {
+    "id": "professor-uilkensweg-and-hoogeweg",
+    "name": "Professor Uilkensweg & Hoogeweg",
+    "kind": "priority",
+    "lat": 53.242209,
+    "lng": 6.521139,
+    "f": ["cycle", "lane", "teeth"]
+  },
+  {
+    "id": "professor-uilkensweg-and-wadwerd",
+    "name": "Professor Uilkensweg & Wadwerd",
+    "kind": "roundabout",
+    "lat": 53.237213,
+    "lng": 6.52052,
+    "f": ["cycle", "lane"]
+  },
+  {
+    "id": "rijksweg-and-beneluxweg",
+    "name": "Rijksweg & Beneluxweg",
+    "kind": "signals",
+    "lat": 53.228887,
+    "lng": 6.610944,
+    "f": ["cycle"]
+  },
+  {
+    "id": "rijksweg-and-beneluxweg-2",
+    "name": "Rijksweg & Beneluxweg",
+    "kind": "signals",
+    "lat": 53.228621,
+    "lng": 6.609585,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "rijksweg-and-pop-dijkemaweg",
+    "name": "Rijksweg & Pop Dijkemaweg",
+    "kind": "signals",
+    "lat": 53.226048,
+    "lng": 6.597182,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "rummerinkhof-and-emdaborg",
+    "name": "Rummerinkhof & Emdaborg",
+    "kind": "priority",
+    "lat": 53.176026,
+    "lng": 6.615377,
+    "f": ["fs", "teeth", "contra"]
+  },
+  {
+    "id": "rummerinkhof-and-ossewei",
+    "name": "Rummerinkhof & Ossewei",
+    "kind": "priority",
+    "lat": 53.176601,
+    "lng": 6.614912,
+    "f": ["fs", "teeth", "contra"]
+  },
+  {
+    "id": "ruskenveen-and-groningerweg",
+    "name": "Ruskenveen & Groningerweg",
+    "kind": "roundabout",
+    "lat": 53.199361,
+    "lng": 6.509845,
+    "f": ["bus", "teeth"]
+  },
+  {
+    "id": "ruskenveen-and-roderwolderdijk",
+    "name": "Ruskenveen & Roderwolderdijk",
+    "kind": "roundabout",
+    "lat": 53.200457,
+    "lng": 6.510848,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "sint-petersburgweg-and-stettinweg",
+    "name": "Sint-Petersburgweg & Stettinweg",
+    "kind": "priority",
+    "lat": 53.221041,
+    "lng": 6.602059,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "sontweg-and-eltjo-ruggeweg",
+    "name": "Sontweg & Eltjo Ruggeweg",
+    "kind": "signals",
+    "lat": 53.21904,
+    "lng": 6.591255,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "spilsluizen-and-ebbingebrug",
+    "name": "Spilsluizen & Ebbingebrug",
+    "kind": "signals",
+    "lat": 53.222214,
+    "lng": 6.565085,
+    "f": ["lane", "zebra", "box", "contra"]
+  },
+  {
+    "id": "sportlaan-and-laan-corpus-den-hoorn",
+    "name": "Sportlaan & Laan Corpus den Hoorn",
+    "kind": "signals",
+    "lat": 53.193215,
+    "lng": 6.55847,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "sportlaan-and-s-o-j-palmelaan",
+    "name": "Sportlaan & S.O.J. Palmelaan",
+    "kind": "roundabout",
+    "lat": 53.19184,
+    "lng": 6.557736,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "stettinweg",
+    "name": "Stettinweg",
+    "kind": "roundabout",
+    "lat": 53.216156,
+    "lng": 6.605656,
+    "f": []
+  },
+  {
+    "id": "stettinweg-and-osloweg",
+    "name": "Stettinweg & Osloweg",
+    "kind": "priority",
+    "lat": 53.216872,
+    "lng": 6.605078,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "stuurboordswal-and-lijzijde",
+    "name": "Stuurboordswal & Lijzijde",
+    "kind": "priority",
+    "lat": 53.241822,
+    "lng": 6.621856,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "turfsingel-and-ebbingebrug",
+    "name": "Turfsingel & Ebbingebrug",
+    "kind": "signals",
+    "lat": 53.221889,
+    "lng": 6.565444,
+    "f": ["lane", "zebra", "box", "contra"]
+  },
+  {
+    "id": "turfsingel-and-maagdenbrug",
+    "name": "Turfsingel & Maagdenbrug",
+    "kind": "priority",
+    "lat": 53.221996,
+    "lng": 6.56841,
+    "f": ["lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "van-iddekingeweg-and-verweystraat",
+    "name": "Van Iddekingeweg & Verweystraat",
+    "kind": "plain",
+    "lat": 53.197279,
+    "lng": 6.567323,
+    "f": ["lane", "zebra"]
+  },
+  {
+    "id": "van-iddekingeweg-and-vondellaan",
+    "name": "Van Iddekingeweg & Vondellaan",
+    "kind": "roundabout",
+    "lat": 53.197249,
+    "lng": 6.570198,
+    "f": ["cycle", "lane", "zebra"]
+  },
+  {
+    "id": "van-ketwich-verschuurlaan-and-laan-corpus-den-hoorn",
+    "name": "Van Ketwich Verschuurlaan & Laan Corpus den Hoorn",
+    "kind": "signals",
+    "lat": 53.192754,
+    "lng": 6.563194,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "van-ketwich-verschuurlaan-and-vestdijklaan",
+    "name": "Van Ketwich Verschuurlaan & Vestdijklaan",
+    "kind": "signals",
+    "lat": 53.193047,
+    "lng": 6.569408,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "van-ketwich-verschuurlaan-and-vondellaan",
+    "name": "Van Ketwich Verschuurlaan & Vondellaan",
+    "kind": "signals",
+    "lat": 53.19312,
+    "lng": 6.571015,
+    "f": ["cycle", "lane", "zebra", "teeth", "box"]
+  },
+  {
+    "id": "van-swietenlaan-and-laan-corpus-den-hoorn",
+    "name": "Van Swietenlaan & Laan Corpus den Hoorn",
+    "kind": "roundabout",
+    "lat": 53.194661,
+    "lng": 6.55056,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "veemarktstraat-and-meeuwerderweg",
+    "name": "Veemarktstraat & Meeuwerderweg",
+    "kind": "priority",
+    "lat": 53.214527,
+    "lng": 6.57732,
+    "f": ["cycle", "lane", "zebra", "teeth"]
+  },
+  {
+    "id": "verlengde-hereweg-and-de-savornin-lohmanlaan",
+    "name": "Verlengde Hereweg & De Savornin Lohmanlaan",
+    "kind": "priority",
+    "lat": 53.195834,
+    "lng": 6.581446,
+    "f": ["teeth", "contra"]
+  },
+  {
+    "id": "verlengde-hereweg-and-goeman-borgesiuslaan",
+    "name": "Verlengde Hereweg & Goeman Borgesiuslaan",
+    "kind": "signals",
+    "lat": 53.19482,
+    "lng": 6.582046,
+    "f": ["cycle", "lane", "zebra", "contra"]
+  },
+  {
+    "id": "verlengde-hereweg-and-van-iddekingeweg",
+    "name": "Verlengde Hereweg & Van Iddekingeweg",
+    "kind": "signals",
+    "lat": 53.199006,
+    "lng": 6.579463,
+    "f": ["cycle", "lane", "contra"]
+  },
+  {
+    "id": "verlengde-lodewijkstraat-and-boumaboulevard",
+    "name": "Verlengde Lodewijkstraat & Boumaboulevard",
+    "kind": "plain",
+    "lat": 53.205346,
+    "lng": 6.586896,
+    "f": ["cycle"]
+  },
+  {
+    "id": "vestdijklaan-and-verlengde-hereweg",
+    "name": "Vestdijklaan & Verlengde Hereweg",
+    "kind": "priority",
+    "lat": 53.187616,
+    "lng": 6.586178,
+    "f": ["cycle", "zebra", "teeth"]
+  },
+  {
+    "id": "vrydemalaan-and-s-s-rosensteinlaan",
+    "name": "Vrydemalaan & S.S. Rosensteinlaan",
+    "kind": "signals",
+    "lat": 53.226535,
+    "lng": 6.571704,
+    "f": ["cycle", "bus", "zebra", "contra"]
+  },
+  {
+    "id": "westersingel-and-aweg",
+    "name": "Westersingel & Aweg",
+    "kind": "priority",
+    "lat": 53.216382,
+    "lng": 6.557525,
+    "f": ["cycle", "bus", "teeth", "contra"]
+  },
+  {
+    "id": "westersingel-and-verlengde-visserstraat",
+    "name": "Westersingel & Verlengde Visserstraat",
+    "kind": "signals",
+    "lat": 53.218362,
+    "lng": 6.556246,
+    "f": ["lane", "zebra", "teeth", "box"]
+  },
+  {
+    "id": "wilgenlaan-and-bessemoerstraat",
+    "name": "Wilgenlaan & Bessemoerstraat",
+    "kind": "priority",
+    "lat": 53.229256,
+    "lng": 6.548695,
+    "f": ["fs", "zebra", "teeth"]
+  },
+  {
+    "id": "wilgenlaan-and-wilgenpad",
+    "name": "Wilgenlaan & Wilgenpad",
+    "kind": "priority",
+    "lat": 53.229579,
+    "lng": 6.548492,
+    "f": ["fs", "zebra", "teeth"]
+  },
+  {
+    "id": "wilhelminakade-and-westersingel",
+    "name": "Wilhelminakade & Westersingel",
+    "kind": "priority",
+    "lat": 53.219381,
+    "lng": 6.555655,
+    "f": ["cycle", "lane", "zebra", "teeth", "contra"]
+  },
+  {
+    "id": "winschoterweg-and-bornholmstraat",
+    "name": "Winschoterweg & Bornholmstraat",
+    "kind": "priority",
+    "lat": 53.205644,
+    "lng": 6.612805,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "winschoterweg-and-duinkerkenstraat",
+    "name": "Winschoterweg & Duinkerkenstraat",
+    "kind": "plain",
+    "lat": 53.196874,
+    "lng": 6.62237,
+    "f": ["cycle"]
+  },
+  {
+    "id": "winschoterweg-and-winschoterweg",
+    "name": "Winschoterweg & Winschoterweg",
+    "kind": "priority",
+    "lat": 53.202843,
+    "lng": 6.615069,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "zernikelaan-and-plataanlaan",
+    "name": "Zernikelaan & Plataanlaan",
+    "kind": "signals",
+    "lat": 53.236277,
+    "lng": 6.538449,
+    "f": ["cycle", "teeth"]
+  },
+  {
+    "id": "zonnelaan-and-eikenlaan",
+    "name": "Zonnelaan & Eikenlaan",
+    "kind": "signals",
+    "lat": 53.230764,
+    "lng": 6.541866,
+    "f": ["cycle", "zebra"]
+  },
+  {
+    "id": "zuiderweg-and-bangeweer",
+    "name": "Zuiderweg & Bangeweer",
+    "kind": "priority",
+    "lat": 53.210445,
+    "lng": 6.504409,
+    "f": ["cycle", "teeth", "contra"]
+  },
+  {
+    "id": "zuiderweg-and-ruskenveen",
+    "name": "Zuiderweg & Ruskenveen",
+    "kind": "roundabout",
+    "lat": 53.201237,
+    "lng": 6.512065,
+    "f": ["cycle", "teeth"]
+  }
 ]

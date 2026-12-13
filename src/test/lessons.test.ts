@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { lessons } from "@/lib/lessons";
@@ -12,4 +12,12 @@ describe("the six steps", () => {
       expect(lesson.spots.every((spots) => spots.length > 0)).toBe(true);
     },
   );
+
+  it("teaches the bike box at a junction whose street data really has one", () => {
+    const step = lessons.find((l) => l.id === "bikebox");
+    const data = JSON.parse(readFileSync(`public/junctions/${step?.junction.id}.json`, "utf8")) as {
+      marks: { t: string }[];
+    };
+    expect(data.marks.some((m) => m.t === "box")).toBe(true);
+  });
 });

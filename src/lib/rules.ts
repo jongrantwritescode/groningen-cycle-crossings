@@ -6,6 +6,7 @@ export const partOrder = [
   "signals",
   "teeth",
   "stop",
+  "bikebox",
   "cyclepath",
   "bikelane",
   "fietsstraat",
@@ -43,6 +44,12 @@ export const parts: Record<PartId, { label: string; dutch: string; description: 
     dutch: "Stopstreep",
     description:
       "A solid white line with a stop sign: come to a complete stop, also on a bike, then give way to all crossing traffic.",
+  },
+  bikebox: {
+    label: "Bike box",
+    dutch: "Fietsopstelstrook (OFOS)",
+    description:
+      "A red waiting area for bikes in front of the cars' stop line. At a red light, ride past the queue and wait in the box, where every driver can see you; on green you set off first.",
   },
   cyclepath: {
     label: "Cycle path",
@@ -125,7 +132,8 @@ export const kinds: Record<
       "Among those with green: traffic going straight on, and pedestrians crossing.",
       "Traffic turning across them — it lets the others pass first.",
     ],
-    takeaway: "Wait for your own bike light — and when it's green, still watch for turning traffic.",
+    takeaway:
+      "Wait for your own bike light — and when it's green, still watch for turning traffic.",
   },
   priority: {
     label: "Priority junction",
@@ -146,6 +154,7 @@ export const kinds: Record<
       "Traffic going straight on.",
       "Traffic turning left across oncoming traffic.",
     ],
-    takeaway: "No signs, no teeth, no lights? Whoever comes from the right goes first — bike or car.",
+    takeaway:
+      "No signs, no teeth, no lights? Whoever comes from the right goes first — bike or car.",
   },
 };

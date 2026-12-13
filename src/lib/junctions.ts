@@ -37,7 +37,16 @@ export type JunctionWay = {
 
 export type JunctionMark =
   | { t: "signal"; x: number; y: number }
-  | { t: "teeth" | "stop"; x: number; y: number; a: number; w: number; h: 0 | 1; on: "road" | "cycle" }
+  /** "box" is a bike box: the waiting area for bikes ahead of the cars' stop line at lights */
+  | {
+      t: "teeth" | "stop" | "box";
+      x: number;
+      y: number;
+      a: number;
+      w: number;
+      h: 0 | 1;
+      on: "road" | "cycle";
+    }
   | { t: "zebra"; x: number; y: number; a: number; w: number };
 
 /** The real layout of one junction: public/junctions/<id>.json */
@@ -60,7 +69,12 @@ export type Gallery = {
   items: { junction: JunctionSummary; level?: string }[];
 };
 
-function gallery(title: string, description: string, ids: string[], levels: string[] = []): Gallery {
+function gallery(
+  title: string,
+  description: string,
+  ids: string[],
+  levels: string[] = [],
+): Gallery {
   const items = ids.flatMap((id, i) => {
     const junction = junctions.find((j) => j.id === id);
     const level = levels[i];
@@ -149,15 +163,15 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   bikebox: gallery(
-    "Six traffic lights with bike lanes",
-    `Real junctions in Groningen where a bike lane leads up to the lights — the kind of place you find a bike box. The boxes themselves aren't in the map data. ${pick}`,
+    "Six traffic lights for bikes to wait at",
+    `The first four have a bike box in the map data, drawn in red in front of the cars. The last two are lights with bike lanes where no box is recorded — check on the street. ${pick}`,
     [
+      "westersingel-and-verlengde-visserstraat",
       "turfsingel-and-ebbingebrug",
       "spilsluizen-and-ebbingebrug",
+      "van-ketwich-verschuurlaan-and-vondellaan",
       "friesestraatweg-and-kraneweg",
-      "rijksweg-and-pop-dijkemaweg",
-      "parkweg-and-emmaviaduct",
-      "paterswoldseweg-and-eeldersingel",
+      "paterswoldseweg-and-parkweg",
     ],
   ),
 };
@@ -189,7 +203,10 @@ export function nearestJunction(
   let best: JunctionSummary | null = null;
   let bestDistance = maxMetres;
   for (const junction of list) {
-    const distance = Math.hypot((junction.lat - lat) * METRES_PER_DEGREE, (junction.lng - lng) * east);
+    const distance = Math.hypot(
+      (junction.lat - lat) * METRES_PER_DEGREE,
+      (junction.lng - lng) * east,
+    );
     if (distance <= bestDistance) {
       best = junction;
       bestDistance = distance;
