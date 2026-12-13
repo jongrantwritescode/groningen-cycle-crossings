@@ -411,6 +411,16 @@ function Index() {
         </section>
       </main>
 
+      <footer className="border-t-2 border-foreground bg-card px-4 py-4 text-xs text-muted-foreground sm:px-6">
+        <p className="max-w-4xl">
+          <strong className="font-semibold text-foreground">Disclaimer.</strong> Fietswijs is a
+          learning aid, not an official source and not legal advice. The drawings are made from
+          volunteer-mapped street data and can be incomplete or out of date; the cars and the "You"
+          bike are examples, not live traffic. On the street, always follow the actual signs, lights
+          and road markings and the Dutch traffic rules, and ride at your own risk.
+        </p>
+      </footer>
+
       <LessonModal
         lesson={lesson}
         step={stepIndex + 1}
