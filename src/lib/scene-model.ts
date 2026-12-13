@@ -1,0 +1,277 @@
+import type { JunctionData, JunctionWay } from "./junctions";
+import { partOrder, type PartId } from "./rules";
+
+/** Turns the real layout of a junction (metres) into what gets drawn on a 600x600 square. */
+
+export const SIZE = 600;
+type Pt = readonly [number, number];
+
+export type Stroke = {
+  part: PartId;
+  d: string;
+  width: number;
+  color: string;
+  dash?: string;
+  /** decoration such as a centre line: not a hover target */
+  inert?: boolean;
+  cap?: "butt";
+};
+export type FlowLine = { d: string; kind: "bike" | "car"; head: boolean };
+export type CrossMark = {
+  part: PartId;
+  type: "teeth" | "stop" | "zebra";
+  x: number;
+  y: number;
+  angle: number;
+  from: number;
+  to: number;
+};
+export type Label = { id: string; d: string; text: string };
+/** Lettered, never numbered: numbers are reserved for the order of priority. */
+export type Badge = { part: PartId; letter: string; x: number; y: number };
+export type SceneModel = {
+  scale: number;
+  strokes: Stroke[];
+  marks: CrossMark[];
+  signals: Pt[];
+  flows: FlowLine[];
+  labels: Label[];
+  badges: Badge[];
+};
+
+const colors = {
+  mainroad: "var(--scene-asphalt)",
+  street: "var(--scene-street)",
+  bus: "var(--scene-bus)",
+  bike: "var(--scene-bikepath)",
+  foot: "var(--scene-pavement)",
+  marking: "var(--scene-marking)",
+};
+
+function toPath(pts: readonly Pt[]): string {
+  return pts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+}
+
+function length(pts: readonly Pt[]): number {
+  let total = 0;
+  let prev: Pt | undefined;
+  for (const p of pts) {
+    if (prev) total += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+    prev = p;
+  }
+  return total;
+}
+
+/** Shifts a line sideways; positive = to the right of the direction of travel (y points down). */
+export function offset(pts: readonly Pt[], dist: number): Pt[] {
+  const clean: Pt[] = [];
+  for (const p of pts) {
+    const last = clean[clean.length - 1];
+    if (!last || Math.hypot(p[0] - last[0], p[1] - last[1]) > 0.01) clean.push(p);
+  }
+  const normal = (a: Pt, b: Pt): Pt => {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1;
+    return [-dy / len, dx / len];
+  };
+  return clean.map((p, i) => {
+    const prev = clean[i - 1];
+    const next = clean[i + 1];
+    const n1 = prev ? normal(prev, p) : undefined;
+    const n2 = next ? normal(p, next) : undefined;
+    const nx = (n1?.[0] ?? 0) + (n2?.[0] ?? 0);
+    const ny = (n1?.[1] ?? 0) + (n2?.[1] ?? 0);
+    const len = Math.hypot(nx, ny) || 1;
+    return [p[0] + (nx / len) * dist, p[1] + (ny / len) * dist] as const;
+  });
+}
+
+const inView = (p: Pt, margin = 0) =>
+  p[0] >= margin && p[0] <= SIZE - margin && p[1] >= margin && p[1] <= SIZE - margin;
+
+function roadPart(w: JunctionWay): PartId {
+  if (w.k === "bus") return "bus";
+  if (w.k === "cycle") return "cyclepath";
+  if (w.k === "foot") return "footpath";
+  if (w.k === "zebra") return "zebra";
+  if (w.fs) return "fietsstraat";
+  if (w.rb) return "roundabout";
+  return w.c === "main" ? "mainroad" : "street";
+}
+
+const drawRank: Record<PartId, number> = {
+  footpath: 0,
+  street: 1,
+  bus: 2,
+  mainroad: 3,
+  roundabout: 4,
+  fietsstraat: 5,
+  bikelane: 6,
+  cyclepath: 7,
+  zebra: 8,
+  contra: 9,
+  teeth: 9,
+  stop: 9,
+  signals: 9,
+};
+
+export function buildScene(j: JunctionData): SceneModel {
+  const s = SIZE / 2 / j.r;
+  const px = (x: number, y: number): Pt => [SIZE / 2 + x * s, SIZE / 2 + y * s];
+  const strokes: Stroke[] = [];
+  const flows: FlowLine[] = [];
+  const candidates = new Map<PartId, Pt[]>();
+  const labelBest = new Map<string, { pts: Pt[]; len: number; half: number }>();
+
+  const note = (part: PartId, pts: readonly Pt[]) => {
+    const list = candidates.get(part) ?? [];
+    let prev: Pt | undefined;
+    for (const p of pts) {
+      if (prev) list.push([(prev[0] + p[0]) / 2, (prev[1] + p[1]) / 2]);
+      list.push(p);
+      prev = p;
+    }
+    candidates.set(part, list);
+  };
+  const flow = (pts: readonly Pt[], kind: "bike" | "car") => {
+    if (pts.length < 2) return;
+    flows.push({ d: toPath(pts), kind, head: length(pts) >= 120 });
+  };
+
+  for (const w of j.ways) {
+    const pts: Pt[] = [];
+    for (let i = 0; i + 1 < w.p.length; i += 2) pts.push(px(w.p[i] ?? 0, w.p[i + 1] ?? 0));
+    if (pts.length < 2) continue;
+    const part = roadPart(w);
+    const width = w.w * s;
+    const d = toPath(pts);
+    const back = [...pts].reverse();
+    note(part, pts);
+
+    if (w.k === "foot") {
+      strokes.push({ part, d, width, color: colors.foot });
+      continue;
+    }
+    if (w.k === "zebra") {
+      strokes.push({ part, d, width, color: colors.marking, dash: `${0.55 * s} ${0.55 * s}`, cap: "butt" });
+      continue;
+    }
+    if (w.k === "cycle") {
+      strokes.push({ part, d, width: Math.max(width, 1.8 * s), color: colors.bike });
+      if (w.o) flow(pts, "bike");
+      else {
+        const side = Math.max(width / 4, 0.7 * s);
+        flow(offset(pts, side), "bike");
+        flow(offset(back, side), "bike");
+      }
+      continue;
+    }
+
+    // carriageways
+    const color = w.fs ? colors.bike : w.k === "bus" ? colors.bus : colors[w.c === "main" ? "mainroad" : "street"];
+    strokes.push({ part, d, width, color });
+    if (!w.o && !w.fs && w.c === "main" && w.w >= 5.5) {
+      strokes.push({ part, d, width: 1.3, color: colors.marking, dash: "9 9", inert: true, cap: "butt" });
+    }
+    const laneOffset = width / 2 - 0.85 * s;
+    const lane = (line: Pt[]) => {
+      strokes.push({ part: "bikelane", d: toPath(line), width: 1.5 * s, color: colors.bike, cap: "butt" });
+      note("bikelane", line);
+      flow(line, "bike");
+    };
+    if (w.br) lane(offset(pts, laneOffset));
+    if (w.bl) lane(w.o ? offset(pts, -laneOffset) : offset(back, laneOffset));
+
+    const kind = w.fs ? "bike" : "car";
+    if (w.o) {
+      flow(pts, kind);
+      if (w.ct) {
+        const against = offset(back, Math.max(width / 2 - 0.7 * s, 0));
+        flow(against, "bike");
+        note("contra", against);
+      }
+    } else {
+      flow(offset(pts, width / 4), kind);
+      flow(offset(back, width / 4), kind);
+    }
+
+    if (w.n && w.k === "road") {
+      // label only the stretch that is fully on the drawing, so names aren't cut off
+      let run: Pt[] = [];
+      let visible: Pt[] = [];
+      for (const p of [...pts, undefined]) {
+        if (p && inView(p, 24)) run.push(p);
+        else {
+          if (length(run) > length(visible)) visible = run;
+          run = [];
+        }
+      }
+      const len = length(visible);
+      const best = labelBest.get(w.n);
+      if (len >= w.n.length * 8 + 30 && (!best || len > best.len)) {
+        labelBest.set(w.n, { pts: visible, len, half: width / 2 });
+      }
+    }
+  }
+  strokes.sort((a, b) => drawRank[a.part] - drawRank[b.part] || Number(a.inert ?? false) - Number(b.inert ?? false));
+
+  const marks: CrossMark[] = [];
+  const signals: Pt[] = [];
+  for (const m of j.marks) {
+    const p = px(m.x, m.y);
+    if (!inView(p, 8)) continue;
+    if (m.t === "signal") {
+      signals.push(p);
+      note("signals", [p]);
+      continue;
+    }
+    const half = (m.w * s) / 2;
+    const part: PartId = m.t;
+    const twoWay = m.t !== "zebra" && m.h === 1;
+    marks.push({ part, type: m.t, x: p[0], y: p[1], angle: m.a, from: twoWay ? 0 : -half, to: half });
+    note(part, [p]);
+  }
+
+  const labels: Label[] = [...labelBest.entries()]
+    .sort((a, b) => b[1].len - a[1].len)
+    .slice(0, 4)
+    .map(([text, { pts, half }], i) => {
+      const first = pts[0];
+      const last = pts[pts.length - 1];
+      const leftToRight = !first || !last || last[0] >= first[0];
+      const line = offset(leftToRight ? pts : [...pts].reverse(), -(half + 9));
+      return { id: `street-label-${i}`, d: toPath(line), text };
+    });
+
+  // one lettered badge per kind of thing, spread out so they don't pile up
+  const badges: Badge[] = [];
+  const centre: Pt = [SIZE / 2, SIZE / 2];
+  for (const part of partOrder) {
+    const options = (candidates.get(part) ?? []).filter((p) => inView(p, 34));
+    let best: Pt | undefined;
+    let bestScore = -Infinity;
+    for (const p of options) {
+      let gap = 140;
+      for (const b of badges) gap = Math.min(gap, Math.hypot(p[0] - b.x, p[1] - b.y));
+      const score = gap - 0.2 * Math.hypot(p[0] - centre[0], p[1] - centre[1]);
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    }
+    if (!best) continue;
+    let [x, y] = best;
+    if (part === "teeth" || part === "stop" || part === "signals") {
+      // small markings: put the number beside them, not on top
+      const dx = x - centre[0];
+      const dy = y - centre[1];
+      const len = Math.hypot(dx, dy) || 1;
+      x += (dx / len) * 22;
+      y += (dy / len) * 22;
+    }
+    badges.push({ part, letter: String.fromCharCode(65 + badges.length), x, y });
+  }
+
+  return { scale: s, strokes, marks, signals, flows, labels, badges };
+}

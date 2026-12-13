@@ -1,0 +1,187 @@
+import { cn } from "@/lib/utils";
+import { parts, type PartId } from "@/lib/rules";
+import { SIZE, type CrossMark, type SceneModel } from "@/lib/scene-model";
+
+function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
+  const transform = `translate(${mark.x.toFixed(1)} ${mark.y.toFixed(1)}) rotate(${mark.angle})`;
+  if (mark.type === "zebra") {
+    return (
+      <line
+        transform={transform}
+        y1={mark.from}
+        y2={mark.to}
+        stroke="var(--scene-marking)"
+        strokeWidth={3 * scale}
+        strokeDasharray={`${0.55 * scale} ${0.55 * scale}`}
+      />
+    );
+  }
+  if (mark.type === "stop") {
+    return (
+      <line
+        transform={transform}
+        y1={mark.from}
+        y2={mark.to}
+        stroke="var(--scene-marking)"
+        strokeWidth={Math.max(0.6 * scale, 3.5)}
+      />
+    );
+  }
+  // shark teeth: points face the traffic that has to give way
+  const base = Math.max(1.1 * scale, 8);
+  const long = Math.max(1.6 * scale, 11);
+  const step = base * 1.3;
+  const count = Math.max(1, Math.floor((mark.to - mark.from - base * 0.3) / step));
+  const start = mark.from + (mark.to - mark.from - (count * step - base * 0.3)) / 2;
+  return (
+    <g
+      transform={transform}
+      fill="var(--scene-marking)"
+      stroke="var(--scene-ink)"
+      strokeWidth={1}
+      strokeLinejoin="round"
+    >
+      <line y1={mark.from} y2={mark.to} stroke="transparent" strokeWidth={long * 2} fill="none" />
+      {Array.from({ length: count }, (_, i) => {
+        const y = start + i * step;
+        return <polygon key={i} points={`0,${y} 0,${y + base} ${-long},${y + base / 2}`} />;
+      })}
+    </g>
+  );
+}
+
+function SignalIcon({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+      <rect
+        x={-5.5}
+        y={-12.5}
+        width={11}
+        height={25}
+        rx={3.5}
+        fill="var(--scene-ink)"
+        stroke="var(--scene-marking)"
+        strokeWidth={1.5}
+      />
+      <circle cy={-7} r={2.6} fill="var(--scene-sign-red)" />
+      <circle r={2.6} fill="var(--scene-amber)" />
+      <circle cy={7} r={2.6} fill="var(--scene-light-green)" />
+    </g>
+  );
+}
+
+export function JunctionScene({
+  model,
+  name,
+  active,
+  onActivate,
+}: {
+  model: SceneModel;
+  name: string;
+  active: PartId | null;
+  onActivate: (part: PartId) => void;
+}) {
+  const hot = (part: PartId) => ({
+    className: cn("scene-part", active === part && "is-active"),
+    onMouseEnter: () => onActivate(part),
+    onClick: () => onActivate(part),
+  });
+
+  return (
+    <svg
+      viewBox={`0 0 ${SIZE} ${SIZE}`}
+      className="block h-auto w-full"
+      role="group"
+      aria-label={`Drawing of ${name}`}
+    >
+      <defs>
+        {(["bike", "car"] as const).map((kind) => (
+          <marker
+            key={kind}
+            id={`arrow-${kind}`}
+            viewBox="0 0 10 10"
+            refX="5"
+            refY="5"
+            markerWidth="4.5"
+            markerHeight="4.5"
+            orient="auto"
+          >
+            <path d="M0 0L10 5L0 10z" fill={`var(--scene-flow-${kind})`} />
+          </marker>
+        ))}
+        {model.labels.map((label) => (
+          <path key={label.id} id={label.id} d={label.d} />
+        ))}
+      </defs>
+
+      <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />
+
+      <g aria-hidden="true" fill="none" strokeLinejoin="round">
+        {model.strokes.map((stroke, i) => (
+          <path
+            key={i}
+            d={stroke.d}
+            stroke={stroke.color}
+            strokeWidth={stroke.width}
+            strokeLinecap={stroke.cap ?? "round"}
+            strokeDasharray={stroke.dash}
+            {...(stroke.inert ? { pointerEvents: "none" } : hot(stroke.part))}
+          />
+        ))}
+      </g>
+
+      <g aria-hidden="true">
+        {model.flows.map((flow, i) => (
+          <path
+            key={i}
+            d={flow.d}
+            className={`flow flow-${flow.kind}`}
+            markerEnd={flow.head ? `url(#arrow-${flow.kind})` : undefined}
+          />
+        ))}
+      </g>
+
+      <g aria-hidden="true">
+        {model.marks.map((mark, i) => (
+          <g key={i} {...hot(mark.part)}>
+            <Marking mark={mark} scale={model.scale} />
+          </g>
+        ))}
+        {model.signals.map(([x, y], i) => (
+          <g key={i} {...hot("signals")}>
+            <SignalIcon x={x} y={y} />
+          </g>
+        ))}
+      </g>
+
+      <g aria-hidden="true" className="scene-label">
+        {model.labels.map((label) => (
+          <text key={label.id}>
+            <textPath href={`#${label.id}`} startOffset="50%">
+              {label.text}
+            </textPath>
+          </text>
+        ))}
+      </g>
+
+      {model.badges.map((badge) => (
+        <g
+          key={badge.part}
+          role="button"
+          tabIndex={0}
+          aria-label={parts[badge.part].label}
+          aria-pressed={active === badge.part}
+          className={cn("scene-part scene-badge", active === badge.part && "is-active")}
+          onMouseEnter={() => onActivate(badge.part)}
+          onFocus={() => onActivate(badge.part)}
+          onClick={() => onActivate(badge.part)}
+        >
+          <circle cx={badge.x} cy={badge.y} r={13} />
+          <text x={badge.x} y={badge.y}>
+            {badge.letter}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}

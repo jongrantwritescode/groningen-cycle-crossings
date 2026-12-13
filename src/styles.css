@@ -115,24 +115,26 @@
   --sidebar-border: oklch(0.86 0.03 92);
   --sidebar-ring: oklch(0.46 0.18 260);
 
+  /* Junction types (map dots mirror these in GroningenMap.tsx) */
+  --kind-roundabout: oklch(0.5 0.17 262);
+  --kind-signals: oklch(0.6 0.18 32);
+  --kind-priority: oklch(0.79 0.16 90);
+  --kind-plain: oklch(0.57 0.02 262);
+
   /* Intersection drawings */
   --scene-grass: oklch(0.84 0.1 138);
   --scene-asphalt: oklch(0.45 0.015 262);
-  --scene-brick: oklch(0.66 0.06 45);
+  --scene-street: oklch(0.56 0.012 262);
+  --scene-bus: oklch(0.36 0.02 262);
+  --scene-amber: oklch(0.82 0.16 80);
   --scene-bikepath: oklch(0.6 0.15 30);
   --scene-pavement: oklch(0.87 0.012 85);
   --scene-marking: oklch(0.99 0 0);
   --scene-ink: oklch(0.2 0.04 262);
-  --scene-sign-blue: oklch(0.46 0.18 260);
   --scene-sign-red: oklch(0.56 0.22 27);
-  --scene-sign-yellow: oklch(0.86 0.17 90);
   --scene-light-green: oklch(0.78 0.2 145);
-  --scene-light-off: oklch(0.32 0.01 262);
-  --scene-car: oklch(0.8 0.03 240);
-  --scene-you: oklch(0.89 0.16 95);
   --scene-flow-bike: oklch(0.88 0.12 205);
   --scene-flow-car: oklch(0.9 0.16 95);
-  --scene-flow-wait: oklch(0.99 0 0);
   --scene-highlight: oklch(0.89 0.16 95);
 }
 
@@ -173,10 +175,10 @@
   stroke: var(--scene-ink);
   stroke-width: 2.5;
 }
-.scene-part.is-active .scene-badge circle {
+.scene-badge.is-active circle {
   fill: var(--scene-highlight);
 }
-.scene-part:focus-visible .scene-badge circle {
+.scene-badge:focus-visible circle {
   stroke: var(--ring);
   stroke-width: 5;
 }
@@ -191,21 +193,32 @@
 }
 .flow {
   fill: none;
-  stroke-width: 5;
+  stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 14 12;
+  stroke-dasharray: 10 10;
   pointer-events: none;
 }
 .flow-bike {
   stroke: var(--scene-flow-bike);
+  stroke-width: 2.5;
+}
+.scene-label {
+  pointer-events: none;
+}
+.scene-label text {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--scene-ink);
+  stroke: var(--scene-grass);
+  stroke-width: 3.5px;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 .flow-car {
   stroke: var(--scene-flow-car);
-}
-.flow-wait {
-  stroke: var(--scene-flow-wait);
-  stroke-dasharray: 3 9;
 }
 @media (prefers-reduced-motion: no-preference) {
   .flow-bike,
@@ -215,7 +228,7 @@
 }
 @keyframes flow-move {
   from {
-    stroke-dashoffset: 26;
+    stroke-dashoffset: 20;
   }
   to {
     stroke-dashoffset: 0;
