@@ -305,6 +305,43 @@ function BikeBoxScene() {
   );
 }
 
+/**
+ * Where the priority numbers sit in each drawing: entry 0 holds the spots for whoever goes first,
+ * in the same order as the lesson's "Who goes first" list.
+ */
+const orderSpots: Record<SceneId, [number, number][][]> = {
+  sharkteeth: [
+    [
+      [106, 327],
+      [514, 273],
+      [432, 233],
+    ],
+    [[294, 462]],
+  ],
+  roundabout: [[[392, 460]], [[346, 196]], [[286, 560]]],
+  equal: [[[500, 278]], [[284, 478]], [[186, 322]]],
+  allgreen: [
+    [
+      [316, 384],
+      [486, 222],
+    ],
+    [
+      [330, 484],
+      [270, 106],
+      [106, 330],
+    ],
+  ],
+  fietsstraat: [
+    [
+      [266, 338],
+      [472, 262],
+    ],
+    [[160, 338]],
+    [[286, 500]],
+  ],
+  bikebox: [[[516, 230]], [[322, 330]], [[272, 478]]],
+};
+
 const scenes: Record<SceneId, () => ReactElement> = {
   sharkteeth: SharkTeethScene,
   roundabout: RoundaboutScene,
@@ -325,6 +362,18 @@ export function LessonScene({ scene, title }: { scene: SceneId; title: string })
     >
       <SceneDefs />
       <Scene />
+      <g aria-hidden="true" className="scene-order">
+        {orderSpots[scene].map((spots, i) =>
+          spots.map(([x, y]) => (
+            <g key={`${i}-${x}-${y}`}>
+              <circle cx={x} cy={y} r={12} />
+              <text x={x} y={y}>
+                {i + 1}
+              </text>
+            </g>
+          )),
+        )}
+      </g>
     </svg>
   );
 }

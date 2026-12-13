@@ -1,5 +1,6 @@
-import { Camera, ExternalLink, PencilRuler } from "lucide-react";
+import { Camera, ExternalLink, Map as MapIcon, PencilRuler } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 import { cn } from "@/lib/utils";
@@ -30,19 +31,16 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
       )
       .then(({ data }) => {
         const el = ref.current;
-        const from = data.location?.latLng;
         const pano = data.location?.pano;
         if (cancelled || !el) return;
-        if (!from || !pano) {
+        if (!pano) {
           setStatus("none");
           return;
         }
-        // look from where the photo was taken towards the middle of the junction
-        const east = (lng - from.lng()) * Math.cos((lat * Math.PI) / 180);
-        const heading = (Math.atan2(east, lat - from.lat()) * 180) / Math.PI;
+        // every view of a junction starts facing north, like the drawing
         new google.maps.StreetViewPanorama(el, {
           pano,
-          pov: { heading, pitch: -5 },
+          pov: { heading: 0, pitch: -5 },
           zoom: 0,
           addressControl: false,
           fullscreenControl: false,
@@ -84,50 +82,188 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
   );
 }
 
+/** A top-down map of the same square of ground as the drawing: same centre, same scale, north up. */
+function TopDownMap({
+  lat,
+  lng,
+  radius,
+  name,
+  overlay,
+}: {
+  lat: number;
+  lng: number;
+  radius: number;
+  name: string;
+  overlay?: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  // the element on the map that covers the drawing's square of ground; the overlay renders into it
+  const [square, setSquare] = useState<HTMLDivElement | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+
+  useEffect(() => {
+    let cancelled = false;
+    let layer: google.maps.OverlayView | null = null;
+    const stop = onMapsRefused(() => setStatus("failed"));
+    loadMaps()
+      .then(() => {
+        const el = ref.current;
+        if (cancelled || !el) return;
+        // the drawing shows 2 x radius metres across its width; pick the zoom that does the same
+        const metresPerPixel = (2 * radius) / Math.max(el.clientWidth, 1);
+        const zoom = Math.log2((156_543.03392 * Math.cos((lat * Math.PI) / 180)) / metresPerPixel);
+        const map = new google.maps.Map(el, {
+          center: { lat, lng },
+          zoom,
+          isFractionalZoomEnabled: true,
+          heading: 0,
+          tilt: 0,
+          clickableIcons: false,
+          streetViewControl: false,
+          fullscreenControl: false,
+          rotateControl: false,
+          mapTypeControl: true,
+        });
+
+        // Same metres-per-degree as scripts/build_junctions.py, so the overlay lands where it was measured.
+        const north = radius / 110_540;
+        const east = radius / (111_320 * Math.cos((53.2194 * Math.PI) / 180));
+        const bounds = new google.maps.LatLngBounds(
+          { lat: lat - north, lng: lng - east },
+          { lat: lat + north, lng: lng + east },
+        );
+        const div = document.createElement("div");
+        div.style.position = "absolute";
+        div.style.pointerEvents = "none";
+        const made = new google.maps.OverlayView();
+        layer = made;
+        made.onAdd = () => made.getPanes()?.overlayLayer.appendChild(div);
+        made.onRemove = () => div.remove();
+        // called on every pan and zoom: keeps the square glued to its ground
+        made.draw = () => {
+          const projection = made.getProjection();
+          const sw = projection?.fromLatLngToDivPixel(bounds.getSouthWest());
+          const ne = projection?.fromLatLngToDivPixel(bounds.getNorthEast());
+          if (!sw || !ne) return;
+          div.style.left = `${sw.x}px`;
+          div.style.top = `${ne.y}px`;
+          div.style.width = `${ne.x - sw.x}px`;
+          div.style.height = `${sw.y - ne.y}px`;
+        };
+        made.setMap(map);
+        setSquare(div);
+        setStatus((s) => (s === "failed" ? s : "ready"));
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("failed");
+      });
+    return () => {
+      cancelled = true;
+      stop();
+      layer?.setMap(null);
+      setSquare(null);
+    };
+  }, [lat, lng, radius]);
+
+  return (
+    <div className="relative aspect-square bg-card">
+      <div ref={ref} className="absolute inset-0 isolate" aria-label={`Map of ${name}`} />
+      {square && overlay ? createPortal(overlay, square) : null}
+      {status !== "ready" && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card p-6 text-center text-sm text-muted-foreground">
+          <p>{status === "loading" ? "Loading the map…" : "The map couldn't load right now."}</p>
+          {status === "failed" && (
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-primary underline"
+            >
+              Open this spot in Google Maps <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type View = "drawing" | "map" | "street";
+const views: { id: View; label: string; icon: typeof MapIcon }[] = [
+  { id: "drawing", label: "Drawing", icon: PencilRuler },
+  { id: "map", label: "Map", icon: MapIcon },
+  { id: "street", label: "Street view", icon: Camera },
+];
+
 const choice =
   "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors";
 
-/** The drawing of a junction with a switch to real street view photos of the same spot. */
+/** The drawing of a junction, with a switch to a map and to street view photos of the same spot. */
 export function DrawingOrStreetView({
   lat,
   lng,
+  radius = 46,
   name,
+  mapOverlay,
   children,
 }: {
   lat: number;
   lng: number;
+  /** the drawing's arrows, markings, letters and numbers, laid over the map when the two match */
+  mapOverlay?: ReactNode;
+  /** half the width of ground the drawing shows, in metres */
+  radius?: number;
   name: string;
   children: ReactNode;
 }) {
-  const [street, setStreet] = useState(false);
+  const [view, setView] = useState<View>("drawing");
+  const [seen, setSeen] = useState<ReadonlySet<View>>(() => new Set());
+  const show = (next: View) => {
+    setView(next);
+    setSeen((prev) => new Set(prev).add(next));
+  };
   return (
     <>
       <div
         role="group"
-        aria-label="Drawing or street view"
-        className="mb-3 inline-flex gap-1 rounded-full border-2 border-foreground bg-card p-1"
+        aria-label="Drawing, map or street view"
+        className="mb-3 inline-flex max-w-full flex-wrap gap-1 rounded-3xl border-2 border-foreground bg-card p-1"
       >
-        <button
-          type="button"
-          aria-pressed={!street}
-          onClick={() => setStreet(false)}
-          className={cn(choice, street ? "hover:bg-muted" : "bg-primary text-primary-foreground")}
-        >
-          <PencilRuler className="h-4 w-4" /> Drawing
-        </button>
-        <button
-          type="button"
-          aria-pressed={street}
-          onClick={() => setStreet(true)}
-          className={cn(choice, street ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
-        >
-          <Camera className="h-4 w-4" /> Street view
-        </button>
+        {views.map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => show(id)}
+            className={cn(
+              choice,
+              view === id ? "bg-primary text-primary-foreground" : "hover:bg-muted",
+            )}
+          >
+            <Icon className="h-4 w-4" /> {label}
+          </button>
+        ))}
       </div>
       <div className="overflow-hidden rounded-xl border-2 border-foreground shadow-pop">
-        {/* the drawing stays in place underneath so its letters and hover state survive a look at the street */}
-        <div hidden={street}>{children}</div>
-        {street && <Panorama lat={lat} lng={lng} name={name} />}
+        {/* the drawing stays in place underneath so its letters and hover state survive a look elsewhere */}
+        <div hidden={view !== "drawing"}>{children}</div>
+        {/* loaded on first use, then kept: no second load, and the visitor's position is remembered */}
+        {seen.has("map") && (
+          <div hidden={view !== "map"}>
+            <TopDownMap
+              lat={lat}
+              lng={lng}
+              radius={radius}
+              name={name}
+              {...(mapOverlay ? { overlay: mapOverlay } : {})}
+            />
+          </div>
+        )}
+        {seen.has("street") && (
+          <div hidden={view !== "street"}>
+            <Panorama lat={lat} lng={lng} name={name} />
+          </div>
+        )}
       </div>
     </>
   );

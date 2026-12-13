@@ -38,7 +38,19 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
-        <DrawingOrStreetView lat={junction.lat} lng={junction.lng} name={junction.name}>
+        <DrawingOrStreetView
+          lat={junction.lat}
+          lng={junction.lng}
+          {...(data ? { radius: data.r } : {})}
+          {...(model
+            ? {
+                mapOverlay: (
+                  <JunctionScene model={model} name={junction.name} active={active} overlay />
+                ),
+              }
+            : {})}
+          name={junction.name}
+        >
           {model ? (
             <JunctionScene
               model={model}
@@ -146,6 +158,11 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
           <h3 id="who-goes-first" className="font-display text-base font-extrabold">
             Who goes first
           </h3>
+          {model && model.order.length > 0 && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              The numbers in the drawing show this at each row of shark teeth.
+            </p>
+          )}
           <ol className="mt-2 flex flex-col gap-1.5 text-sm">
             {kind.order.map((step, i) => (
               <li key={step} className="flex gap-2.5">

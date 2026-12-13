@@ -82,7 +82,7 @@ function LessonBody({
         </DialogHeader>
 
         <p className="text-sm font-medium text-primary">
-          Roll over a letter in the drawing, or pick one below.
+          Roll over a letter in the drawing, or pick one below. The numbers show who goes first.
         </p>
 
         <ol className="flex flex-col gap-2">

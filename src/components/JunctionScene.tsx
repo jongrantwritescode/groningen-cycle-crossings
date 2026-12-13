@@ -76,6 +76,7 @@ export function JunctionScene({
   active = null,
   onActivate,
   still = false,
+  overlay = false,
 }: {
   model: SceneModel;
   name: string;
@@ -83,7 +84,11 @@ export function JunctionScene({
   onActivate?: (part: PartId) => void;
   /** a plain picture: no motion, no letters, nothing to roll over */
   still?: boolean;
+  /** only what sits on top of the streets (arrows, markings, letters, numbers), to lay over a map */
+  overlay?: boolean;
 }) {
+  // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
+  const arrow = overlay ? "map-arrow" : "arrow";
   const hot = (part: PartId) =>
     still
       ? {}
@@ -96,7 +101,7 @@ export function JunctionScene({
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className={cn("block h-auto w-full", still && "scene-still")}
+      className={cn("block h-auto w-full", still && "scene-still", overlay && "scene-overlay")}
       role={still ? "img" : "group"}
       aria-label={`Drawing of ${name}`}
     >
@@ -104,7 +109,7 @@ export function JunctionScene({
         {(["bike", "car"] as const).map((kind) => (
           <marker
             key={kind}
-            id={`arrow-${kind}`}
+            id={`${arrow}-${kind}`}
             viewBox="0 0 10 10"
             refX="5"
             refY="5"
@@ -116,15 +121,15 @@ export function JunctionScene({
           </marker>
         ))}
         {/* label paths are looked up by id, which several still pictures on one page would share */}
-        {!still && model.labels.map((label) => (
-          <path key={label.id} id={label.id} d={label.d} />
-        ))}
+        {!still &&
+          !overlay &&
+          model.labels.map((label) => <path key={label.id} id={label.id} d={label.d} />)}
       </defs>
 
-      <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />
+      {!overlay && <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />}
 
       <g aria-hidden="true" fill="none" strokeLinejoin="round">
-        {model.strokes.map((stroke, i) => (
+        {(overlay ? [] : model.strokes).map((stroke, i) => (
           <path
             key={i}
             d={stroke.d}
@@ -143,7 +148,7 @@ export function JunctionScene({
             key={i}
             d={flow.d}
             className={`flow flow-${flow.kind}`}
-            markerEnd={flow.head ? `url(#arrow-${flow.kind})` : undefined}
+            markerEnd={flow.head ? `url(#${arrow}-${flow.kind})` : undefined}
           />
         ))}
       </g>
@@ -162,33 +167,49 @@ export function JunctionScene({
       </g>
 
       <g aria-hidden="true" className="scene-label">
-        {!still && model.labels.map((label) => (
-          <text key={label.id}>
-            <textPath href={`#${label.id}`} startOffset="50%">
-              {label.text}
-            </textPath>
-          </text>
-        ))}
+        {!still &&
+          !overlay &&
+          model.labels.map((label) => (
+            <text key={label.id}>
+              <textPath href={`#${label.id}`} startOffset="50%">
+                {label.text}
+              </textPath>
+            </text>
+          ))}
       </g>
 
-      {!still && model.badges.map((badge) => (
-        <g
-          key={badge.part}
-          role="button"
-          tabIndex={0}
-          aria-label={parts[badge.part].label}
-          aria-pressed={active === badge.part}
-          className={cn("scene-part scene-badge", active === badge.part && "is-active")}
-          onMouseEnter={() => onActivate?.(badge.part)}
-          onFocus={() => onActivate?.(badge.part)}
-          onClick={() => onActivate?.(badge.part)}
-        >
-          <circle cx={badge.x} cy={badge.y} r={13} />
-          <text x={badge.x} y={badge.y}>
-            {badge.letter}
-          </text>
+      {!still && (
+        <g aria-hidden="true" className="scene-order">
+          {model.order.map((mark, i) => (
+            <g key={i}>
+              <circle cx={mark.x} cy={mark.y} r={11} />
+              <text x={mark.x} y={mark.y}>
+                {mark.n}
+              </text>
+            </g>
+          ))}
         </g>
-      ))}
+      )}
+
+      {!still &&
+        model.badges.map((badge) => (
+          <g
+            key={badge.part}
+            role="button"
+            tabIndex={overlay ? -1 : 0}
+            aria-label={parts[badge.part].label}
+            aria-pressed={active === badge.part}
+            className={cn("scene-part scene-badge", active === badge.part && "is-active")}
+            onMouseEnter={() => onActivate?.(badge.part)}
+            onFocus={() => onActivate?.(badge.part)}
+            onClick={() => onActivate?.(badge.part)}
+          >
+            <circle cx={badge.x} cy={badge.y} r={13} />
+            <text x={badge.x} y={badge.y}>
+              {badge.letter}
+            </text>
+          </g>
+        ))}
     </svg>
   );
 }

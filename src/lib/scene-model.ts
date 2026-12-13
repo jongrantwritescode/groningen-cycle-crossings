@@ -29,8 +29,11 @@ export type CrossMark = {
 export type Label = { id: string; d: string; text: string };
 /** Lettered, never numbered: numbers are reserved for the order of priority. */
 export type Badge = { part: PartId; letter: string; x: number; y: number };
+/** Where a priority number sits: 1 goes first. Only placed where the markings say who waits. */
+export type OrderMark = { n: number; x: number; y: number };
 export type SceneModel = {
   scale: number;
+  order: OrderMark[];
   strokes: Stroke[];
   marks: CrossMark[];
   signals: Pt[];
@@ -154,7 +157,14 @@ export function buildScene(j: JunctionData): SceneModel {
       continue;
     }
     if (w.k === "zebra") {
-      strokes.push({ part, d, width, color: colors.marking, dash: `${0.55 * s} ${0.55 * s}`, cap: "butt" });
+      strokes.push({
+        part,
+        d,
+        width,
+        color: colors.marking,
+        dash: `${0.55 * s} ${0.55 * s}`,
+        cap: "butt",
+      });
       continue;
     }
     if (w.k === "cycle") {
@@ -169,14 +179,32 @@ export function buildScene(j: JunctionData): SceneModel {
     }
 
     // carriageways
-    const color = w.fs ? colors.bike : w.k === "bus" ? colors.bus : colors[w.c === "main" ? "mainroad" : "street"];
+    const color = w.fs
+      ? colors.bike
+      : w.k === "bus"
+        ? colors.bus
+        : colors[w.c === "main" ? "mainroad" : "street"];
     strokes.push({ part, d, width, color });
     if (!w.o && !w.fs && w.c === "main" && w.w >= 5.5) {
-      strokes.push({ part, d, width: 1.3, color: colors.marking, dash: "9 9", inert: true, cap: "butt" });
+      strokes.push({
+        part,
+        d,
+        width: 1.3,
+        color: colors.marking,
+        dash: "9 9",
+        inert: true,
+        cap: "butt",
+      });
     }
     const laneOffset = width / 2 - 0.85 * s;
     const lane = (line: Pt[]) => {
-      strokes.push({ part: "bikelane", d: toPath(line), width: 1.5 * s, color: colors.bike, cap: "butt" });
+      strokes.push({
+        part: "bikelane",
+        d: toPath(line),
+        width: 1.5 * s,
+        color: colors.bike,
+        cap: "butt",
+      });
       note("bikelane", line);
       flow(line, "bike");
     };
@@ -214,7 +242,10 @@ export function buildScene(j: JunctionData): SceneModel {
       }
     }
   }
-  strokes.sort((a, b) => drawRank[a.part] - drawRank[b.part] || Number(a.inert ?? false) - Number(b.inert ?? false));
+  strokes.sort(
+    (a, b) =>
+      drawRank[a.part] - drawRank[b.part] || Number(a.inert ?? false) - Number(b.inert ?? false),
+  );
 
   const marks: CrossMark[] = [];
   const signals: Pt[] = [];
@@ -229,7 +260,15 @@ export function buildScene(j: JunctionData): SceneModel {
     const half = (m.w * s) / 2;
     const part: PartId = m.t;
     const twoWay = m.t !== "zebra" && m.h === 1;
-    marks.push({ part, type: m.t, x: p[0], y: p[1], angle: m.a, from: twoWay ? 0 : -half, to: half });
+    marks.push({
+      part,
+      type: m.t,
+      x: p[0],
+      y: p[1],
+      angle: m.a,
+      from: twoWay ? 0 : -half,
+      to: half,
+    });
     note(part, [p]);
   }
 
@@ -273,5 +312,44 @@ export function buildScene(j: JunctionData): SceneModel {
     badges.push({ part, letter: String.fromCharCode(65 + badges.length), x, y });
   }
 
-  return { scale: s, strokes, marks, signals, flows, labels, badges };
+  // Shark teeth and stop lines say who waits: 2 behind the row, 1 on what it gives way to.
+  // The points of the teeth face against the direction the way runs, towards whoever waits.
+  const order: OrderMark[] = [];
+  if (j.kind === "priority") {
+    const clear = (p: Pt) =>
+      inView(p, 16) && badges.every((b) => Math.hypot(b.x - p[0], b.y - p[1]) > 27);
+    const far = (p: Pt, n: number, gap: number) =>
+      order.every((o) => o.n !== n || Math.hypot(o.x - p[0], o.y - p[1]) > gap);
+    const spots = marks
+      .filter((m) => m.type !== "zebra")
+      .sort(
+        (a, b) =>
+          Math.hypot(a.x - centre[0], a.y - centre[1]) -
+          Math.hypot(b.x - centre[0], b.y - centre[1]),
+      )
+      .slice(0, 4)
+      .map((m) => {
+        const a = (m.angle * Math.PI) / 180;
+        const mid = (m.from + m.to) / 2;
+        // the first free spot along the way, stepping away from the row past any letter
+        const at = (direction: 1 | -1) => {
+          const options = [30, 46, 62].map((along): Pt => [
+            m.x + direction * along * Math.cos(a) - mid * Math.sin(a),
+            m.y + direction * along * Math.sin(a) + mid * Math.cos(a),
+          ]);
+          return options.find(clear) ?? options.find((p) => inView(p, 16));
+        };
+        return { waits: at(-1), goes: at(1) };
+      });
+    for (const { waits } of spots) {
+      if (waits && far(waits, 2, 44)) order.push({ n: 2, x: waits[0], y: waits[1] });
+    }
+    for (const { goes } of spots) {
+      // a spot that itself waits at another row keeps its 2
+      if (goes && far(goes, 2, 36) && far(goes, 1, 70))
+        order.push({ n: 1, x: goes[0], y: goes[1] });
+    }
+  }
+
+  return { scale: s, order, strokes, marks, signals, flows, labels, badges };
 }

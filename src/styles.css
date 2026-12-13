@@ -191,6 +191,23 @@
   stroke: var(--ring);
   stroke-width: 5;
 }
+/* priority numbers in a drawing: who goes first, matching the "Who goes first" list */
+.scene-order {
+  pointer-events: none;
+}
+.scene-order circle {
+  fill: var(--primary);
+  stroke: var(--primary-foreground);
+  stroke-width: 2;
+}
+.scene-order text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  fill: var(--primary-foreground);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 .scene-badge text {
   font-family: var(--font-display);
   font-weight: 800;
@@ -242,6 +259,10 @@
   .flow-car {
     animation: flow-move 1.1s linear infinite;
   }
+}
+/* laid over a map: arrows need a dark edge to read on pale streets */
+.scene-overlay .flow {
+  filter: drop-shadow(0 0 1.5px var(--scene-ink));
 }
 .scene-still .flow {
   animation: none;
