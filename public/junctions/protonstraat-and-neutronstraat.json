@@ -1,0 +1,1 @@
+{"id":"protonstraat-and-neutronstraat","name":"Protonstraat & Neutronstraat","kind":"priority","r":46.0,"ways":[{"k":"road","c":"local","n":"Protonstraat","w":5.2,"p":[-26.1,-68.8,0.0,-0.0,26.0,67.0]},{"k":"road","c":"local","n":"Neutronstraat","w":5.2,"p":[0.0,-0.0,5.8,-1.9,243.9,-80.8]}],"marks":[{"t":"teeth","x":5.8,"y":-1.9,"a":162,"w":5.2,"h":1,"on":"road"}]}

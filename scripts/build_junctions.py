@@ -5,7 +5,8 @@
 2. python3 scripts/build_junctions.py <that file>
 
 Writes public/junctions/<id>.json (one real-layout drawing per junction, in metres
-around its centre) and src/lib/junction-index.json (the dots on the map).
+around its centre), src/lib/junction-index.json (the dots on the map) and
+public/junctions-minor.json (smaller junctions: drawn, reachable by clicking the map, no dot).
 
 QUERY:
 [out:json][timeout:180][bbox:53.170,6.490,53.265,6.640];
@@ -19,6 +20,7 @@ SRC = sys.argv[1]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "junctions"
 INDEX = ROOT / "src" / "lib" / "junction-index.json"
+MINOR = ROOT / "public" / "junctions-minor.json"  # [id, name, kind, lat, lng] rows, loaded on demand
 INNER = (53.176, 6.502, 53.259, 6.628)  # junction centres must sit inside the download
 LAT0 = 53.2194
 MX = 111320 * math.cos(math.radians(LAT0))
@@ -156,31 +158,41 @@ for w in ways:
 # also every junction along a bicycle street (fietsstraat), main road or not
 cands = [nid for nid, v in arms.items()
          if (v["main"] >= 3 and v["slow"] >= 1) or nid in rb_nodes or (v["fs"] >= 1 and v["all"] >= 3)]
-parent = {n: n for n in cands}
+# every other meeting of three or more street arms: drawn too, but without a dot on the map
+cand_set = set(cands)
+minor_cands = [nid for nid, v in arms.items() if v["all"] >= 3 and nid not in cand_set]
 
 
-def find(n):
-    while parent[n] != n:
-        parent[n] = parent[parent[n]]
-        n = parent[n]
-    return n
+def cluster(nodes, reach):
+    """Groups junction nodes that lie within `reach` metres of each other."""
+    parent = {n: n for n in nodes}
+
+    def find(n):
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+
+    cell = reach + 7.0
+    grid = collections.defaultdict(list)
+    for n in nodes:
+        p = node_pos[n]
+        grid[(int(p[0] * MY // cell), int(p[1] * MX // cell))].append(n)
+    for (gx, gy), members in grid.items():
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for m in grid.get((gx + dx, gy + dy), ()):
+                    for n in members:
+                        if n < m and dist_m(node_pos[n], node_pos[m]) <= reach:
+                            parent[find(n)] = find(m)
+    out = collections.defaultdict(list)
+    for n in nodes:
+        out[find(n)].append(n)
+    return list(out.values())
 
 
-CELL = 45.0
-grid = collections.defaultdict(list)
-for n in cands:
-    p = node_pos[n]
-    grid[(int(p[0] * MY // CELL), int(p[1] * MX // CELL))].append(n)
-for (gx, gy), members in grid.items():
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
-            for m in grid.get((gx + dx, gy + dy), ()):
-                for n in members:
-                    if n < m and dist_m(node_pos[n], node_pos[m]) <= 38:
-                        parent[find(n)] = find(m)
-clusters = collections.defaultdict(list)
-for n in cands:
-    clusters[find(n)].append(n)
+# dotted junctions first, so their ids never depend on the smaller ones
+groups = [(m, False) for m in cluster(cands, 38)] + [(m, True) for m in cluster(minor_cands, 22)]
 
 sig_nodes = [e for e in point_nodes if e["tags"]["highway"] == "traffic_signals"]
 gw_nodes = [e for e in point_nodes if e["tags"]["highway"] == "give_way"]
@@ -251,8 +263,8 @@ def merge(pieces):
 if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
-index, used = [], set()
-for members in clusters.values():
+index, minor_index, used, centres = [], [], set(), []
+for members, minor in groups:
     pts = [node_pos[n] for n in members]
     c = ((min(p[0] for p in pts) + max(p[0] for p in pts)) / 2, (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2)
     if not (INNER[0] <= c[0] <= INNER[2] and INNER[1] <= c[1] <= INNER[3]):
@@ -260,6 +272,8 @@ for members in clusters.values():
     extent = max(dist_m(c, p) for p in pts)
     if extent > 110:
         continue
+    if minor and any(abs(c[0] - m[0]) < 0.0006 and dist_m(c, m) < 45 for m in centres):
+        continue  # already inside the drawing of a dotted junction
     r = min(95.0, max(46.0, extent + 36))
     is_rb = any(n in rb_nodes for n in members)
     if is_rb and len([n for n in members if n in rb_nodes]) < 4:
@@ -349,9 +363,15 @@ for members in clusters.values():
         ("teeth", any(m["t"] == "teeth" for m in marks)), ("contra", has(lambda w: w.get("ct")))) if ok]
     (OUT / f"{jid}.json").write_text(json.dumps(
         {"id": jid, "name": name, "kind": kind, "r": round(r, 1), "ways": out_ways, "marks": marks}, separators=(",", ":"), ensure_ascii=False))
-    index.append({"id": jid, "name": name, "kind": kind, "lat": round(c[0], 6), "lng": round(c[1], 6), "f": feats})
+    if minor:
+        minor_index.append([jid, name, kind, round(c[0], 6), round(c[1], 6)])
+    else:
+        centres.append(c)
+        index.append({"id": jid, "name": name, "kind": kind, "lat": round(c[0], 6), "lng": round(c[1], 6), "f": feats})
 
 index.sort(key=lambda j: j["name"])
 INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=0))
+MINOR.write_text(json.dumps(minor_index, ensure_ascii=False, separators=(",", ":")))
+print(len(minor_index), "smaller junctions without a dot")
 print(len(index), "junctions", collections.Counter(j["kind"] for j in index))
 print("features", collections.Counter(f for j in index for f in j["f"]))

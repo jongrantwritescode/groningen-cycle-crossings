@@ -81,22 +81,27 @@ export function GroningenMap({
   pins,
   visited,
   onSelect,
+  onMapClick,
 }: {
   pins: MapPin[];
   visited: ReadonlySet<string>;
   onSelect: (id: string) => void;
+  /** a click beside the pins: where it landed and how far (in metres) a click may be off at this zoom */
+  onMapClick?: ((lat: number, lng: number, reach: number) => void) | undefined;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef(new Map<string, google.maps.Marker>());
   const onSelectRef = useRef(onSelect);
+  const onMapClickRef = useRef(onMapClick);
   const visitedRef = useRef(visited);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
     onSelectRef.current = onSelect;
+    onMapClickRef.current = onMapClick;
     visitedRef.current = visited;
-  }, [onSelect, visited]);
+  }, [onSelect, onMapClick, visited]);
 
   useEffect(() => {
     let cancelled = false;
@@ -112,6 +117,7 @@ export function GroningenMap({
         (highlighted.length > 0 ? highlighted : pins).forEach((p) =>
           bounds.extend({ lat: p.lat, lng: p.lng }),
         );
+        const created = mapRef.current === null;
         const map =
           mapRef.current ??
           new google.maps.Map(el, {
@@ -124,6 +130,16 @@ export function GroningenMap({
             styles: [{ featureType: "poi", stylers: [{ visibility: "off" }] }],
           });
         mapRef.current = map;
+        if (created) {
+          map.addListener("click", (event: google.maps.MapMouseEvent) => {
+            const spot = event.latLng;
+            if (!spot) return;
+            // about 24 pixels at the current zoom, and never less than 40 m
+            const metresPerPixel =
+              (156_543 * Math.cos((spot.lat() * Math.PI) / 180)) / 2 ** (map.getZoom() ?? 13);
+            onMapClickRef.current?.(spot.lat(), spot.lng(), Math.max(40, 24 * metresPerPixel));
+          });
+        }
         map.fitBounds(bounds, 50);
         pins.forEach((pin) => {
           const marker = new google.maps.Marker({

@@ -181,3 +181,33 @@ export async function fetchJunction(id: string): Promise<JunctionData> {
   if (!response.ok) throw new Error(`Junction ${id} could not be loaded (${response.status})`);
   return (await response.json()) as JunctionData;
 }
+
+/** Smaller junctions: drawn like the others and opened by clicking the map, but without a dot. */
+export async function fetchMinorJunctions(): Promise<JunctionSummary[]> {
+  const response = await fetch("/junctions-minor.json");
+  if (!response.ok) throw new Error(`Smaller junctions could not be loaded (${response.status})`);
+  const rows = (await response.json()) as [string, string, JunctionKind, number, number][];
+  return rows.map(([id, name, kind, lat, lng]) => ({ id, name, kind, lat, lng }));
+}
+
+const METRES_PER_DEGREE = 111_320;
+
+/** The junction closest to a clicked spot, or null when none lies within `maxMetres`. */
+export function nearestJunction(
+  list: readonly JunctionSummary[],
+  lat: number,
+  lng: number,
+  maxMetres: number,
+): JunctionSummary | null {
+  const east = Math.cos((lat * Math.PI) / 180) * METRES_PER_DEGREE;
+  let best: JunctionSummary | null = null;
+  let bestDistance = maxMetres;
+  for (const junction of list) {
+    const distance = Math.hypot((junction.lat - lat) * METRES_PER_DEGREE, (junction.lng - lng) * east);
+    if (distance <= bestDistance) {
+      best = junction;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}

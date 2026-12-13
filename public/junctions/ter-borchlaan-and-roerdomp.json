@@ -1,0 +1,1 @@
+{"id":"ter-borchlaan-and-roerdomp","name":"Ter Borchlaan & Roerdomp","kind":"priority","r":46.0,"ways":[{"k":"road","c":"local","n":"Ter Borchlaan","w":5.2,"p":[18.7,72.0,0.0,-0.0,-22.9,-80.9]},{"k":"road","c":"local","n":"Roerdomp","w":5.2,"p":[0.0,-0.0,7.2,-1.8,114.2,-29.1]}],"marks":[{"t":"teeth","x":7.2,"y":-1.8,"a":166,"w":5.2,"h":1,"on":"road"}]}

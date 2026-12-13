@@ -1,16 +1,20 @@
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Images } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
+import { ComingSoonModal } from "@/components/ComingSoonModal";
 import { GroningenMap, type MapPin } from "@/components/GroningenMap";
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
 import {
   featured,
+  fetchMinorJunctions,
   junctions,
   lessonGalleries,
   mainGallery,
+  nearestJunction,
   type JunctionKind,
 } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
@@ -95,8 +99,25 @@ function Index() {
   // the open junction was picked from
   const [galleryKey, setGalleryKey] = useState<string | null>(null);
   const [fromGallery, setFromGallery] = useState<string | null>(null);
+  const [comingSoon, setComingSoon] = useState(false);
+  // smaller junctions have no dot; they are opened by clicking their spot on the full map
+  const { data: minor = [] } = useQuery({
+    queryKey: ["minor-junctions"],
+    queryFn: fetchMinorJunctions,
+    staleTime: Infinity,
+    enabled: exploring,
+  });
+  const clickMap = useCallback(
+    (lat: number, lng: number, reach: number) => {
+      const hit = nearestJunction([...junctions, ...minor], lat, lng, reach);
+      if (hit) open(hit.id);
+      else setComingSoon(true);
+    },
+    [minor, open],
+  );
   const close = useCallback(() => {
     setOpenId(null);
+    setComingSoon(false);
     setGalleryKey(null);
     setFromGallery(null);
   }, []);
@@ -118,7 +139,9 @@ function Index() {
 
   const stepIndex = exploring ? -1 : lessons.findIndex((l) => l.id === openId);
   const lesson = lessons[stepIndex] ?? null;
-  const junction = lesson ? null : (junctions.find((j) => j.id === openId) ?? null);
+  const junction = lesson
+    ? null
+    : (junctions.find((j) => j.id === openId) ?? minor.find((j) => j.id === openId) ?? null);
   const pickFromGallery = (id: string) => {
     setFromGallery(galleryKey);
     setGalleryKey(null);
@@ -179,7 +202,7 @@ function Index() {
 
         <p className="shrink-0 rounded-full border-2 border-foreground bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">
           {exploring
-            ? `${junctions.filter((j) => visited.has(j.id)).length} explored`
+            ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
             : `${stepsDone}/${lessons.length} steps`}
         </p>
       </header>
@@ -192,8 +215,8 @@ function Index() {
                 Now explore the real thing.
               </h1>
               <p className="mt-3 text-sm text-muted-foreground">
-                Every dot on the map is a real junction in Groningen. Click one to see how it is
-                laid out, which way traffic flows, and what each lane and marking means.
+                Every dot on the map is a real junction in Groningen — and you can click any other
+                crossing of streets too. Click one to see how it is laid out, which way traffic flows, and what each lane and marking means.
               </p>
             </div>
 
@@ -350,6 +373,7 @@ function Index() {
             pins={exploring ? junctionPins : stepPins}
             visited={visited}
             onSelect={open}
+            onMapClick={exploring ? clickMap : undefined}
           />
         </section>
       </main>
@@ -374,6 +398,7 @@ function Index() {
         onBack={backFromGallery}
         onClose={close}
       />
+      <ComingSoonModal open={comingSoon && exploring} onBack={close} />
       <JunctionModal
         junction={junction}
         backLabel={fromGallery ? "Back to the six junctions" : "Back to the map"}

@@ -41,3 +41,6 @@ use the editor.
 - Keep the OpenStreetMap credit in the drawing pop-up (ODbL requires it).
 - The "See more" gallery (`src/components/MoreModal.tsx`) reuses `JunctionScene` with `still` for its pictures; its junctions and difficulty labels are the `harder` list in `src/lib/junctions.ts`, labelled with words, not numbers. Why: numbers are reserved for priority and the six steps.
 - Every pop-up takes an `onBack` and shows the shared `backButton` at its top-left; the page decides where back leads. Why: the owner wants a back arrow in every pop-up.
+- Each step's "See more" examples are `lessonGalleries` in `src/lib/junctions.ts`, keyed by lesson id; `src/test/galleries.test.ts` checks every gallery has six existing junctions. Why: ids come from the generated data and can vanish when the script is re-run.
+- `build_junctions.py` also draws smaller junctions (any meeting of three street arms): listed in `public/junctions-minor.json`, fetched only in the explore view, never bundled and never given a dot. Dotted junctions are clustered first so their ids stay stable. Why: thousands of rows would bloat the bundle and clutter the map.
+- A click on the explore map opens `nearestJunction` within reach (about 24 px, at least 40 m); no hit shows `ComingSoonModal`. Why: the owner wants any spot clickable and a "coming soon" where no drawing exists.
