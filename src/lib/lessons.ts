@@ -134,6 +134,60 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: "equal",
+    location: "H.W. Mesdagstraat & Taco Mesdagstraat",
+    lat: 53.2166827,
+    lng: 6.552583,
+    title: "Priority to the right",
+    dutch: "Rechts gaat voor",
+    intro:
+      "A quiet residential crossing with no signs, no lights and no markings. One simple rule decides who goes.",
+    order: [
+      "The car coming from your right.",
+      "You, on the bike.",
+      "The car coming from your left — it waits for you.",
+    ],
+    takeaway: "No signs or teeth? Whoever comes from your right goes first — bike or car.",
+    scene: "equal",
+    parts: [
+      {
+        id: "you",
+        label: "You, riding north",
+        dutch: "Jij",
+        description:
+          "You count as a full 'driver' here. The right-hand rule works for bikes exactly as it does for cars.",
+      },
+      {
+        id: "right",
+        label: "Car from your right",
+        dutch: "Verkeer van rechts",
+        description:
+          "This car comes from your right, so it goes first. Slow down early so the driver can see that you are giving way.",
+      },
+      {
+        id: "left",
+        label: "Car from your left",
+        dutch: "Verkeer van links",
+        description:
+          "For this driver, you are the one coming from the right — so they must wait for you. Check that they really are slowing down.",
+      },
+      {
+        id: "nomarks",
+        label: "No markings at all",
+        dutch: "Gelijkwaardige kruising",
+        description:
+          "No shark teeth, no signs, no lights: this is an 'equal' junction. That absence is your cue to use the right-hand rule.",
+      },
+      {
+        id: "zone",
+        label: "30 zone",
+        dutch: "Zone 30",
+        description:
+          "Residential areas are usually 30 km/h zones, and almost every crossing inside them is an equal junction.",
+      },
+    ],
+  },
+  {
     id: "allgreen",
     location: "Zonnelaan & Eikenlaan",
     lat: 53.2307839,
@@ -230,60 +284,6 @@ export const lessons: Lesson[] = [
         dutch: "Uitrit",
         description:
           "Where a side street crosses a continuous pavement, it counts as an exit. Anyone coming out of it gives way to everybody, pedestrians included.",
-      },
-    ],
-  },
-  {
-    id: "equal",
-    location: "H.W. Mesdagstraat & Taco Mesdagstraat",
-    lat: 53.2166827,
-    lng: 6.552583,
-    title: "Priority to the right",
-    dutch: "Rechts gaat voor",
-    intro:
-      "A quiet residential crossing with no signs, no lights and no markings. One simple rule decides who goes.",
-    order: [
-      "The car coming from your right.",
-      "You, on the bike.",
-      "The car coming from your left — it waits for you.",
-    ],
-    takeaway: "No signs or teeth? Whoever comes from your right goes first — bike or car.",
-    scene: "equal",
-    parts: [
-      {
-        id: "you",
-        label: "You, riding north",
-        dutch: "Jij",
-        description:
-          "You count as a full 'driver' here. The right-hand rule works for bikes exactly as it does for cars.",
-      },
-      {
-        id: "right",
-        label: "Car from your right",
-        dutch: "Verkeer van rechts",
-        description:
-          "This car comes from your right, so it goes first. Slow down early so the driver can see that you are giving way.",
-      },
-      {
-        id: "left",
-        label: "Car from your left",
-        dutch: "Verkeer van links",
-        description:
-          "For this driver, you are the one coming from the right — so they must wait for you. Check that they really are slowing down.",
-      },
-      {
-        id: "nomarks",
-        label: "No markings at all",
-        dutch: "Gelijkwaardige kruising",
-        description:
-          "No shark teeth, no signs, no lights: this is an 'equal' junction. That absence is your cue to use the right-hand rule.",
-      },
-      {
-        id: "zone",
-        label: "30 zone",
-        dutch: "Zone 30",
-        description:
-          "Residential areas are usually 30 km/h zones, and almost every crossing inside them is an equal junction.",
       },
     ],
   },
