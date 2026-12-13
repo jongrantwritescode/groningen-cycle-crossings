@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 
 import { JunctionScene } from "@/components/JunctionScene";
 import { DrawingOrStreetView } from "@/components/StreetView";
@@ -14,7 +14,7 @@ import {
 import { backButton } from "@/components/MoreModal";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
-import { buildScene } from "@/lib/scene-model";
+import { buildScene, SIZE } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
 
 const legend = [
@@ -25,14 +25,46 @@ const legend = [
   { label: "Footpath", swatch: "bg-(--scene-pavement) border border-border" },
 ];
 
-function LessonBody({ junction }: { junction: JunctionSummary }) {
+/** What a guided step says about its junction, in place of the general text for that kind. */
+export type StepText = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  order: string[];
+  takeaway: string;
+  /** metres from the centre (x east, y south), per entry of `order` */
+  spots: [number, number][][];
+};
+
+export function JunctionBody({
+  junction,
+  step,
+  footer,
+}: {
+  junction: JunctionSummary;
+  step?: StepText | undefined;
+  footer?: ReactNode;
+}) {
   const [active, setActive] = useState<PartId | null>(null);
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["junction", junction.id],
     queryFn: () => fetchJunction(junction.id),
     staleTime: Infinity,
   });
-  const model = useMemo(() => (data ? buildScene(data) : null), [data]);
+  const model = useMemo(() => {
+    if (!data) return null;
+    const built = buildScene(data);
+    if (!step) return built;
+    // a step places its own priority numbers, matching its "Who goes first" list
+    const order = step.spots.flatMap((spots, i) =>
+      spots.map(([x, y]) => ({
+        n: i + 1,
+        x: SIZE / 2 + x * built.scale,
+        y: SIZE / 2 + y * built.scale,
+      })),
+    );
+    return { ...built, order };
+  }, [data, step]);
   const kind = kinds[junction.kind];
 
   return (
@@ -101,12 +133,20 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
       <div className="flex min-w-0 flex-col gap-4 p-5 sm:p-6">
         <DialogHeader>
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-            {kind.label}
+            {step?.eyebrow ?? kind.label}
           </p>
           <DialogTitle className="font-display text-2xl leading-tight sm:text-3xl">
-            {junction.name}
+            {step?.title ?? junction.name}
           </DialogTitle>
-          <DialogDescription className="text-sm">{kind.intro}</DialogDescription>
+          <DialogDescription className="text-sm">
+            {step ? (
+              <>
+                <span className="font-medium text-foreground">{junction.name}.</span> {step.intro}
+              </>
+            ) : (
+              kind.intro
+            )}
+          </DialogDescription>
         </DialogHeader>
 
         {model && (
@@ -160,16 +200,18 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
           </h3>
           {model && model.order.length > 0 && (
             <p className="mt-1 text-xs text-muted-foreground">
-              The numbers in the drawing show this at each row of shark teeth.
+              {step
+                ? "The numbers in the drawing show where each one is."
+                : "The numbers in the drawing show this at each row of shark teeth."}
             </p>
           )}
           <ol className="mt-2 flex flex-col gap-1.5 text-sm">
-            {kind.order.map((step, i) => (
-              <li key={step} className="flex gap-2.5">
+            {(step?.order ?? kind.order).map((entry, i) => (
+              <li key={entry} className="flex gap-2.5">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xs font-extrabold text-primary-foreground">
                   {i + 1}
                 </span>
-                <span>{step}</span>
+                <span>{entry}</span>
               </li>
             ))}
           </ol>
@@ -177,8 +219,9 @@ function LessonBody({ junction }: { junction: JunctionSummary }) {
 
         <div className="mt-auto rounded-lg bg-primary px-4 py-3 text-primary-foreground">
           <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Remember</p>
-          <p className="text-sm font-medium">{kind.takeaway}</p>
+          <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
         </div>
+        {footer}
       </div>
     </div>
   );
@@ -203,7 +246,7 @@ export function JunctionModal({
             <ArrowLeft className="h-4 w-4" /> {backLabel}
           </button>
         </div>
-        {junction && <LessonBody key={junction.id} junction={junction} />}
+        {junction && <JunctionBody key={junction.id} junction={junction} />}
       </DialogContent>
     </Dialog>
   );

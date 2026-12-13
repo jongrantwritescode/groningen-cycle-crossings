@@ -55,8 +55,8 @@ const kindDot: Record<JunctionKind, string> = {
 
 const stepPins: MapPin[] = lessons.map((l, i) => ({
   id: l.id,
-  lat: l.lat,
-  lng: l.lng,
+  lat: l.junction.lat,
+  lng: l.junction.lng,
   title: `Step ${i + 1}: ${l.title}`,
   tone: "step",
   size: "step",
@@ -360,7 +360,7 @@ function Index() {
                           {l.title}
                         </span>
                         <span className="block truncate text-xs text-muted-foreground">
-                          <span className="italic">{l.dutch}</span> · {l.location}
+                          <span className="italic">{l.dutch}</span> · {l.junction.name}
                         </span>
                       </span>
                     </button>
