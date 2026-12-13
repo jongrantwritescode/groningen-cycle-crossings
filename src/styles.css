@@ -125,6 +125,13 @@
   --scene-grass: oklch(0.84 0.1 138);
   --scene-asphalt: oklch(0.45 0.015 262);
   --scene-street: oklch(0.56 0.012 262);
+  --scene-brick: oklch(0.66 0.06 45);
+  --scene-sign-blue: oklch(0.46 0.18 260);
+  --scene-sign-yellow: oklch(0.86 0.17 90);
+  --scene-light-off: oklch(0.32 0.01 262);
+  --scene-car: oklch(0.8 0.03 240);
+  --scene-you: oklch(0.89 0.16 95);
+  --scene-flow-wait: oklch(0.99 0 0);
   --scene-bus: oklch(0.36 0.02 262);
   --scene-amber: oklch(0.82 0.16 80);
   --scene-bikepath: oklch(0.6 0.15 30);
@@ -175,10 +182,12 @@
   stroke: var(--scene-ink);
   stroke-width: 2.5;
 }
-.scene-badge.is-active circle {
+.scene-badge.is-active circle,
+.scene-part.is-active .scene-badge circle {
   fill: var(--scene-highlight);
 }
-.scene-badge:focus-visible circle {
+.scene-badge:focus-visible circle,
+.scene-part:focus-visible .scene-badge circle {
   stroke: var(--ring);
   stroke-width: 5;
 }
@@ -202,6 +211,14 @@
 .flow-bike {
   stroke: var(--scene-flow-bike);
   stroke-width: 2.5;
+}
+.flow-wait {
+  stroke: var(--scene-flow-wait);
+  stroke-dasharray: 3 9;
+}
+/* the six teaching drawings are larger-scale, so their arrows are bolder */
+.lesson-scene .flow {
+  stroke-width: 5;
 }
 .scene-label {
   pointer-events: none;

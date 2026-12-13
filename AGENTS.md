@@ -31,10 +31,11 @@ use the editor.
 
 ## Project rules
 
-- Junction drawings are generated from real street data, never hand-drawn: `scripts/build_junctions.py` turns an OpenStreetMap download into `public/junctions/<id>.json` (layout in metres) and `src/lib/junction-index.json` (map dots). Why: every drawing must match its real junction; re-run the script to refresh or widen the area.
+- Two views on `/`, switched by the tabs in the header: "Learn the basics" (the six guided steps, default) and "Explore the full map" (`?view=explore`), also reached by finishing or skipping the steps. Why: the owner wants newcomers to learn the basics before the busy map.
+- The six steps are hand-drawn teaching scenes (`src/lib/lessons.ts`, `src/components/scenes/`). Every other junction drawing is generated from real street data, never hand-drawn: `scripts/build_junctions.py` turns an OpenStreetMap download into `public/junctions/<id>.json` (layout in metres) and `src/lib/junction-index.json` (map dots). Why: explore drawings must match their real junction; re-run the script to refresh or widen the area.
 - `src/lib/scene-model.ts` turns that layout into strokes, markings, flows and badges on a 600x600 square; `src/components/JunctionScene.tsx` only renders the model. Why: geometry stays testable and out of JSX.
 - Rule texts live in `src/lib/rules.ts`, keyed by part id and junction kind. Why: copy changes never touch drawing code.
-- Hover targets in a drawing are lettered (A, B, C). Numbers appear only in lists ordered by priority (who goes first). Why: the owner reads numbers as order of priority.
+- Hover targets in a drawing are lettered (A, B, C). Numbers appear only for the six steps (their sequence) and in lists ordered by priority (who goes first). Why: the owner reads numbers as order of priority.
 - Drawing colours are `--scene-*` tokens in `src/styles.css`; only Google Maps pin colours are literals, because the Maps API needs plain values.
 - The map uses the Maps JavaScript API loaded by script tag with the managed browser key; the junction picker beside it must always work without the map.
 - Keep the OpenStreetMap credit in the drawing pop-up (ODbL requires it).

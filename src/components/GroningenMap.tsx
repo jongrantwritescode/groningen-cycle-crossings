@@ -1,7 +1,7 @@
 /// <reference types="google.maps" />
 import { useEffect, useRef, useState } from "react";
 
-import type { JunctionKind, JunctionSummary } from "@/lib/junctions";
+import type { JunctionKind } from "@/lib/junctions";
 
 declare global {
   interface Window {
@@ -11,8 +11,9 @@ declare global {
 }
 
 // The Maps API draws markers itself and needs plain colour values. These mirror the
-// --kind-* and --success tokens in src/styles.css.
-const PIN: Record<JunctionKind | "done" | "outline", string> = {
+// --primary, --kind-* and --success tokens in src/styles.css.
+const PIN: Record<JunctionKind | "step" | "done" | "outline", string> = {
+  step: "#1f4fbf",
   roundabout: "#2456c7",
   signals: "#d2472e",
   priority: "#e3b008",
@@ -20,6 +21,21 @@ const PIN: Record<JunctionKind | "done" | "outline", string> = {
   done: "#2f9e5c",
   outline: "#ffffff",
 };
+
+export type MapPin = {
+  id: string;
+  lat: number;
+  lng: number;
+  title: string;
+  tone: JunctionKind | "step";
+  /** step = large pin with its step number, big = highlighted junction, small = dot */
+  size: "step" | "big" | "small";
+  /** step number, shown on step pins */
+  label?: string;
+};
+
+const pinScale = { step: 17, big: 8, small: 3 } as const;
+const pinOutline = { step: 4, big: 2.5, small: 1 } as const;
 
 let mapsLoader: Promise<void> | null = null;
 
@@ -50,38 +66,37 @@ function loadMaps(): Promise<void> {
   return mapsLoader;
 }
 
-function pinIcon(kind: JunctionKind, big: boolean, done: boolean): google.maps.Symbol {
+function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
   return {
     path: google.maps.SymbolPath.CIRCLE,
-    scale: big ? 11 : 6,
-    fillColor: done ? PIN.done : PIN[kind],
+    scale: pinScale[pin.size],
+    fillColor: done ? PIN.done : PIN[pin.tone],
     fillOpacity: 1,
     strokeColor: PIN.outline,
-    strokeWeight: big ? 3.5 : 2,
+    strokeWeight: pinOutline[pin.size],
   };
 }
 
 export function GroningenMap({
-  junctions,
-  featuredIds,
+  pins,
   visited,
   onSelect,
 }: {
-  /** every junction gets a small dot */
-  junctions: JunctionSummary[];
-  /** these get a bigger dot */
-  featuredIds: ReadonlySet<string>;
+  pins: MapPin[];
   visited: ReadonlySet<string>;
   onSelect: (id: string) => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<google.maps.Map | null>(null);
   const markersRef = useRef(new Map<string, google.maps.Marker>());
   const onSelectRef = useRef(onSelect);
+  const visitedRef = useRef(visited);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
     onSelectRef.current = onSelect;
-  }, [onSelect]);
+    visitedRef.current = visited;
+  }, [onSelect, visited]);
 
   useEffect(() => {
     let cancelled = false;
@@ -93,30 +108,36 @@ export function GroningenMap({
         const el = containerRef.current;
         if (cancelled || !el) return;
         const bounds = new google.maps.LatLngBounds();
-        junctions.forEach((j) => {
-          if (featuredIds.has(j.id)) bounds.extend({ lat: j.lat, lng: j.lng });
-        });
-        const map = new google.maps.Map(el, {
-          center: bounds.getCenter(),
-          zoom: 13,
-          clickableIcons: false,
-          mapTypeControl: false,
-          streetViewControl: false,
-          fullscreenControl: false,
-          styles: [{ featureType: "poi", stylers: [{ visibility: "off" }] }],
-        });
-        map.fitBounds(bounds, 40);
-        junctions.forEach((j) => {
-          const big = featuredIds.has(j.id);
+        const highlighted = pins.filter((p) => p.size !== "small");
+        (highlighted.length > 0 ? highlighted : pins).forEach((p) =>
+          bounds.extend({ lat: p.lat, lng: p.lng }),
+        );
+        const map =
+          mapRef.current ??
+          new google.maps.Map(el, {
+            center: bounds.getCenter(),
+            zoom: 13,
+            clickableIcons: false,
+            mapTypeControl: false,
+            streetViewControl: false,
+            fullscreenControl: false,
+            styles: [{ featureType: "poi", stylers: [{ visibility: "off" }] }],
+          });
+        mapRef.current = map;
+        map.fitBounds(bounds, 50);
+        pins.forEach((pin) => {
           const marker = new google.maps.Marker({
             map,
-            position: { lat: j.lat, lng: j.lng },
-            title: j.name,
-            icon: pinIcon(j.kind, big, false),
-            zIndex: big ? 2 : 1,
+            position: { lat: pin.lat, lng: pin.lng },
+            title: pin.title,
+            icon: pinIcon(pin, visitedRef.current.has(pin.id)),
+            zIndex: pin.size === "small" ? 1 : 2,
+            ...(pin.label
+              ? { label: { text: pin.label, color: PIN.outline, fontWeight: "700" } }
+              : {}),
           });
-          marker.addListener("click", () => onSelectRef.current(j.id));
-          markers.set(j.id, marker);
+          marker.addListener("click", () => onSelectRef.current(pin.id));
+          markers.set(pin.id, marker);
         });
         setStatus((s) => (s === "failed" ? s : "ready"));
       })
@@ -129,14 +150,14 @@ export function GroningenMap({
       markers.forEach((m) => m.setMap(null));
       markers.clear();
     };
-  }, [junctions, featuredIds]);
+  }, [pins]);
 
   useEffect(() => {
     if (status !== "ready") return;
-    for (const j of junctions) {
-      markersRef.current.get(j.id)?.setIcon(pinIcon(j.kind, featuredIds.has(j.id), visited.has(j.id)));
+    for (const pin of pins) {
+      markersRef.current.get(pin.id)?.setIcon(pinIcon(pin, visited.has(pin.id)));
     }
-  }, [visited, status, junctions, featuredIds]);
+  }, [visited, status, pins]);
 
   return (
     <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-2xl border-2 border-foreground bg-muted shadow-pop">
@@ -146,7 +167,7 @@ export function GroningenMap({
           <p className="max-w-xs text-sm text-muted-foreground">
             {status === "loading"
               ? "Loading the map of Groningen…"
-              : "The map couldn't load right now. You can still open every junction from the list and the picker."}
+              : "The map couldn't load right now. You can still open everything from the list beside it."}
           </p>
         </div>
       )}
