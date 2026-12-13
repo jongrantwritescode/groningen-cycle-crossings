@@ -28,14 +28,14 @@ export type MapPin = {
   lng: number;
   title: string;
   tone: JunctionKind | "step";
-  /** step = large pin with its step number, big = highlighted junction, small = dot */
-  size: "step" | "big" | "small";
+  /** step = large pin with its step number, small = dot */
+  size: "step" | "small";
   /** step number, shown on step pins */
   label?: string;
 };
 
-const pinScale = { step: 17, big: 8, small: 3.75 } as const;
-const pinOutline = { step: 4, big: 2.5, small: 1 } as const;
+const pinScale = { step: 17, small: 3.75 } as const;
+const pinOutline = { step: 4, small: 1 } as const;
 
 let mapsLoader: Promise<void> | null = null;
 
@@ -79,11 +79,14 @@ function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
 
 export function GroningenMap({
   pins,
+  frame,
   visited,
   onSelect,
   onMapClick,
 }: {
   pins: MapPin[];
+  /** the map zooms to fit its pins whenever this changes, and not when pins are only filtered */
+  frame: string;
   visited: ReadonlySet<string>;
   onSelect: (id: string) => void;
   /** a click beside the pins: where it landed and how far (in metres) a click may be off at this zoom */
@@ -94,14 +97,17 @@ export function GroningenMap({
   const markersRef = useRef(new Map<string, google.maps.Marker>());
   const onSelectRef = useRef(onSelect);
   const onMapClickRef = useRef(onMapClick);
+  const frameRef = useRef(frame);
+  const framedRef = useRef<string | null>(null);
   const visitedRef = useRef(visited);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
 
   useEffect(() => {
     onSelectRef.current = onSelect;
     onMapClickRef.current = onMapClick;
+    frameRef.current = frame;
     visitedRef.current = visited;
-  }, [onSelect, onMapClick, visited]);
+  }, [onSelect, onMapClick, visited, frame]);
 
   useEffect(() => {
     let cancelled = false;
@@ -113,10 +119,7 @@ export function GroningenMap({
         const el = containerRef.current;
         if (cancelled || !el) return;
         const bounds = new google.maps.LatLngBounds();
-        const highlighted = pins.filter((p) => p.size !== "small");
-        (highlighted.length > 0 ? highlighted : pins).forEach((p) =>
-          bounds.extend({ lat: p.lat, lng: p.lng }),
-        );
+        pins.forEach((p) => bounds.extend({ lat: p.lat, lng: p.lng }));
         const created = mapRef.current === null;
         const map =
           mapRef.current ??
@@ -140,14 +143,16 @@ export function GroningenMap({
             onMapClickRef.current?.(spot.lat(), spot.lng(), Math.max(40, 24 * metresPerPixel));
           });
         }
-        map.fitBounds(bounds, 50);
+        if (framedRef.current !== frameRef.current && pins.length > 0) {
+          framedRef.current = frameRef.current;
+          map.fitBounds(bounds, 50);
+        }
         pins.forEach((pin) => {
           const marker = new google.maps.Marker({
             map,
             position: { lat: pin.lat, lng: pin.lng },
             title: pin.title,
             icon: pinIcon(pin, visitedRef.current.has(pin.id)),
-            zIndex: pin.size === "small" ? 1 : 2,
             ...(pin.label
               ? { label: { text: pin.label, color: PIN.outline, fontWeight: "700" } }
               : {}),

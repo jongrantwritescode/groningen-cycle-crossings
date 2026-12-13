@@ -53,20 +53,6 @@ export type JunctionData = {
 
 export const junctions = rawIndex as JunctionSummary[];
 
-const featuredIds = [
-  "zonnelaan-and-eikenlaan",
-  "van-iddekingeweg-and-vondellaan",
-  "helperzoom-and-helperweg",
-  "korreweg-and-rodeweg",
-  "paterswoldseweg-and-parkweg",
-  "hereweg-and-waterloolaan",
-];
-
-/** A varied handful to start with; they get numbered pins and a list beside the map. */
-export const featured = featuredIds
-  .map((id) => junctions.find((j) => j.id === id))
-  .filter((j): j is JunctionSummary => j !== undefined);
-
 /** A "See more" pop-up: six still pictures of real junctions, calmest layout first. */
 export type Gallery = {
   title: string;

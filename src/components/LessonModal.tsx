@@ -32,7 +32,7 @@ function LessonBody({
   intersection: Lesson;
   step: number;
   total: number;
-  onNext: () => void;
+  onNext?: (() => void) | undefined;
   onMore: () => void;
 }) {
   const [active, setActive] = useState<string | null>(null);
@@ -142,10 +142,12 @@ function LessonBody({
           <Button variant="outline" onClick={onMore} className="border-2 border-foreground">
             <Images className="h-4 w-4" /> See more: six real examples
           </Button>
-          <Button onClick={onNext}>
-            {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
+          {onNext && (
+            <Button onClick={onNext}>
+              {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          )}
         </div>
       </div>
     </div>
@@ -158,13 +160,17 @@ export function LessonModal({
   total,
   onNext,
   onMore,
+  backLabel,
   onBack,
   onClose,
 }: {
   lesson: Lesson | null;
   step: number;
   total: number;
-  onNext: () => void;
+  /** left out when the step is opened as an example from the full map */
+  onNext?: (() => void) | undefined;
+  /** replaces the usual "Back to step ..." */
+  backLabel?: string | undefined;
   /** opens real examples of this step's rule */
   onMore: () => void;
   /** to the step before, or back to the list from the first step */
@@ -176,7 +182,7 @@ export function LessonModal({
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border-2 border-foreground p-0 sm:rounded-2xl">
         <div className="border-b-2 border-foreground px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
-            <ArrowLeft className="h-4 w-4" /> {step > 1 ? `Back to step ${step - 1}` : "Back to the steps"}
+            <ArrowLeft className="h-4 w-4" /> {backLabel ?? (step > 1 ? `Back to step ${step - 1}` : "Back to the steps")}
           </button>
         </div>
         {lesson && (

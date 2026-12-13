@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Images } from "lucide-react";
+import { ArrowRight, Check, Images, Info } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
 import { ComingSoonModal } from "@/components/ComingSoonModal";
@@ -9,7 +9,6 @@ import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
 import {
-  featured,
   fetchMinorJunctions,
   junctions,
   lessonGalleries,
@@ -27,8 +26,12 @@ const description =
 
 export const Route = createFileRoute("/")({
   // "explore" is the full map; without it the visitor is on the six guided steps
-  validateSearch: (search: Record<string, unknown>): { view?: "explore" } =>
-    search["view"] === "explore" ? { view: "explore" } : {},
+  // "kind" narrows the dots on the full map to one kind of junction
+  validateSearch: (search: Record<string, unknown>): { view?: "explore"; kind?: JunctionKind } => {
+    if (search["view"] !== "explore") return {};
+    const kind = kindOrder.find((k) => k === search["kind"]);
+    return kind ? { view: "explore", kind } : { view: "explore" };
+  },
   head: () => ({
     meta: [
       { title },
@@ -59,14 +62,23 @@ const stepPins: MapPin[] = lessons.map((l, i) => ({
   size: "step",
   label: String(i + 1),
 }));
-const featuredIds = new Set(featured.map((j) => j.id));
+// the step that teaches each kind of junction: the legend's information buttons open it
+const kindExample: Record<JunctionKind, string> = {
+  roundabout: "roundabout",
+  signals: "allgreen",
+  priority: "sharkteeth",
+  plain: "equal",
+};
+const kindCount = Object.fromEntries(
+  kindOrder.map((kind) => [kind, junctions.filter((j) => j.kind === kind).length]),
+) as Record<JunctionKind, number>;
 const junctionPins: MapPin[] = junctions.map((j) => ({
   id: j.id,
   lat: j.lat,
   lng: j.lng,
   title: j.name,
   tone: j.kind,
-  size: featuredIds.has(j.id) ? "big" : "small",
+  size: "small",
 }));
 
 const actionLink =
@@ -80,14 +92,21 @@ function Logo() {
   return (
     <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0" aria-hidden="true">
       <rect width={64} height={64} rx={16} className="fill-primary" />
-      <path d="M8 22h14l-7 20zM25 22h14l-7 20zM42 22h14l-7 20z" className="fill-primary-foreground" />
+      <path
+        d="M8 22h14l-7 20zM25 22h14l-7 20zM42 22h14l-7 20z"
+        className="fill-primary-foreground"
+      />
     </svg>
   );
 }
 
 function Index() {
-  const { view } = Route.useSearch();
+  const { view, kind: filter } = Route.useSearch();
   const exploring = view === "explore";
+  const pins = useMemo(
+    () => (exploring ? junctionPins.filter((pin) => !filter || pin.tone === filter) : stepPins),
+    [exploring, filter],
+  );
   const [openId, setOpenId] = useState<string | null>(null);
   const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
 
@@ -122,7 +141,7 @@ function Index() {
     setFromGallery(null);
   }, []);
   const gallery =
-    exploring || galleryKey === null
+    galleryKey === null
       ? null
       : galleryKey === "main"
         ? mainGallery
@@ -137,7 +156,7 @@ function Index() {
     if (key && key !== "main") open(key);
   };
 
-  const stepIndex = exploring ? -1 : lessons.findIndex((l) => l.id === openId);
+  const stepIndex = lessons.findIndex((l) => l.id === openId);
   const lesson = lessons[stepIndex] ?? null;
   const junction = lesson
     ? null
@@ -216,80 +235,91 @@ function Index() {
               </h1>
               <p className="mt-3 text-sm text-muted-foreground">
                 Every dot on the map is a real junction in Groningen — and you can click any other
-                crossing of streets too. Click one to see how it is laid out, which way traffic flows, and what each lane and marking means.
+                crossing of streets too. Click one to see how it is laid out, which way traffic
+                flows, and what each lane and marking means.
               </p>
             </div>
 
-            <ul
-              className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs"
-              aria-label="What the dot colours mean"
-            >
-              {kindOrder.map((kind) => (
-                <li key={kind} className="flex items-center gap-2">
-                  <span className={cn("h-3 w-3 shrink-0 rounded-full", kindDot[kind])} />
-                  {kinds[kind].label}
-                </li>
-              ))}
-              <li className="flex items-center gap-2">
-                <span className="h-3 w-3 shrink-0 rounded-full bg-success" />
-                Explored
-              </li>
-            </ul>
-
             <div>
-              <h2 className="font-display text-lg font-extrabold">Good places to start</h2>
-              <ul className="mt-2 flex flex-col gap-2">
-                {featured.map((j) => {
-                  const done = visited.has(j.id);
+              <h2 className="font-display text-lg font-extrabold">What the dots mean</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Pick a kind to show only those dots. The{" "}
+                <Info className="inline h-3.5 w-3.5 align-text-bottom" aria-hidden="true" /> opens
+                the worked example for it.
+              </p>
+              <ul className="mt-3 flex flex-col gap-2">
+                {kindOrder.map((kind) => {
+                  const on = filter === kind;
                   return (
-                    <li key={j.id}>
-                      <button
-                        type="button"
-                        onClick={() => open(j.id)}
-                        className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-border bg-card px-3 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                    <li key={kind} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                      <Link
+                        to="/"
+                        search={on ? { view: "explore" } : { view: "explore", kind }}
+                        activeOptions={{ exact: true, includeSearch: true }}
+                        aria-current={on ? "true" : undefined}
+                        className={cn(
+                          "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop",
+                          on
+                            ? "border-foreground bg-secondary text-secondary-foreground"
+                            : "border-border bg-card",
+                          filter && !on && "opacity-60",
+                        )}
                       >
                         <span
-                          className={cn(
-                            "flex h-7 w-7 items-center justify-center rounded-full text-success-foreground",
-                            done ? "bg-success" : kindDot[j.kind],
-                          )}
-                        >
-                          {done && <Check className="h-4 w-4" aria-label="explored" />}
+                          className={cn("h-5 w-5 rounded-full border-2 border-card", kindDot[kind])}
+                        />
+                        <span className="truncate font-semibold leading-tight">
+                          {kinds[kind].label}
                         </span>
-                        <span className="min-w-0">
-                          <span className="block truncate font-semibold leading-tight">
-                            {j.name}
-                          </span>
-                          <span className="block truncate text-xs text-muted-foreground">
-                            {kinds[j.kind].label}
-                          </span>
-                        </span>
+                        <span className="text-xs tabular-nums opacity-75">{kindCount[kind]}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => open(kindExample[kind])}
+                        aria-label={`Example: ${kinds[kind].label}`}
+                        title="See the worked example"
+                        className="flex w-11 items-center justify-center rounded-xl border-2 border-border bg-card transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                      >
+                        <Info className="h-5 w-5" />
                       </button>
                     </li>
                   );
                 })}
               </ul>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-2">
+                  <span className="h-3 w-3 shrink-0 rounded-full bg-success" />
+                  Green = you have explored it
+                </span>
+                {filter && (
+                  <Link to="/" search={{ view: "explore" }} className="font-semibold underline">
+                    Show all kinds
+                  </Link>
+                )}
+              </div>
             </div>
 
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
-              Or open any of the {junctions.length} junctions
+              Open a junction by name
               <select
                 value=""
                 onChange={(event) => event.target.value && open(event.target.value)}
                 className="w-full rounded-lg border-2 border-border bg-card px-3 py-2 text-sm font-normal hover:border-foreground"
               >
                 <option value="">Choose a junction…</option>
-                {kindOrder.map((kind) => (
-                  <optgroup key={kind} label={kinds[kind].label}>
-                    {junctions
-                      .filter((j) => j.kind === kind)
-                      .map((j) => (
-                        <option key={j.id} value={j.id}>
-                          {j.name}
-                        </option>
-                      ))}
-                  </optgroup>
-                ))}
+                {kindOrder
+                  .filter((kind) => !filter || kind === filter)
+                  .map((kind) => (
+                    <optgroup key={kind} label={kinds[kind].label}>
+                      {junctions
+                        .filter((j) => j.kind === kind)
+                        .map((j) => (
+                          <option key={j.id} value={j.id}>
+                            {j.name}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
               </select>
             </label>
           </section>
@@ -326,7 +356,9 @@ function Index() {
                         {done ? <Check className="h-4 w-4" aria-label="done" /> : index + 1}
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate font-semibold leading-tight">{l.title}</span>
+                        <span className="block truncate font-semibold leading-tight">
+                          {l.title}
+                        </span>
                         <span className="block truncate text-xs text-muted-foreground">
                           <span className="italic">{l.dutch}</span> · {l.location}
                         </span>
@@ -370,7 +402,8 @@ function Index() {
 
         <section className="order-first h-[420px] lg:order-none lg:h-auto">
           <GroningenMap
-            pins={exploring ? junctionPins : stepPins}
+            pins={pins}
+            frame={exploring ? "explore" : "steps"}
             visited={visited}
             onSelect={open}
             onMapClick={exploring ? clickMap : undefined}
@@ -382,9 +415,10 @@ function Index() {
         lesson={lesson}
         step={stepIndex + 1}
         total={lessons.length}
-        onNext={nextStep}
+        onNext={exploring ? undefined : nextStep}
+        backLabel={exploring ? "Back to the map" : undefined}
         onMore={() => lesson && openGallery(lesson.id)}
-        onBack={previousStep}
+        onBack={exploring ? close : previousStep}
         onClose={close}
       />
       <MoreModal
@@ -392,7 +426,9 @@ function Index() {
         backLabel={
           galleryKey === "main" || !galleryKey
             ? "Back to the steps"
-            : `Back to step ${lessons.findIndex((l) => l.id === galleryKey) + 1}`
+            : exploring
+              ? "Back to the example"
+              : `Back to step ${lessons.findIndex((l) => l.id === galleryKey) + 1}`
         }
         onPick={pickFromGallery}
         onBack={backFromGallery}
