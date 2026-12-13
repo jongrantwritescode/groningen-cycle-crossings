@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Lesson content (junctions, coordinates, hover texts) lives in `src/lib/intersections.ts`; drawings only reference part ids from it. Why: copy changes never touch SVG code.
+- Each junction drawing is a scene in `src/components/scenes/index.tsx`, built from `primitives.tsx` on a 600x600 viewBox; hoverable regions use `<Part id at>`. Why: one interaction model for every drawing.
+- Drawing colours are `--scene-*` tokens in `src/styles.css`. Why: scenes stay themeable; only the Google Maps pin colours are literals, because the Maps API needs plain values.
+- Junction coordinates are geocoded once through the Google Maps connector and stored in the data file, never geocoded on page view.
+- The map uses the Maps JavaScript API loaded by script tag with the managed browser key; the junction list beside it must always work without the map.
