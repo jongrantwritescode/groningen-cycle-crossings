@@ -103,10 +103,12 @@ function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
   const start = mark.from + (mark.to - mark.from - (count * step - base * 0.3)) / 2;
   return (
     <g
+      className="scene-teeth"
+      data-testid="shark-teeth"
       transform={transform}
       fill="var(--scene-marking)"
       stroke="var(--scene-ink)"
-      strokeWidth={1}
+      strokeWidth={1.5}
       strokeLinejoin="round"
     >
       <line y1={mark.from} y2={mark.to} stroke="transparent" strokeWidth={long * 2} fill="none" />
@@ -224,7 +226,7 @@ export function JunctionScene({
       </g>
 
       <g aria-hidden="true">
-        {model.marks.map((mark, i) => (
+        {model.marks.filter((mark) => mark.type !== "teeth").map((mark, i) => (
           <g key={i} {...hot(mark.part)}>
             <Marking mark={mark} scale={model.scale} />
           </g>
@@ -261,6 +263,15 @@ export function JunctionScene({
               </textPath>
             </text>
           ))}
+      </g>
+
+      {/* Teeth stay above painted bike space, other markings and decorative traffic in both views. */}
+      <g aria-hidden="true">
+        {model.marks.filter((mark) => mark.type === "teeth").map((mark, i) => (
+          <g key={i} {...hot(mark.part)}>
+            <Marking mark={mark} scale={model.scale} />
+          </g>
+        ))}
       </g>
 
       {!still && (

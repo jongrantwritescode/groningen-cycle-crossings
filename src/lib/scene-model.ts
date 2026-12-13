@@ -333,8 +333,18 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     }
     if (!best) continue;
     let [x, y] = best;
-    if (part === "teeth" || part === "stop" || part === "signals" || part === "bikebox") {
-      // small markings: put the number beside them, not on top
+    if (part === "teeth") {
+      // Put the letter beyond an end of the row, never on its white triangles.
+      const mark = marks.find((m) => m.type === "teeth" && Math.hypot(m.x - x, m.y - y) < 1);
+      if (mark) {
+        const angle = (mark.angle * Math.PI) / 180;
+        const beside = [mark.to + 22, mark.from - 22]
+          .map((across): Pt => [x - across * Math.sin(angle), y + across * Math.cos(angle)])
+          .find((p) => inView(p, 16));
+        if (beside) [x, y] = beside;
+      }
+    } else if (part === "stop" || part === "signals" || part === "bikebox") {
+      // small markings: put the letter beside them, not on top
       const dx = x - centre[0];
       const dy = y - centre[1];
       const len = Math.hypot(dx, dy) || 1;
