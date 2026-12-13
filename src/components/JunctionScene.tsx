@@ -1,6 +1,46 @@
 import { cn } from "@/lib/utils";
 import { parts, type PartId } from "@/lib/rules";
-import { SIZE, type CrossMark, type SceneModel } from "@/lib/scene-model";
+import { SIZE, type Actor, type CrossMark, type SceneModel } from "@/lib/scene-model";
+
+/** bike space is the one surface that also shows on the map view, where the streets are the map's */
+const bikeSpace: ReadonlySet<PartId> = new Set(["bikelane", "cyclepath", "fietsstraat"]);
+
+function ActorShape({ actor }: { actor: Actor }) {
+  const transform = `translate(${actor.x.toFixed(1)} ${actor.y.toFixed(1)}) rotate(${actor.rot.toFixed(0)}) scale(${actor.size.toFixed(2)})`;
+  if (actor.kind === "car") {
+    return (
+      <g transform={transform}>
+        <rect
+          x={-12}
+          y={-23}
+          width={24}
+          height={46}
+          rx={7}
+          fill="var(--scene-car)"
+          stroke="var(--scene-ink)"
+          strokeWidth={2}
+        />
+        <rect x={-8} y={-14} width={16} height={9} rx={2} fill="var(--scene-ink)" />
+        <rect x={-8} y={10} width={16} height={6} rx={2} fill="var(--scene-ink)" opacity={0.6} />
+      </g>
+    );
+  }
+  return (
+    <g transform={transform}>
+      <line y1={-15} y2={15} stroke="var(--scene-ink)" strokeWidth={4} strokeLinecap="round" />
+      <line
+        x1={-7}
+        x2={7}
+        y1={-9}
+        y2={-9}
+        stroke="var(--scene-ink)"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+      <circle cy={2} r={6.5} fill="var(--scene-you)" stroke="var(--scene-ink)" strokeWidth={2} />
+    </g>
+  );
+}
 
 function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
   const transform = `translate(${mark.x.toFixed(1)} ${mark.y.toFixed(1)}) rotate(${mark.angle})`;
@@ -84,7 +124,7 @@ export function JunctionScene({
   onActivate?: (part: PartId) => void;
   /** a plain picture: no motion, no letters, nothing to roll over */
   still?: boolean;
-  /** only what sits on top of the streets (arrows, markings, letters, numbers), to lay over a map */
+  /** only what a map doesn't show itself (red bike space, arrows, markings, letters, numbers), to lay over a map */
   overlay?: boolean;
 }) {
   // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
@@ -128,18 +168,20 @@ export function JunctionScene({
 
       {!overlay && <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />}
 
-      <g aria-hidden="true" fill="none" strokeLinejoin="round">
-        {(overlay ? [] : model.strokes).map((stroke, i) => (
-          <path
-            key={i}
-            d={stroke.d}
-            stroke={stroke.color}
-            strokeWidth={stroke.width}
-            strokeLinecap={stroke.cap ?? "round"}
-            strokeDasharray={stroke.dash}
-            {...(stroke.inert ? { pointerEvents: "none" } : hot(stroke.part))}
-          />
-        ))}
+      <g aria-hidden="true" fill="none" strokeLinejoin="round" className="scene-streets">
+        {(overlay ? model.strokes.filter((s) => bikeSpace.has(s.part)) : model.strokes).map(
+          (stroke, i) => (
+            <path
+              key={i}
+              d={stroke.d}
+              stroke={stroke.color}
+              strokeWidth={stroke.width}
+              strokeLinecap={stroke.cap ?? "round"}
+              strokeDasharray={stroke.dash}
+              {...(stroke.inert ? { pointerEvents: "none" } : hot(stroke.part))}
+            />
+          ),
+        )}
       </g>
 
       <g aria-hidden="true">
@@ -165,6 +207,21 @@ export function JunctionScene({
           </g>
         ))}
       </g>
+
+      {!still && !overlay && (
+        <g aria-hidden="true" className="scene-actors">
+          {model.actors.map((actor, i) => (
+            <g key={i}>
+              <ActorShape actor={actor} />
+              {actor.kind === "you" && (
+                <text x={actor.x} y={actor.y + 30 * actor.size}>
+                  You
+                </text>
+              )}
+            </g>
+          ))}
+        </g>
+      )}
 
       <g aria-hidden="true" className="scene-label">
         {!still &&

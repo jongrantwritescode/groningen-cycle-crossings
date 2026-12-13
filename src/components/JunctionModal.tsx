@@ -14,10 +14,11 @@ import {
 import { backButton } from "@/components/MoreModal";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
-import { buildScene, SIZE } from "@/lib/scene-model";
+import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
 
 const legend = [
+  { label: "You", swatch: "bg-(--scene-you) border border-foreground" },
   { label: "Bikes", swatch: "bg-(--scene-flow-bike)" },
   { label: "Cars", swatch: "bg-(--scene-flow-car)" },
   { label: "Bike space", swatch: "bg-(--scene-bikepath)" },
@@ -53,17 +54,7 @@ export function JunctionBody({
   });
   const model = useMemo(() => {
     if (!data) return null;
-    const built = buildScene(data);
-    if (!step) return built;
-    // a step places its own priority numbers, matching its "Who goes first" list
-    const order = step.spots.flatMap((spots, i) =>
-      spots.map(([x, y]) => ({
-        n: i + 1,
-        x: SIZE / 2 + x * built.scale,
-        y: SIZE / 2 + y * built.scale,
-      })),
-    );
-    return { ...built, order };
+    return buildScene(data, step?.spots);
   }, [data, step]);
   const kind = kinds[junction.kind];
 
@@ -117,8 +108,9 @@ export function JunctionBody({
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">
-          North is up. Moving arrows show the direction of traffic. Drawn from the real street
-          layout; markings that aren't recorded in the map data don't appear. ©{" "}
+          North is up. Moving arrows show the direction of traffic; the yellow bike is you, and the
+          cars are examples, not live traffic. Drawn from the real street layout; markings that
+          aren't recorded in the map data don't appear. ©{" "}
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"

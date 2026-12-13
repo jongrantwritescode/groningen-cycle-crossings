@@ -31,9 +31,12 @@ export type Label = { id: string; d: string; text: string };
 export type Badge = { part: PartId; letter: string; x: number; y: number };
 /** Where a priority number sits: 1 goes first. Only placed where the markings say who waits. */
 export type OrderMark = { n: number; x: number; y: number };
+/** A cartoon road user sitting on a flow line: the visitor's own bike ("you") or a car. */
+export type Actor = { kind: "you" | "car"; x: number; y: number; rot: number; size: number };
 export type SceneModel = {
   scale: number;
   order: OrderMark[];
+  actors: Actor[];
   strokes: Stroke[];
   marks: CrossMark[];
   signals: Pt[];
@@ -90,6 +93,28 @@ export function offset(pts: readonly Pt[], dist: number): Pt[] {
   });
 }
 
+/** Points every `step` px along a line, each with the direction of travel there (radians). */
+function samples(pts: readonly Pt[], step = 24): { p: Pt; angle: number }[] {
+  const out: { p: Pt; angle: number }[] = [];
+  let next = step / 2;
+  let walked = 0;
+  let prev: Pt | undefined;
+  for (const p of pts) {
+    if (prev) {
+      const seg = Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+      const angle = Math.atan2(p[1] - prev[1], p[0] - prev[0]);
+      while (seg > 0 && next <= walked + seg) {
+        const t = (next - walked) / seg;
+        out.push({ p: [prev[0] + (p[0] - prev[0]) * t, prev[1] + (p[1] - prev[1]) * t], angle });
+        next += step;
+      }
+      walked += seg;
+    }
+    prev = p;
+  }
+  return out;
+}
+
 const inView = (p: Pt, margin = 0) =>
   p[0] >= margin && p[0] <= SIZE - margin && p[1] >= margin && p[1] <= SIZE - margin;
 
@@ -119,11 +144,16 @@ const drawRank: Record<PartId, number> = {
   signals: 9,
 };
 
-export function buildScene(j: JunctionData): SceneModel {
+/**
+ * `spots` (metres from the centre, one list per place in a who-goes-first list) replace the
+ * priority numbers worked out from the markings: a guided step places its own.
+ */
+export function buildScene(j: JunctionData, spots?: [number, number][][]): SceneModel {
   const s = SIZE / 2 / j.r;
   const px = (x: number, y: number): Pt => [SIZE / 2 + x * s, SIZE / 2 + y * s];
   const strokes: Stroke[] = [];
   const flows: FlowLine[] = [];
+  const tracks: { pts: readonly Pt[]; kind: "bike" | "car" }[] = [];
   const candidates = new Map<PartId, Pt[]>();
   const labelBest = new Map<string, { pts: Pt[]; len: number; half: number }>();
 
@@ -140,6 +170,7 @@ export function buildScene(j: JunctionData): SceneModel {
   const flow = (pts: readonly Pt[], kind: "bike" | "car") => {
     if (pts.length < 2) return;
     flows.push({ d: toPath(pts), kind, head: length(pts) >= 120 });
+    tracks.push({ pts, kind });
   };
 
   for (const w of j.ways) {
@@ -315,7 +346,14 @@ export function buildScene(j: JunctionData): SceneModel {
   // Shark teeth and stop lines say who waits: 2 behind the row, 1 on what it gives way to.
   // The points of the teeth face against the direction the way runs, towards whoever waits.
   const order: OrderMark[] = [];
-  if (j.kind === "priority") {
+  if (spots) {
+    spots.forEach((list, i) => {
+      for (const [x, y] of list) {
+        const p = px(x, y);
+        order.push({ n: i + 1, x: p[0], y: p[1] });
+      }
+    });
+  } else if (j.kind === "priority") {
     const clear = (p: Pt) =>
       inView(p, 16) && badges.every((b) => Math.hypot(b.x - p[0], b.y - p[1]) > 27);
     const far = (p: Pt, n: number, gap: number) =>
@@ -351,5 +389,51 @@ export function buildScene(j: JunctionData): SceneModel {
     }
   }
 
-  return { scale: s, order, strokes, marks, signals, flows, labels, badges };
+  // Cartoon road users, each on a real flow line and heading for the junction: the visitor's own
+  // bike coming up from the bottom of the drawing where it can, and up to three cars.
+  const actors: Actor[] = [];
+  const riders = tracks
+    .flatMap((t) => samples(t.pts).map((sample) => ({ ...sample, kind: t.kind })))
+    .map((c) => ({ ...c, dist: Math.hypot(c.p[0] - centre[0], c.p[1] - centre[1]) }))
+    .filter(
+      (c) =>
+        inView(c.p, 30) &&
+        c.dist >= 75 &&
+        c.dist <= 255 &&
+        Math.cos(c.angle) * (centre[0] - c.p[0]) + Math.sin(c.angle) * (centre[1] - c.p[1]) >
+          0.6 * c.dist,
+    );
+  const free = (p: Pt, gap: number, letterGap = 30) =>
+    badges.every((b) => Math.hypot(b.x - p[0], b.y - p[1]) > letterGap) &&
+    order.every((o) => Math.hypot(o.x - p[0], o.y - p[1]) > 28) &&
+    actors.every((a) => Math.hypot(a.x - p[0], a.y - p[1]) > gap);
+  const rot = (angle: number) => (angle * 180) / Math.PI + 90;
+  const bikes = riders.filter((c) => c.kind === "bike");
+  const cars = riders.filter((c) => c.kind === "car");
+  const you = (bikes.length > 0 ? bikes : cars)
+    .map((c) => ({ c, score: c.p[1] - 0.5 * Math.abs(c.dist - 150) }))
+    .sort((a, b) => b.score - a.score)
+    .find(({ c }) => free(c.p, 0, 50))?.c; // room for its "You" label
+  if (you) {
+    actors.push({
+      kind: "you",
+      x: you.p[0],
+      y: you.p[1],
+      rot: rot(you.angle),
+      size: Math.max(2.6 * s, 34) / 30,
+    });
+  }
+  for (const c of cars.sort((a, b) => Math.abs(a.dist - 150) - Math.abs(b.dist - 150))) {
+    if (actors.length >= (you ? 4 : 3)) break;
+    if (!free(c.p, 100)) continue;
+    actors.push({
+      kind: "car",
+      x: c.p[0],
+      y: c.p[1],
+      rot: rot(c.angle),
+      size: Math.max(4.4 * s, 36) / 46,
+    });
+  }
+
+  return { scale: s, order, actors, strokes, marks, signals, flows, labels, badges };
 }

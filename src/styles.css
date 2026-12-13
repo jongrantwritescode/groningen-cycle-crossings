@@ -264,6 +264,24 @@
 .scene-overlay .flow {
   filter: drop-shadow(0 0 1.5px var(--scene-ink));
 }
+.scene-overlay .scene-streets {
+  opacity: 0.8;
+}
+/* cartoon cars and the visitor's bike: decoration, so the lane under them stays hoverable */
+.scene-actors {
+  pointer-events: none;
+}
+.scene-actors text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  fill: var(--scene-ink);
+  stroke: var(--scene-you);
+  stroke-width: 4px;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 .scene-still .flow {
   animation: none;
 }
