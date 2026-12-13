@@ -67,20 +67,114 @@ export const featured = featuredIds
   .map((id) => junctions.find((j) => j.id === id))
   .filter((j): j is JunctionSummary => j !== undefined);
 
-/** Shown under "See more" on the learning tab, ordered from the calmest layout to the busiest. */
-const harderIds: [id: string, level: string][] = [
-  ["meerstadlaan-and-driebondsweg", "Gentle start"],
-  ["granpre-moli-reweg-and-cuypersweg", "Easy"],
-  ["olgerweg-and-kieler-bocht", "Medium"],
-  ["paterswoldseweg-and-parkweg", "Busy"],
-  ["van-iddekingeweg-and-vondellaan", "Hard"],
-  ["europaweg-and-griffeweg", "Hardest"],
-];
+/** A "See more" pop-up: six still pictures of real junctions, calmest layout first. */
+export type Gallery = {
+  title: string;
+  description: string;
+  items: { junction: JunctionSummary; level?: string }[];
+};
 
-export const harder = harderIds.flatMap(([id, level]) => {
-  const junction = junctions.find((j) => j.id === id);
-  return junction ? [{ junction, level }] : [];
-});
+function gallery(title: string, description: string, ids: string[], levels: string[] = []): Gallery {
+  const items = ids.flatMap((id, i) => {
+    const junction = junctions.find((j) => j.id === id);
+    const level = levels[i];
+    return junction ? [level ? { junction, level } : { junction }] : [];
+  });
+  return { title, description, items };
+}
+
+/** "See more" on the learning tab itself. */
+export const mainGallery = gallery(
+  "Six real junctions, from easy to hard",
+  "Real places in Groningen, each a little busier than the one before. Pick a picture to open its drawing.",
+  [
+    "meerstadlaan-and-driebondsweg",
+    "granpre-moli-reweg-and-cuypersweg",
+    "olgerweg-and-kieler-bocht",
+    "paterswoldseweg-and-parkweg",
+    "van-iddekingeweg-and-vondellaan",
+    "europaweg-and-griffeweg",
+  ],
+  ["Gentle start", "Easy", "Medium", "Busy", "Hard", "Hardest"],
+);
+
+const pick = "Pick a picture to open its drawing.";
+
+/** "See more" inside each of the six steps, keyed by lesson id: real examples of that step's rule. */
+export const lessonGalleries: Record<string, Gallery> = {
+  sharkteeth: gallery(
+    "Six junctions with shark teeth",
+    `Real places in Groningen where the white triangles tell someone to wait, from one row of teeth to many. ${pick}`,
+    [
+      "pop-dijkemaweg-and-akeleiweg",
+      "duinkerkenstraat-and-helperpark",
+      "granpre-moli-reweg-and-cuypersweg",
+      "bornholmstraat-and-gotenburgweg",
+      "olgerweg-and-kieler-bocht",
+      "eendrachtskade-and-hoendiepskade",
+    ],
+  ),
+  roundabout: gallery(
+    "Six roundabouts",
+    `Real roundabouts in Groningen, from a plain ring to ones with bike paths and crossings all around. ${pick}`,
+    [
+      "stettinweg",
+      "h-w-mesdagplein-and-h-w-mesdagstraat",
+      "gotenburgweg-and-kieler-bocht",
+      "laan-corpus-den-hoorn-and-stadsparkweg",
+      "van-iddekingeweg-and-vondellaan",
+      "van-swietenlaan-and-laan-corpus-den-hoorn",
+    ],
+  ),
+  equal: gallery(
+    "Six junctions without teeth or lights",
+    `Real places in Groningen with no shark teeth, stop lines or traffic lights in the map data. Signs aren't recorded, so check for them on the street. ${pick}`,
+    [
+      "meerstadlaan-and-driebondsweg",
+      "diamantlaan-and-dolomietstraat",
+      "osloweg-and-bornholmstraat",
+      "boumaboulevard-and-eelkemastraat",
+      "paterswoldseweg-and-flemingstraat",
+      "bloemsingel-and-oostersingel",
+    ],
+  ),
+  allgreen: gallery(
+    "Six traffic-light junctions",
+    `Real junctions with lights in Groningen. The map data doesn't record which ones give all cyclists green at once — look for the sign on the street. ${pick}`,
+    [
+      "verlengde-hereweg-and-van-iddekingeweg",
+      "paterswoldseweg-and-peizerweg",
+      "hereweg-and-waterloolaan",
+      "zonnelaan-and-eikenlaan",
+      "damsterdiep-and-petrus-campersingel",
+      "paterswoldseweg-and-laan-van-de-vrijheid",
+    ],
+  ),
+  fietsstraat: gallery(
+    "Six junctions on bicycle streets",
+    `Real places in Groningen where a bicycle street meets other streets. ${pick}`,
+    [
+      "bessemoerstraat-and-fruitstraat",
+      "kerklaan-and-kolfstraat",
+      "helperzoom-and-groenendaal",
+      "kerklaan-and-stadhouderslaan",
+      "rummerinkhof-and-ossewei",
+      "helperzoom-and-helperweg",
+    ],
+  ),
+  bikebox: gallery(
+    "Six traffic lights with bike lanes",
+    `Real junctions in Groningen where a bike lane leads up to the lights — the kind of place you find a bike box. The boxes themselves aren't in the map data. ${pick}`,
+    [
+      "turfsingel-and-ebbingebrug",
+      "spilsluizen-and-ebbingebrug",
+      "friesestraatweg-and-kraneweg",
+      "rijksweg-and-pop-dijkemaweg",
+      "parkweg-and-emmaviaduct",
+      "paterswoldseweg-and-eeldersingel",
+    ],
+  ),
+};
 
 export async function fetchJunction(id: string): Promise<JunctionData> {
   const response = await fetch(`/junctions/${encodeURIComponent(id)}.json`);

@@ -10,7 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { fetchJunction, harder, type JunctionSummary } from "@/lib/junctions";
+import { fetchJunction, type Gallery, type JunctionSummary } from "@/lib/junctions";
 import { kinds } from "@/lib/rules";
 import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
@@ -37,31 +37,35 @@ function Thumb({ junction }: { junction: JunctionSummary }) {
 }
 
 export function MoreModal({
-  open,
+  gallery,
+  backLabel,
   onPick,
   onBack,
+  onClose,
 }: {
-  open: boolean;
+  gallery: Gallery | null;
+  backLabel: string;
   onPick: (id: string) => void;
   onBack: () => void;
+  onClose: () => void;
 }) {
+  const items = gallery?.items ?? [];
   return (
-    <Dialog open={open} onOpenChange={(next) => !next && onBack()}>
+    <Dialog open={gallery !== null} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-4xl translate-y-0 gap-4 overflow-y-auto border-2 border-foreground p-5 sm:rounded-2xl sm:p-6">
         <button type="button" onClick={onBack} className={cn(backButton, "self-start justify-self-start")}>
-          <ArrowLeft className="h-4 w-4" /> Back to the steps
+          <ArrowLeft className="h-4 w-4" /> {backLabel}
         </button>
         <DialogHeader>
           <DialogTitle className="font-display text-2xl leading-tight sm:text-3xl">
-            Six real junctions, from easy to hard
+            {gallery?.title}
           </DialogTitle>
           <DialogDescription className="text-sm">
-            Real places in Groningen, each a little busier than the one before. Pick a picture to
-            open its drawing.
+            {gallery?.description}
           </DialogDescription>
         </DialogHeader>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {harder.map(({ junction, level }, i) => (
+          {items.map(({ junction, level }, i) => (
             <li key={junction.id}>
               <button
                 type="button"
@@ -72,17 +76,19 @@ export function MoreModal({
                 <span className="flex min-w-0 flex-col gap-1 border-t-2 border-border px-3 py-2">
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent">
                     <span className="flex gap-0.5" aria-hidden="true">
-                      {harder.map((_, bar) => (
+                      {items.map((_, bar) => (
                         <span
                           key={bar}
                           className={cn("h-2.5 w-1.5 rounded-sm", bar <= i ? "bg-primary" : "bg-border")}
                         />
                       ))}
                     </span>
-                    {level}
+                    {level ?? kinds[junction.kind].label}
                   </span>
                   <span className="font-semibold leading-tight">{junction.name}</span>
-                  <span className="text-xs text-muted-foreground">{kinds[junction.kind].label}</span>
+                  {level && (
+                    <span className="text-xs text-muted-foreground">{kinds[junction.kind].label}</span>
+                  )}
                 </span>
               </button>
             </li>

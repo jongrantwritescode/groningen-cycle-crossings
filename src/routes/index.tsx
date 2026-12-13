@@ -6,7 +6,13 @@ import { GroningenMap, type MapPin } from "@/components/GroningenMap";
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
-import { featured, junctions, type JunctionKind } from "@/lib/junctions";
+import {
+  featured,
+  junctions,
+  lessonGalleries,
+  mainGallery,
+  type JunctionKind,
+} from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
 import { kinds } from "@/lib/rules";
 import { cn } from "@/lib/utils";
@@ -85,27 +91,43 @@ function Index() {
     setOpenId(id);
     setVisited((prev) => new Set(prev).add(id));
   }, []);
-  // the "See more" gallery on the learning tab, and whether the open junction was picked from it
-  const [moreOpen, setMoreOpen] = useState(false);
-  const [fromMore, setFromMore] = useState(false);
+  // the open "See more" gallery ("main", or the id of the step it belongs to), and the gallery
+  // the open junction was picked from
+  const [galleryKey, setGalleryKey] = useState<string | null>(null);
+  const [fromGallery, setFromGallery] = useState<string | null>(null);
   const close = useCallback(() => {
     setOpenId(null);
-    setMoreOpen(false);
-    setFromMore(false);
+    setGalleryKey(null);
+    setFromGallery(null);
   }, []);
+  const gallery =
+    exploring || galleryKey === null
+      ? null
+      : galleryKey === "main"
+        ? mainGallery
+        : (lessonGalleries[galleryKey] ?? null);
+  const openGallery = (key: string) => {
+    setOpenId(null);
+    setGalleryKey(key);
+  };
+  const backFromGallery = () => {
+    const key = galleryKey;
+    close();
+    if (key && key !== "main") open(key);
+  };
 
   const stepIndex = exploring ? -1 : lessons.findIndex((l) => l.id === openId);
   const lesson = lessons[stepIndex] ?? null;
   const junction = lesson ? null : (junctions.find((j) => j.id === openId) ?? null);
-  const pickFromMore = (id: string) => {
-    setMoreOpen(false);
-    setFromMore(true);
+  const pickFromGallery = (id: string) => {
+    setFromGallery(galleryKey);
+    setGalleryKey(null);
     open(id);
   };
   const backFromJunction = () => {
     setOpenId(null);
-    if (fromMore) setMoreOpen(true);
-    setFromMore(false);
+    setGalleryKey(fromGallery);
+    setFromGallery(null);
   };
   const previousStep = () => {
     const previous = lessons[stepIndex - 1];
@@ -294,7 +316,7 @@ function Index() {
 
             <button
               type="button"
-              onClick={() => setMoreOpen(true)}
+              onClick={() => openGallery("main")}
               className={cn(actionLink, "bg-secondary text-secondary-foreground")}
             >
               <Images className="h-4 w-4" /> See more: six harder junctions
@@ -337,13 +359,24 @@ function Index() {
         step={stepIndex + 1}
         total={lessons.length}
         onNext={nextStep}
+        onMore={() => lesson && openGallery(lesson.id)}
         onBack={previousStep}
         onClose={close}
       />
-      <MoreModal open={moreOpen && !exploring} onPick={pickFromMore} onBack={close} />
+      <MoreModal
+        gallery={gallery}
+        backLabel={
+          galleryKey === "main" || !galleryKey
+            ? "Back to the steps"
+            : `Back to step ${lessons.findIndex((l) => l.id === galleryKey) + 1}`
+        }
+        onPick={pickFromGallery}
+        onBack={backFromGallery}
+        onClose={close}
+      />
       <JunctionModal
         junction={junction}
-        backLabel={fromMore ? "Back to the six junctions" : "Back to the map"}
+        backLabel={fromGallery ? "Back to the six junctions" : "Back to the map"}
         onBack={backFromJunction}
         onClose={close}
       />

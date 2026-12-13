@@ -1,5 +1,17 @@
 [
 {
+"id": "amkemaheerd-and-beijumerweg",
+"name": "Amkemaheerd & Beijumerweg",
+"kind": "plain",
+"lat": 53.253135,
+"lng": 6.592081,
+"f": [
+"cycle",
+"fs",
+"zebra"
+]
+},
+{
 "id": "amkemaheerd-and-cuypersweg",
 "name": "Amkemaheerd & Cuypersweg",
 "kind": "plain",
@@ -102,6 +114,37 @@
 "lng": 6.584651,
 "f": [
 "cycle"
+]
+},
+{
+"id": "bessemoerstraat-and-concordiastraat",
+"name": "Bessemoerstraat & Concordiastraat",
+"kind": "plain",
+"lat": 53.228211,
+"lng": 6.549611,
+"f": [
+"fs"
+]
+},
+{
+"id": "bessemoerstraat-and-fruitstraat",
+"name": "Bessemoerstraat & Fruitstraat",
+"kind": "plain",
+"lat": 53.227625,
+"lng": 6.550286,
+"f": [
+"fs"
+]
+},
+{
+"id": "bessemoerstraat-and-radijsstraat",
+"name": "Bessemoerstraat & Radijsstraat",
+"kind": "plain",
+"lat": 53.228676,
+"lng": 6.549077,
+"f": [
+"fs",
+"contra"
 ]
 },
 {
@@ -674,6 +717,16 @@
 ]
 },
 {
+"id": "gideonweg-and-oude-stamspoor",
+"name": "Gideonweg & Oude Stamspoor",
+"kind": "plain",
+"lat": 53.204046,
+"lng": 6.59373,
+"f": [
+"fs"
+]
+},
+{
 "id": "gotenburgweg-and-kieler-bocht",
 "name": "Gotenburgweg & Kieler Bocht",
 "kind": "roundabout",
@@ -776,6 +829,17 @@
 "lane",
 "zebra",
 "teeth",
+"contra"
+]
+},
+{
+"id": "helperzoom-and-groenendaal",
+"name": "Helperzoom & Groenendaal",
+"kind": "plain",
+"lat": 53.202535,
+"lng": 6.588382,
+"f": [
+"fs",
 "contra"
 ]
 },
@@ -947,6 +1011,29 @@
 ]
 },
 {
+"id": "k-de-vriezestraat-and-dierenriemstraat",
+"name": "K. de Vriezestraat & Dierenriemstraat",
+"kind": "plain",
+"lat": 53.22685,
+"lng": 6.551177,
+"f": [
+"cycle",
+"lane",
+"fs",
+"contra"
+]
+},
+{
+"id": "kaapse-baan",
+"name": "Kaapse Baan",
+"kind": "roundabout",
+"lat": 53.180039,
+"lng": 6.552463,
+"f": [
+"cycle"
+]
+},
+{
 "id": "kardingerweg",
 "name": "Kardingerweg",
 "kind": "roundabout",
@@ -982,6 +1069,89 @@
 ]
 },
 {
+"id": "kerklaan-and-baanstraat",
+"name": "Kerklaan & Baanstraat",
+"kind": "plain",
+"lat": 53.224481,
+"lng": 6.55271,
+"f": [
+"fs",
+"contra"
+]
+},
+{
+"id": "kerklaan-and-kloosterstraat",
+"name": "Kerklaan & Kloosterstraat",
+"kind": "plain",
+"lat": 53.224865,
+"lng": 6.55228,
+"f": [
+"fs",
+"zebra",
+"contra"
+]
+},
+{
+"id": "kerklaan-and-kolfstraat",
+"name": "Kerklaan & Kolfstraat",
+"kind": "plain",
+"lat": 53.224128,
+"lng": 6.553066,
+"f": [
+"fs",
+"contra"
+]
+},
+{
+"id": "kerklaan-and-louise-henriettestraat",
+"name": "Kerklaan & Louise Henriettestraat",
+"kind": "plain",
+"lat": 53.225444,
+"lng": 6.551591,
+"f": [
+"fs",
+"zebra",
+"contra"
+]
+},
+{
+"id": "kerklaan-and-prof-dr-j-c-schoutelaan",
+"name": "Kerklaan & Prof. Dr. J.C. Schoutelaan",
+"kind": "plain",
+"lat": 53.17668,
+"lng": 6.606382,
+"f": [
+"cycle",
+"fs"
+]
+},
+{
+"id": "kerklaan-and-stadhouderslaan",
+"name": "Kerklaan & Stadhouderslaan",
+"kind": "plain",
+"lat": 53.225961,
+"lng": 6.550937,
+"f": [
+"cycle",
+"fs",
+"zebra",
+"contra"
+]
+},
+{
+"id": "kerklaan-and-verlengde-grachtstraat",
+"name": "Kerklaan & Verlengde Grachtstraat",
+"kind": "priority",
+"lat": 53.223589,
+"lng": 6.553541,
+"f": [
+"fs",
+"zebra",
+"teeth",
+"contra"
+]
+},
+{
 "id": "kieler-bocht-and-kattegat",
 "name": "Kieler Bocht & Kattegat",
 "kind": "signals",
@@ -1011,6 +1181,14 @@
 "kind": "roundabout",
 "lat": 53.234935,
 "lng": 6.603198,
+"f": []
+},
+{
+"id": "koningsweg",
+"name": "Koningsweg",
+"kind": "roundabout",
+"lat": 53.226575,
+"lng": 6.60634,
 "f": []
 },
 {
@@ -1157,7 +1335,7 @@
 "id": "nijensteinheerd-and-wibenaheerd",
 "name": "Nijensteinheerd & Wibenaheerd",
 "kind": "roundabout",
-"lat": 53.24701,
+"lat": 53.247013,
 "lng": 6.605444,
 "f": []
 },
@@ -1233,6 +1411,17 @@
 "f": [
 "zebra",
 "teeth",
+"contra"
+]
+},
+{
+"id": "oosterweg-and-rummerinkhof",
+"name": "Oosterweg & Rummerinkhof",
+"kind": "plain",
+"lat": 53.176405,
+"lng": 6.612267,
+"f": [
+"fs",
 "contra"
 ]
 },
@@ -1482,6 +1671,30 @@
 "cycle",
 "lane",
 "zebra"
+]
+},
+{
+"id": "rummerinkhof-and-emdaborg",
+"name": "Rummerinkhof & Emdaborg",
+"kind": "priority",
+"lat": 53.176026,
+"lng": 6.615377,
+"f": [
+"fs",
+"teeth",
+"contra"
+]
+},
+{
+"id": "rummerinkhof-and-ossewei",
+"name": "Rummerinkhof & Ossewei",
+"kind": "priority",
+"lat": 53.176601,
+"lng": 6.614912,
+"f": [
+"fs",
+"teeth",
+"contra"
 ]
 },
 {
@@ -1801,6 +2014,30 @@
 "lng": 6.556246,
 "f": [
 "lane",
+"zebra",
+"teeth"
+]
+},
+{
+"id": "wilgenlaan-and-bessemoerstraat",
+"name": "Wilgenlaan & Bessemoerstraat",
+"kind": "priority",
+"lat": 53.229256,
+"lng": 6.548695,
+"f": [
+"fs",
+"zebra",
+"teeth"
+]
+},
+{
+"id": "wilgenlaan-and-wilgenpad",
+"name": "Wilgenlaan & Wilgenpad",
+"kind": "priority",
+"lat": 53.229579,
+"lng": 6.548492,
+"f": [
+"fs",
 "zebra",
 "teeth"
 ]

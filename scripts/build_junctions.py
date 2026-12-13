@@ -131,7 +131,7 @@ for e in data:
         point_nodes.append(e)
 
 # --- find junctions between through roads, and roundabouts --------------------------
-arms = collections.defaultdict(lambda: {"main": 0, "slow": 0, "names": collections.Counter()})
+arms = collections.defaultdict(lambda: {"main": 0, "slow": 0, "all": 0, "fs": 0, "names": collections.Counter()})
 node_pos = {}
 rb_nodes = set()
 for w in ways:
@@ -142,6 +142,8 @@ for w in ways:
     for i, nid in enumerate(w["ids"]):
         node_pos[nid] = w["pts"][i]
         n = 1 if i in (0, last) else 2
+        arms[nid]["all"] += n
+        arms[nid]["fs"] += n if a["fs"] else 0
         if a["c"] == "main":
             arms[nid]["main"] += n
             if not a.get("fast"):
@@ -151,7 +153,9 @@ for w in ways:
         if a["rb"]:
             rb_nodes.add(nid)
 
-cands = [nid for nid, v in arms.items() if (v["main"] >= 3 and v["slow"] >= 1) or nid in rb_nodes]
+# also every junction along a bicycle street (fietsstraat), main road or not
+cands = [nid for nid, v in arms.items()
+         if (v["main"] >= 3 and v["slow"] >= 1) or nid in rb_nodes or (v["fs"] >= 1 and v["all"] >= 3)]
 parent = {n: n for n in cands}
 
 

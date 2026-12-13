@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Images } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { backButton } from "@/components/MoreModal";
@@ -27,11 +27,13 @@ function LessonBody({
   step,
   total,
   onNext,
+  onMore,
 }: {
   intersection: Lesson;
   step: number;
   total: number;
   onNext: () => void;
+  onMore: () => void;
 }) {
   const [active, setActive] = useState<string | null>(null);
   const ctx = useMemo(
@@ -136,10 +138,15 @@ function LessonBody({
           <p className="text-sm font-medium">{intersection.takeaway}</p>
         </div>
 
-        <Button onClick={onNext} className="mt-auto self-end">
-          {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+          <Button variant="outline" onClick={onMore} className="border-2 border-foreground">
+            <Images className="h-4 w-4" /> See more: six real examples
+          </Button>
+          <Button onClick={onNext}>
+            {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -150,6 +157,7 @@ export function LessonModal({
   step,
   total,
   onNext,
+  onMore,
   onBack,
   onClose,
 }: {
@@ -157,6 +165,8 @@ export function LessonModal({
   step: number;
   total: number;
   onNext: () => void;
+  /** opens real examples of this step's rule */
+  onMore: () => void;
   /** to the step before, or back to the list from the first step */
   onBack: () => void;
   onClose: () => void;
@@ -176,6 +186,7 @@ export function LessonModal({
             step={step}
             total={total}
             onNext={onNext}
+            onMore={onMore}
           />
         )}
       </DialogContent>
