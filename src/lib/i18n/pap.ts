@@ -54,7 +54,7 @@ export const pap: Messages = {
     chooseJunction: "Skohe un krusada…",
     learnTitle: "Siña e reglanan hulandes pa baiskel den seis paso.",
     learnIntro:
-      "Pasa den e seis krusadanan numerá riba e mapa di Groningen. Kada un ta habri un dibuho — pasa ku bo mouse riba e markanan i bòrchinan pa sa kiko nan ta nifiká.",
+      "Pasa den e seis krusadanan numerá riba e mapa di Groningen. Kada un ta habri un dibuho — pasa ku bo mouse riba e markanan i bòrchinan òf toka nan pa sa kiko nan ta nifiká.",
     done: "kla",
     seeMoreHarder: "Mira mas: seis krusada mas difísil",
     allDoneTitle: "Bo a kaba tur seis paso!",
@@ -90,7 +90,7 @@ export const pap: Messages = {
     markings: "Marka",
     priority: "Preferensia",
     markingsHint:
-      "Pasa ku bo mouse riba un baan, marka òf lèter den e dibuho — òf skohe un aki bou.",
+      "Pasa ku bo mouse riba òf toka un baan, marka òf lèter den e dibuho — òf skohe un aki bou.",
     whoGoesFirst: "Ken ta bai promé",
     numbersStep: "E numbernan den e dibuho ta mustra unda kada un ta.",
     numbersTeeth: "E numbernan den e dibuho ta mustra esaki na kada fila di djente di tribon.",
@@ -124,7 +124,8 @@ export const pap: Messages = {
     chipRoundabout: "rotonde",
     chipPriority: "djente di tribon",
     bikeBox: "kaha di baiskel",
-    storeFailed: "E navegador aki no a warda e ruta. Wak si e opshon pa warda datos no ta blokeá.",
+    storeFailed:
+      "E navegador aki no a warda e ruta. Wak si e ajustenan di bo navegador ta permití e sitio aki warda datos (cookies i datos di sitio).",
     savedOnDevice: "Wardá riba e aparato aki.",
     routeDeleted: "Ruta kitá.",
     startPin: "Salida: {name}",
@@ -179,7 +180,7 @@ export const pap: Messages = {
     addressFailed:
       "No por a karga e búskeda di adrès. Purba atrobe, òf skohe un krusada òf un lugá riba e mapa.",
     searchingAddresses: "Buskando adrès na Groningen…",
-    currentLocation: "Lugá aktual: {name}",
+    currentLocation: "Lugá skohí: {name}",
     chooseResult: "Skohe un resultado di búskeda pa fiha e lugá aki.",
     addressResults: "Resultado di búskeda pa {label}",
     resourcesTitle: "Rekurso",
@@ -278,8 +279,8 @@ export const pap: Messages = {
       intro:
         "Tur hende ta kore rònt kontra direkshon di oloshi aki. Den stat, siklistanan riba e sírkulo kòrá normalmente ta bai promé ku outo ku ta drenta òf sali — unda tin djente di tribon, nan ta mustra ken mester warda.",
       order: [
-        "Siklistanan riba e sírkulo kòrá i outonan ku ta riba e rotonde kaba.",
-        "Tráfiko ku ta sali for di e rotonde, ora e sírkulo ta liber.",
+        "Siklistanan riba e sírkulo kòrá i outonan ku ta bai rònt riba e rotonde.",
+        "Outonan ku ta sali for di e rotonde, ora no tin siklista riba e sírkulo dilanti di nan.",
         "Tráfiko ku ta warda pa drenta e rotonde.",
       ],
       takeaway:
@@ -314,8 +315,8 @@ export const pap: Messages = {
         "Aki no tin lus ni djente di tribon registrá, pues wak pa bòrchi. Unda no tin ningun, tráfiko ku ta bini for di bo banda drechi ta bai promé.",
       order: [
         "Tráfiko ku ta bini for di banda drechi — sea ta un baiskel òf un outo.",
-        "Tráfiko ku ta sigui stret.",
-        "Tráfiko ku ta dobla na robes atraves di tráfiko ku ta bini di enfrente.",
+        "Despues, entre tráfiko ku ta bini for di direkshonnan opuesto: tráfiko ku ta sigui stret.",
+        "Último: tráfiko ku ta dobla na robes atraves di tráfiko ku ta bini di enfrente.",
       ],
       takeaway:
         "Sin bòrchi, sin djente, sin lus? Esun ku ta bini for di banda drechi ta bai promé — baiskel òf outo.",
@@ -361,7 +362,7 @@ export const pap: Messages = {
       intro:
         "Un spesialidat di Groningen: tur lus di baiskel ta bira bèrdè na mes momento, miéntras tur outo ta warda. Pa algun sekònde e krusada ta di bo.",
       order: [
-        "Tur siklista, for di tur direkshon na mes momento — entre nan, esun ku ta bini for di banda drechi.",
+        "Tur siklista, for di tur direkshon na mes momento. Ora dos siklista topa, esun ku ta bini for di banda drechi ta pasa promé.",
         "Outonan: nan ta keda tras di nan liña di stop te ora e fase di baiskel kaba.",
       ],
       takeaway:

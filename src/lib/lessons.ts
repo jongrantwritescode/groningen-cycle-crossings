@@ -104,7 +104,7 @@ export const lessons: Lesson[] = [
     intro:
       "A Groningen speciality: every bike light turns green at once while all cars wait. The junction becomes yours for a few seconds.",
     order: [
-      "All cyclists, from every direction at once — among them, whoever comes from the right.",
+      "All cyclists, from every direction at once. When two cyclists meet, the one coming from the right goes first.",
       "Cars: they stay behind their stop lines until the bike phase is over.",
     ],
     spots: [

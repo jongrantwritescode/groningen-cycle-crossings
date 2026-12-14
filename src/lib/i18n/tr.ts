@@ -53,7 +53,7 @@ export const tr: Messages = {
     chooseJunction: "Bir kavşak seçin…",
     learnTitle: "Hollanda bisiklet kurallarını altı adımda öğrenin.",
     learnIntro:
-      "Groningen haritasındaki numaralı altı kavşağı sırayla inceleyin. Her biri bir çizim açar; ne anlama geldiklerini öğrenmek için imleci işaretlerin ve levhaların üzerine getirin.",
+      "Groningen haritasındaki numaralı altı kavşağı sırayla inceleyin. Her biri bir çizim açar; ne anlama geldiklerini öğrenmek için imleci işaretlerin ve levhaların üzerine getirin ya da onlara dokunun.",
     done: "tamamlandı",
     seeMoreHarder: "Daha fazlası: altı zor kavşak",
     allDoneTitle: "Altı adımın hepsi tamamlandı!",
@@ -89,7 +89,7 @@ export const tr: Messages = {
     markings: "İşaretler",
     priority: "Geçiş önceliği",
     markingsHint:
-      "Çizimde bir şeridin, işaretin ya da harfin üzerine gelin ya da aşağıdan birini seçin.",
+      "Çizimde bir şeridin, işaretin ya da harfin üzerine gelin veya ona dokunun ya da aşağıdan birini seçin.",
     whoGoesFirst: "Önce kim geçer",
     numbersStep: "Çizimdeki numaralar her birinin nerede olduğunu gösterir.",
     numbersTeeth: "Çizimdeki numaralar bunu her köpekbalığı dişi sırasında gösterir.",
@@ -123,7 +123,8 @@ export const tr: Messages = {
     chipRoundabout: "dönel kavşak",
     chipPriority: "köpekbalığı dişleri",
     bikeBox: "bisiklet bekleme alanı",
-    storeFailed: "Bu tarayıcı rotayı kaydetmedi. Depolamanın engellenmediğinden emin olun.",
+    storeFailed:
+      "Bu tarayıcı rotayı kaydetmedi. Tarayıcı ayarlarınızın bu sitenin veri kaydetmesine izin verdiğinden emin olun (çerezler ve site verileri).",
     savedOnDevice: "Bu cihaza kaydedildi.",
     routeDeleted: "Rota silindi.",
     startPin: "Başlangıç: {name}",
@@ -277,8 +278,8 @@ export const tr: Messages = {
       intro:
         "Burada herkes saat yönünün tersine döner. Şehir içinde kırmızı halkadaki bisikletliler genellikle kavşağa giren ya da kavşaktan çıkan arabalardan önce geçer; köpekbalığı dişleri olan yerlerde kimin beklemesi gerektiğini onlar gösterir.",
       order: [
-        "Kırmızı halkadaki bisikletliler ve dönel kavşağın içindeki arabalar.",
-        "Dönel kavşaktan çıkan trafik, halka boşaldığında.",
+        "Kırmızı halkadaki bisikletliler ve dönel kavşakta dönen arabalar.",
+        "Dönel kavşaktan çıkan arabalar, önlerindeki halkada bisikletli kalmadığında.",
         "Dönel kavşağa girmek için bekleyen trafik.",
       ],
       takeaway:
@@ -313,8 +314,8 @@ export const tr: Messages = {
         "Burada kayıtlı ışık ya da köpekbalığı dişi yoktur, bu yüzden levhalara bakın. Hiç levha olmayan yerlerde sağınızdan gelen trafik önce geçer.",
       order: [
         "Sağdan gelen trafik; bisiklet de olsa araba da olsa.",
-        "Düz giden trafik.",
-        "Karşıdan gelen trafiğin önünden sola dönen trafik.",
+        "Sonra, karşı yönlerden gelenler arasında: düz giden trafik.",
+        "En son: karşıdan gelen trafiğin önünden sola dönen trafik.",
       ],
       takeaway:
         "Levha yok, diş yok, ışık yok mu? Sağdan gelen önce geçer; bisiklet de olsa araba da olsa.",
@@ -359,7 +360,7 @@ export const tr: Messages = {
       intro:
         "Groningen’e özgü bir uygulama: tüm arabalar beklerken bütün bisiklet ışıkları aynı anda yeşile döner. Kavşak birkaç saniyeliğine sizindir.",
       order: [
-        "Her yönden aynı anda tüm bisikletliler; aralarında ise sağdan gelen önce geçer.",
+        "Her yönden aynı anda tüm bisikletliler. İki bisikletli karşılaştığında önce sağdan gelen geçer.",
         "Arabalar: bisiklet aşaması bitene kadar dur çizgilerinin gerisinde kalırlar.",
       ],
       takeaway:
