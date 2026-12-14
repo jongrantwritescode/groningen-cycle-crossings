@@ -3,52 +3,61 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GroningenMap, type MapPin } from "@/components/GroningenMap";
 
-vi.mock("@/lib/maps-loader", () => ({
-  loadMaps: () => Promise.resolve(),
-  onMapsRefused: () => () => {},
-}));
-
 const fitBounds = vi.fn();
 const createMap = vi.fn();
+
+// just enough of Leaflet for GroningenMap: a map that counts how often it is made and framed
+function layer() {
+  const made = {
+    addTo: () => made,
+    on: () => made,
+    remove: () => made,
+    bindTooltip: () => made,
+    setStyle: () => made,
+  };
+  return made;
+}
+
+const fakeLeaflet = {
+  map: () => {
+    createMap();
+    const map = {
+      on: () => map,
+      remove: () => map,
+      fitBounds,
+      getZoom: () => 13,
+      invalidateSize: () => map,
+      createPane: () => ({ style: {} }),
+      attributionControl: { setPrefix: () => {}, addAttribution: () => {} },
+    };
+    return map;
+  },
+  latLngBounds: () => ({ getCenter: () => ({ lat: 53.215, lng: 6.565 }) }),
+  control: { zoom: () => layer() },
+  tileLayer: () => layer(),
+  canvas: () => ({}),
+  circleMarker: () => layer(),
+  marker: () => layer(),
+  divIcon: () => ({}),
+  polyline: () => layer(),
+};
+
+vi.mock("@/lib/base-map", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/base-map")>()),
+  loadLeaflet: () => Promise.resolve(fakeLeaflet),
+}));
+
 const pins: MapPin[] = [
   { id: "a", lat: 53.21, lng: 6.56, title: "A", tone: "plain", size: "small" },
   { id: "b", lat: 53.22, lng: 6.57, title: "B", tone: "plain", size: "small" },
 ];
 
-function installMaps() {
-  vi.stubGlobal("google", {
-    maps: {
-      Map: class {
-        constructor() {
-          createMap();
-        }
-        addListener() {}
-        fitBounds = fitBounds;
-      },
-      LatLngBounds: class {
-        extend() {}
-        getCenter() {
-          return { lat: 53.215, lng: 6.565 };
-        }
-      },
-      Marker: class {
-        addListener() {}
-        setMap() {}
-        setIcon() {}
-      },
-      SymbolPath: { CIRCLE: 0 },
-    },
-  });
-}
-
 afterEach(() => {
-  vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
 
 describe("Full-map zoom", () => {
   it("does not fit all dots when opening Explore directly", async () => {
-    installMaps();
     render(
       <GroningenMap
         pins={pins}
@@ -63,7 +72,6 @@ describe("Full-map zoom", () => {
   });
 
   it("keeps the existing map view when entering Explore and filtering", async () => {
-    installMaps();
     const shared = { visited: new Set<string>(), onSelect: () => {} };
     const { rerender } = render(<GroningenMap {...shared} pins={pins} frame="steps" />);
     await waitFor(() => expect(fitBounds).toHaveBeenCalledOnce());
