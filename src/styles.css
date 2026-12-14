@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -200,6 +201,11 @@
 }
 .sign-tile.is-done {
   --sign: var(--success);
+}
+
+/* Leaflet maps: Overpass like the rest of the site, not Leaflet's own font */
+.leaflet-container {
+  font-family: inherit;
 }
 
 /* Intersection drawings: hover targets and traffic flow */
