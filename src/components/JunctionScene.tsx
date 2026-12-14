@@ -1,13 +1,15 @@
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/hooks/use-i18n";
+import { SIZE } from "@/lib/scene-model";
+
 import type { PartId } from "@/lib/rules";
-import { SIZE, type Actor, type CrossMark, type SceneModel } from "@/lib/scene-model";
+import type { Actor, CrossMark, SceneModel } from "@/lib/scene-model";
+import type { Annotation } from "./types/Annotation";
+
+export type { Annotation } from "./types/Annotation";
 
 /** bike space is the one surface that also shows on the map view, where the streets are the map's */
 const bikeSpace: ReadonlySet<PartId> = new Set(["bikelane", "cyclepath", "fietsstraat"]);
-
-export type Annotation = "markings" | "priority";
-
 function ActorShape({ actor }: { actor: Actor }) {
   const transform = `translate(${actor.x.toFixed(1)} ${actor.y.toFixed(1)}) rotate(${actor.rot.toFixed(0)}) scale(${actor.size.toFixed(2)})`;
   if (actor.kind === "car") {

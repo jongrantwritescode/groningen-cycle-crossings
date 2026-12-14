@@ -1,7 +1,9 @@
 import { act, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { GroningenMap, type MapPin } from "@/components/GroningenMap";
+import { GroningenMap } from "@/components/GroningenMap";
+
+import type { MapPin } from "@/components/GroningenMap";
 
 vi.mock("@/lib/maps-loader", () => ({
   loadMaps: () => Promise.resolve(),

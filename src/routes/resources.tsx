@@ -6,6 +6,7 @@ import { useI18n } from "@/hooks/use-i18n";
 import { showDutch } from "@/lib/i18n";
 import { resources } from "@/lib/resources";
 
+/** resources route - The Resources tab, which lists outside material with the no-affiliation notice. */
 const title = "Resources: more about Dutch bike rules — Fietswijs";
 const description =
   "Outside reading about Dutch traffic rules for people on foot and on bikes, with links to the organisations that publish it.";

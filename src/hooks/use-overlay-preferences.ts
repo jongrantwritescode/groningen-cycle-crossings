@@ -5,9 +5,11 @@ import {
   OVERLAY_EVENT,
   OVERLAY_KEY,
   saveOverlay,
-  type OverlayPreferences,
 } from "@/lib/overlay-preferences";
 
+import type { OverlayPreferences } from "@/lib/overlay-preferences";
+
+/** use-overlay-preferences - Reads and saves the annotation and flow-line switches, restored after hydration and kept in step across tabs. */
 export function useOverlayPreferences() {
   const [preferences, setPreferences] = useState(defaultOverlays);
   const [saveFailed, setSaveFailed] = useState(false);

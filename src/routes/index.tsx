@@ -4,7 +4,7 @@ import { ArrowRight, Check, Images, Info } from "lucide-react";
 import { useCallback, useMemo, useReducer, useState } from "react";
 
 import { ComingSoonModal } from "@/components/ComingSoonModal";
-import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenMap";
+import { GroningenMap } from "@/components/GroningenMap";
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
@@ -19,12 +19,14 @@ import {
   lessonGalleries,
   mainGallery,
   nearestJunction,
-  type JunctionKind,
 } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
 import { modalHistory } from "@/lib/modal-history";
 import { showDutch } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+
+import type { MapLine, MapPin } from "@/components/GroningenMap";
+import type { JunctionKind } from "@/lib/junctions";
 
 const title = "Fietswijs — learn Dutch bike rules on a map of Groningen";
 const description =

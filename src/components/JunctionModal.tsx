@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
-import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
-import { JunctionScene, type Annotation } from "@/components/JunctionScene";
+import { JunctionScene } from "@/components/JunctionScene";
 import { DrawingOrStreetView } from "@/components/StreetView";
 import {
   Dialog,
@@ -19,10 +19,19 @@ import { useOverlayPreferences } from "@/hooks/use-overlay-preferences";
 import { useI18n } from "@/hooks/use-i18n";
 import { showDutch } from "@/lib/i18n";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
-import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
-import { parts, type PartId } from "@/lib/rules";
+import { fetchJunction } from "@/lib/junctions";
+import { parts } from "@/lib/rules";
 import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
+
+import type { ReactNode } from "react";
+import type { Annotation } from "@/components/JunctionScene";
+import type { JunctionSummary } from "@/lib/junctions";
+import type { PartId } from "@/lib/rules";
+import type { StepText } from "./types/StepText";
+
+/** JunctionModal - The detail pop-up for one junction: its drawing, map and street view, the rule text, and the overlay switches. */
+export type { StepText } from "./types/StepText";
 
 const legend = [
   { label: "legendYou", swatch: "bg-(--scene-you) border border-foreground" },
@@ -32,18 +41,6 @@ const legend = [
   { label: "legendRoad", swatch: "bg-(--scene-asphalt)" },
   { label: "legendFootpath", swatch: "bg-(--scene-pavement) border border-border" },
 ] as const;
-
-/** What a guided step says about its junction, in place of the general text for that kind. */
-export type StepText = {
-  eyebrow: string;
-  title: string;
-  intro: string;
-  order: string[];
-  takeaway: string;
-  /** metres from the centre (x east, y south), per entry of `order` */
-  spots: [number, number][][];
-};
-
 export function JunctionBody({
   junction,
   step,

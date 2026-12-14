@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
+/** test-setup - Adds the jest-dom matchers and stubs the browser APIs that jsdom lacks. */
 Object.defineProperty(window, "scrollTo", {
   writable: true,
   value: () => {},

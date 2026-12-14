@@ -1,7 +1,7 @@
 import { bg } from "./bg";
 import { de } from "./de";
 import { el } from "./el";
-import { en, type Messages } from "./en";
+import { en } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
 import { it } from "./it";
@@ -10,6 +10,11 @@ import { pap } from "./pap";
 import { ro } from "./ro";
 import { tr } from "./tr";
 import { zh } from "./zh";
+
+import type { Messages } from "./en";
+import type { Language } from "./types/Language";
+
+export type { Language } from "./types/Language";
 
 export type { Messages } from "./en";
 
@@ -28,9 +33,6 @@ export const languages = [
   { code: "el", name: "Ελληνικά" },
   { code: "fr", name: "Français" },
 ] as const;
-
-export type Language = (typeof languages)[number]["code"];
-
 export const messages: Record<Language, Messages> = {
   en,
   nl,

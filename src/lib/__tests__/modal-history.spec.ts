@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { modalHistory, type ModalEntry } from "@/lib/modal-history";
+import { modalHistory } from "@/lib/modal-history";
+
+import type { ModalEntry } from "@/lib/modal-history";
 
 describe("Pop-up Back history", () => {
   it("returns to the screen after opening any lesson directly", () => {

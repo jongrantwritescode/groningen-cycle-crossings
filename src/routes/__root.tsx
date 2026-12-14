@@ -6,14 +6,17 @@ import {
   useRouter,
   HeadContent,
   Scripts,
-  type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
 import { I18nProvider, useI18n } from "../hooks/use-i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+import type { ErrorComponentProps } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+/** __root - The root route: the HTML shell, the i18n provider, and the not-found and error pages. */
 function NotFoundComponent() {
   const { t } = useI18n();
   return (

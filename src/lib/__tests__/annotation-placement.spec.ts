@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildScene } from "@/lib/scene-model";
+
 import type { JunctionData } from "@/lib/junctions";
 
 const crossing: JunctionData = {

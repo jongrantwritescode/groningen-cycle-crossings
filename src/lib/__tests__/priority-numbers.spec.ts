@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { buildScene } from "@/lib/scene-model";
 
 import type { JunctionData, JunctionKind } from "@/lib/junctions";
-import { buildScene } from "@/lib/scene-model";
 
 // A side street running east into a main road, with shark teeth across it 10 m before the centre.
 const junction = (kind: JunctionKind): JunctionData => ({

@@ -1,13 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
-import type { ReactNode } from "react";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 import { JunctionBody } from "@/components/JunctionModal";
 import { Dialog } from "@/components/ui/dialog";
-import type { JunctionData } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
+
+import type { ReactNode } from "react";
+import type { JunctionData } from "@/lib/junctions";
 
 vi.mock("@/components/StreetView", () => ({
   DrawingOrStreetView: ({

@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { parseNetwork, type RawNetwork } from "@/lib/bike-network";
-import type { JunctionSummary } from "@/lib/junctions";
+import { parseNetwork } from "@/lib/bike-network";
 import { junctionsAlong, planRoute } from "@/lib/route-planner";
-import { loadRoutes, storeRoutes, withRoute, type SavedRoute } from "@/lib/saved-routes";
+import { loadRoutes, storeRoutes, withRoute } from "@/lib/saved-routes";
+
+import type { RawNetwork } from "@/lib/bike-network";
+import type { JunctionSummary } from "@/lib/junctions";
+import type { SavedRoute } from "@/lib/saved-routes";
 
 // Whole numbers are 1e-5 degrees: 100 north is about 110 m, 100 east about 67 m.
 // A (0,0) and B (0,600) are joined by a straight road (0 -> 1), and by a cycle path that

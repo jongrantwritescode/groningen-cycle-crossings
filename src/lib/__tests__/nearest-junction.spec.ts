@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { nearestJunction, type JunctionSummary } from "@/lib/junctions";
+import { nearestJunction } from "@/lib/junctions";
+
+import type { JunctionSummary } from "@/lib/junctions";
 
 const at = (id: string, lat: number, lng: number): JunctionSummary => ({
   id,

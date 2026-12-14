@@ -1,23 +1,14 @@
-import { metresBetween, type BikeSpace, type LatLng, type Network } from "./bike-network";
+import { metresBetween } from "./bike-network";
+
+import type { BikeSpace, LatLng, Network } from "./bike-network";
 import type { JunctionSummary } from "./junctions";
+import type { Stretch } from "./types/Stretch";
+import type { PlannedRoute } from "./types/PlannedRoute";
+import type { JunctionOnRoute } from "./types/JunctionOnRoute";
 
-/** A run of the route with the same kind of bike space and street name. */
-export type Stretch = {
-  space: BikeSpace;
-  name: string;
-  metres: number;
-  /** metres from the start of the route to where this stretch begins */
-  at: number;
-  path: LatLng[];
-};
-
-export type PlannedRoute = {
-  metres: number;
-  /** riding time at an easy 16 km/h */
-  minutes: number;
-  stretches: Stretch[];
-  path: LatLng[];
-};
+export type { Stretch } from "./types/Stretch";
+export type { PlannedRoute } from "./types/PlannedRoute";
+export type { JunctionOnRoute } from "./types/JunctionOnRoute";
 
 /** How much longer a metre feels without your own space: the planner prefers bike space. */
 const effort: Record<BikeSpace, number> = {
@@ -148,9 +139,6 @@ export function planRoute(net: Network, from: LatLng, to: LatLng): PlannedRoute 
   }
   return { metres, minutes: Math.max(1, Math.round((metres / 16_000) * 60)), stretches, path };
 }
-
-export type JunctionOnRoute = { junction: JunctionSummary; at: number };
-
 /** The junctions the route passes through, in riding order, with their distance from the start. */
 export function junctionsAlong(
   path: readonly LatLng[],

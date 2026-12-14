@@ -2,8 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useI18n } from "@/hooks/use-i18n";
-import type { JunctionKind } from "@/lib/junctions";
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
+
+import type { JunctionKind } from "@/lib/junctions";
+import type { MapLine } from "./types/MapLine";
+import type { MapPin } from "./types/MapPin";
+
+export type { MapLine } from "./types/MapLine";
+export type { MapPin } from "./types/MapPin";
 
 // The Maps API draws markers itself and needs plain colour values. These mirror the
 // --primary, --kind-* and --success tokens in src/styles.css.
@@ -22,32 +28,8 @@ const PIN: Record<JunctionKind | "step" | "done" | "outline" | "bike" | "road", 
 
 // step pins are small road signs: a rounded square, two units across, centred on the spot
 const SIGN = "M-0.72-1H0.72Q1-1 1-0.72V0.72Q1 1 0.72 1H-0.72Q-1 1-1 0.72V-0.72Q-1-1-0.72-1Z";
-
-/** Lines drawn under the pins: the citywide bike space, or a planned route. */
-export type MapLine = {
-  id: string;
-  /** bike = red bike space, road = shared with cars, outline = white edge under a route */
-  tone: "bike" | "road" | "outline";
-  weight: number;
-  opacity?: number;
-  paths: [lat: number, lng: number][][];
-};
-
 // the Martinitoren, for a map without pins
 const CENTRE = { lat: 53.2194, lng: 6.5683 };
-
-export type MapPin = {
-  id: string;
-  lat: number;
-  lng: number;
-  title: string;
-  tone: JunctionKind | "step";
-  /** step = large pin with its step number, small = dot */
-  size: "step" | "small";
-  /** step number, shown on step pins */
-  label?: string;
-};
-
 const pinScale = { step: 16, small: 3.75 } as const;
 const pinOutline = { step: 3, small: 1 } as const;
 

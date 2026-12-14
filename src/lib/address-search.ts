@@ -1,4 +1,6 @@
-export type AddressResult = { id: string; label: string; spot: string };
+import type { AddressResult } from "./types/AddressResult";
+
+export type { AddressResult } from "./types/AddressResult";
 
 /** PDOK returns WGS84 as longitude latitude; our planner stores latitude,longitude. */
 export function parseAddresses(data: unknown): AddressResult[] {

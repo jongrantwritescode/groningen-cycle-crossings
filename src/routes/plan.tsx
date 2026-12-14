@@ -3,24 +3,26 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeftRight, Save, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenMap";
+import { GroningenMap } from "@/components/GroningenMap";
 import { AddressPicker } from "@/components/AddressPicker";
 import { JunctionModal } from "@/components/JunctionModal";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { useI18n, type I18n } from "@/hooks/use-i18n";
-import { fetchBikeLayer, fetchNetwork, type BikeSpace, type LatLng } from "@/lib/bike-network";
-import {
-  fetchMinorJunctions,
-  junctions,
-  nearestJunction,
-  type JunctionKind,
-} from "@/lib/junctions";
+import { useI18n } from "@/hooks/use-i18n";
+import { fetchBikeLayer, fetchNetwork } from "@/lib/bike-network";
+import { fetchMinorJunctions, junctions, nearestJunction } from "@/lib/junctions";
 import { junctionsAlong, planRoute } from "@/lib/route-planner";
 import { planningJunctionPins } from "@/lib/planning-pins";
-import { showDutch, type Messages } from "@/lib/i18n";
+import { showDutch } from "@/lib/i18n";
 import { parts } from "@/lib/rules";
-import { loadRoutes, storeRoutes, withRoute, type SavedRoute } from "@/lib/saved-routes";
+import { loadRoutes, storeRoutes, withRoute } from "@/lib/saved-routes";
 import { cn } from "@/lib/utils";
+
+import type { MapLine, MapPin } from "@/components/GroningenMap";
+import type { I18n } from "@/hooks/use-i18n";
+import type { BikeSpace, LatLng } from "@/lib/bike-network";
+import type { JunctionKind } from "@/lib/junctions";
+import type { Messages } from "@/lib/i18n";
+import type { SavedRoute } from "@/lib/saved-routes";
 
 const title = "Plan a bike route in Groningen — Fietswijs";
 const description =

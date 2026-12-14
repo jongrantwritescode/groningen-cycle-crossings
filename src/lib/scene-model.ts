@@ -1,50 +1,28 @@
+import { partOrder } from "./rules";
+
 import type { JunctionData, JunctionWay } from "./junctions";
-import { partOrder, type PartId } from "./rules";
+import type { PartId } from "./rules";
+import type { Pt } from "./types/Pt";
+import type { Stroke } from "./types/Stroke";
+import type { FlowLine } from "./types/FlowLine";
+import type { CrossMark } from "./types/CrossMark";
+import type { Label } from "./types/Label";
+import type { Badge } from "./types/Badge";
+import type { OrderMark } from "./types/OrderMark";
+import type { Actor } from "./types/Actor";
+import type { SceneModel } from "./types/SceneModel";
+
+export type { Stroke } from "./types/Stroke";
+export type { FlowLine } from "./types/FlowLine";
+export type { CrossMark } from "./types/CrossMark";
+export type { Label } from "./types/Label";
+export type { Badge } from "./types/Badge";
+export type { OrderMark } from "./types/OrderMark";
+export type { Actor } from "./types/Actor";
+export type { SceneModel } from "./types/SceneModel";
 
 /** Turns the real layout of a junction (metres) into what gets drawn on a 600x600 square. */
-
 export const SIZE = 600;
-type Pt = readonly [number, number];
-
-export type Stroke = {
-  part: PartId;
-  d: string;
-  width: number;
-  color: string;
-  dash?: string;
-  /** decoration such as a centre line: not a hover target */
-  inert?: boolean;
-  cap?: "butt";
-};
-export type FlowLine = { d: string; kind: "bike" | "car" };
-export type CrossMark = {
-  part: PartId;
-  type: "teeth" | "stop" | "zebra" | "box";
-  x: number;
-  y: number;
-  angle: number;
-  from: number;
-  to: number;
-};
-export type Label = { id: string; d: string; text: string };
-/** Lettered, never numbered: numbers are reserved for the order of priority. */
-export type Badge = { part: PartId; letter: string; x: number; y: number };
-/** Where a priority number sits: 1 goes first. Only placed where the markings say who waits. */
-export type OrderMark = { n: number; x: number; y: number };
-/** A cartoon road user sitting on a flow line: the visitor's own bike ("you") or a car. */
-export type Actor = { kind: "you" | "car"; x: number; y: number; rot: number; size: number };
-export type SceneModel = {
-  scale: number;
-  order: OrderMark[];
-  actors: Actor[];
-  strokes: Stroke[];
-  marks: CrossMark[];
-  signals: Pt[];
-  flows: FlowLine[];
-  labels: Label[];
-  badges: Badge[];
-};
-
 const colors = {
   mainroad: "var(--scene-asphalt)",
   street: "var(--scene-street)",

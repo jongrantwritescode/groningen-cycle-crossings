@@ -1,5 +1,7 @@
+import { messages } from "./i18n";
+
 import type { JunctionOnRoute } from "./route-planner";
-import { messages, type Messages } from "./i18n";
+import type { Messages } from "./i18n";
 
 /**
  * All passed junctions get a dot, including unmarked crossings, not just lights and give-way.

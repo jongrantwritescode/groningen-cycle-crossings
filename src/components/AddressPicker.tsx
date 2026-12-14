@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/hooks/use-i18n";
-import { searchAddresses, type AddressResult } from "@/lib/address-search";
+import { searchAddresses } from "@/lib/address-search";
+
+import type { AddressResult } from "@/lib/address-search";
 
 export function AddressPicker({
   label,

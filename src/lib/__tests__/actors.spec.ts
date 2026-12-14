@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { buildScene, SIZE } from "@/lib/scene-model";
 
 import type { JunctionData } from "@/lib/junctions";
-import { buildScene, SIZE } from "@/lib/scene-model";
 
 // A two-way main road running north-south with a side street joining from the west.
 const junction: JunctionData = {

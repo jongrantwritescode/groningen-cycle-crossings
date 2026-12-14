@@ -1,5 +1,7 @@
-export type ModalEntry = { type: "detail" | "gallery"; id: string };
-type ModalAction = { type: "open"; modal: ModalEntry } | { type: "back" } | { type: "close" };
+import type { ModalEntry } from "./types/ModalEntry";
+import type { ModalAction } from "./types/ModalAction";
+
+export type { ModalEntry } from "./types/ModalEntry";
 
 /** Only visited pop-ups are Back destinations; an empty history returns to the screen. */
 export function modalHistory(history: ModalEntry[], action: ModalAction): ModalEntry[] {

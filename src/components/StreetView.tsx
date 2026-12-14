@@ -1,23 +1,25 @@
 import { Camera, ExternalLink, Map as MapIcon, PencilRuler } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useI18n } from "@/hooks/use-i18n";
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 import { cn } from "@/lib/utils";
 
-type Status = "loading" | "ready" | "none" | "failed";
+import type { ReactNode } from "react";
+import type { StreetViewStatus } from "./types/StreetViewStatus";
+import type { JunctionViewMode } from "./types/JunctionViewMode";
 
 const messages = {
   loading: "streetLoading",
   none: "streetNone",
   failed: "streetFailed",
-} as const satisfies Record<Exclude<Status, "ready">, string>;
+} as const satisfies Record<Exclude<StreetViewStatus, "ready">, string>;
 
 function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<Status>("loading");
+  const [status, setStatus] = useState<StreetViewStatus>("loading");
 
   useEffect(() => {
     let cancelled = false;
@@ -194,13 +196,11 @@ function TopDownMap({
     </div>
   );
 }
-
-type View = "drawing" | "map" | "street";
 const views = [
   { id: "drawing", label: "viewDrawing", icon: PencilRuler },
   { id: "map", label: "viewMap", icon: MapIcon },
   { id: "street", label: "viewStreet", icon: Camera },
-] as const satisfies readonly { id: View; label: string; icon: typeof MapIcon }[];
+] as const satisfies readonly { id: JunctionViewMode; label: string; icon: typeof MapIcon }[];
 
 const choice =
   "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-semibold transition-colors";
@@ -226,9 +226,9 @@ export function DrawingOrStreetView({
   children: ReactNode;
 }) {
   const { t } = useI18n();
-  const [view, setView] = useState<View>("drawing");
-  const [seen, setSeen] = useState<ReadonlySet<View>>(() => new Set());
-  const show = (next: View) => {
+  const [view, setView] = useState<JunctionViewMode>("drawing");
+  const [seen, setSeen] = useState<ReadonlySet<JunctionViewMode>>(() => new Set());
+  const show = (next: JunctionViewMode) => {
     setView(next);
     setSeen((prev) => new Set(prev).add(next));
   };

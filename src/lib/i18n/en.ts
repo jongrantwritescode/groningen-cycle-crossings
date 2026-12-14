@@ -3,12 +3,14 @@ import { lessons } from "@/lib/lessons";
 import { resources } from "@/lib/resources";
 import { kinds, partOrder, parts } from "@/lib/rules";
 
+export type { Messages } from "./types/Messages";
+
 /**
  * The English text of the site. Rule, step, gallery and resource copy comes from the files that
  * own it (rules.ts, lessons.ts, junctions.ts, resources.ts); only the interface text lives here.
  * Every other language file has exactly this shape: `{name}` marks a value filled in at run time.
  */
-const ui = {
+export const ui = {
   // header, footer and site-wide bits
   siteTagline: "Bike-wise in Groningen",
   homeLabel: "Fietswijs home",
@@ -236,13 +238,4 @@ export const en = {
       { title: r.title, description: r.description, format: r.format, action: r.action },
     ]),
   ) as Record<string, { title: string; description: string; format: string; action: string }>,
-};
-
-export type Messages = {
-  ui: Record<keyof typeof ui, string>;
-  parts: typeof en.parts;
-  kinds: typeof en.kinds;
-  lessons: typeof en.lessons;
-  galleries: typeof en.galleries;
-  resources: typeof en.resources;
 };
