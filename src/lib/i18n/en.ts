@@ -105,7 +105,7 @@ const ui = {
   numbersStep: "The numbers in the drawing show where each one is.",
   numbersTeeth: "The numbers in the drawing show this at each row of shark teeth.",
   drawingCredit:
-    "North is up. Moving arrows show the direction of traffic; the yellow bike is you, and the cars are examples, not live traffic. Drawn from the real street layout; markings that aren't recorded in the map data don't appear. ©",
+    "North is up. Moving dashes show the direction of traffic; the yellow bike is you, and the cars are examples, not live traffic. Drawn from the real street layout; markings that aren't recorded in the map data don't appear. ©",
   osmContributors: "OpenStreetMap contributors",
   drawingOf: "Drawing of {name}",
   sceneYou: "You",

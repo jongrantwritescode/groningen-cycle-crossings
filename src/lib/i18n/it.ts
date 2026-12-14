@@ -95,7 +95,7 @@ export const it: Messages = {
     numbersStep: "I numeri nel disegno mostrano dove si trova ciascuno.",
     numbersTeeth: "I numeri nel disegno lo mostrano a ogni fila di denti di squalo.",
     drawingCredit:
-      "Il nord è in alto. Le frecce in movimento indicano la direzione del traffico; la bici gialla sei tu e le auto sono esempi, non traffico in tempo reale. Disegnato in base alla reale disposizione delle strade; la segnaletica che non è registrata nei dati della mappa non compare. ©",
+      "Il nord è in alto. Le linee tratteggiate in movimento indicano la direzione del traffico; la bici gialla sei tu e le auto sono esempi, non traffico in tempo reale. Disegnato in base alla reale disposizione delle strade; la segnaletica che non è registrata nei dati della mappa non compare. ©",
     osmContributors: "collaboratori di OpenStreetMap",
     drawingOf: "Disegno di {name}",
     sceneYou: "Tu",

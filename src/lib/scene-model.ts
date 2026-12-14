@@ -16,7 +16,7 @@ export type Stroke = {
   inert?: boolean;
   cap?: "butt";
 };
-export type FlowLine = { d: string; kind: "bike" | "car"; head: boolean };
+export type FlowLine = { d: string; kind: "bike" | "car" };
 export type CrossMark = {
   part: PartId;
   type: "teeth" | "stop" | "zebra" | "box";
@@ -171,7 +171,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
   };
   const flow = (pts: readonly Pt[], kind: "bike" | "car") => {
     if (pts.length < 2) return;
-    flows.push({ d: toPath(pts), kind, head: length(pts) >= 120 });
+    flows.push({ d: toPath(pts), kind });
     tracks.push({ pts, kind });
   };
 

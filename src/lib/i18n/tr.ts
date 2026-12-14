@@ -94,7 +94,7 @@ export const tr: Messages = {
     numbersStep: "Çizimdeki numaralar her birinin nerede olduğunu gösterir.",
     numbersTeeth: "Çizimdeki numaralar bunu her köpekbalığı dişi sırasında gösterir.",
     drawingCredit:
-      "Kuzey yukarıdadır. Hareketli oklar trafiğin yönünü gösterir; sarı bisiklet sizsiniz, arabalar ise örnektir, gerçek zamanlı trafik değildir. Gerçek sokak düzeninden çizilmiştir; harita verilerinde kayıtlı olmayan işaretler görünmez. ©",
+      "Kuzey yukarıdadır. Hareketli kesik çizgiler trafiğin yönünü gösterir; sarı bisiklet sizsiniz, arabalar ise örnektir, gerçek zamanlı trafik değildir. Gerçek sokak düzeninden çizilmiştir; harita verilerinde kayıtlı olmayan işaretler görünmez. ©",
     osmContributors: "OpenStreetMap katkıcıları",
     drawingOf: "Çizim: {name}",
     sceneYou: "Siz",

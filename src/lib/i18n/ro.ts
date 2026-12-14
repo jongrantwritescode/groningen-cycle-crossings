@@ -94,7 +94,7 @@ export const ro: Messages = {
     numbersStep: "Numerele din desen arată unde se află fiecare.",
     numbersTeeth: "Numerele din desen arată acest lucru la fiecare rând de dinți de rechin.",
     drawingCredit:
-      "Nordul este în sus. Săgețile în mișcare arată sensul de circulație; bicicleta galbenă ești tu, iar mașinile sunt exemple, nu trafic în timp real. Desenat după configurația reală a străzilor; marcajele care nu sunt înregistrate în datele hărții nu apar. ©",
+      "Nordul este în sus. Liniile punctate în mișcare arată sensul de circulație; bicicleta galbenă ești tu, iar mașinile sunt exemple, nu trafic în timp real. Desenat după configurația reală a străzilor; marcajele care nu sunt înregistrate în datele hărții nu apar. ©",
     osmContributors: "contributorii OpenStreetMap",
     drawingOf: "Desenul intersecției {name}",
     sceneYou: "Tu",

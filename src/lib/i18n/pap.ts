@@ -95,7 +95,7 @@ export const pap: Messages = {
     numbersStep: "E numbernan den e dibuho ta mustra unda kada un ta.",
     numbersTeeth: "E numbernan den e dibuho ta mustra esaki na kada fila di djente di tribon.",
     drawingCredit:
-      "Nort ta ariba. E flechanan ku ta move ta mustra direkshon di tráfiko; e baiskel hel ta abo, i e outonan ta ehempel, no tráfiko real di e momento. Dibuhá segun e struktura real di e kayanan; markanan ku no ta registrá den e datos di mapa no ta aparesé. ©",
+      "Nort ta ariba. E strepinan ku ta move ta mustra direkshon di tráfiko; e baiskel hel ta abo, i e outonan ta ehempel, no tráfiko real di e momento. Dibuhá segun e struktura real di e kayanan; markanan ku no ta registrá den e datos di mapa no ta aparesé. ©",
     osmContributors: "kontribuidónan di OpenStreetMap",
     drawingOf: "Dibuho di {name}",
     sceneYou: "Abo",

@@ -161,7 +161,7 @@ export function JunctionScene({
   onActivate?: (part: PartId) => void;
   /** a plain picture: no motion, no letters, nothing to roll over */
   still?: boolean;
-  /** only what a map doesn't show itself (red bike space, arrows, markings, letters, numbers), to lay over a map */
+  /** only what a map doesn't show itself (red bike space, moving traffic lines, markings, letters, numbers), to lay over a map */
   overlay?: boolean;
   /** Switch callout letters and priority numbers without hiding real road markings. */
   annotation?: Annotation;
@@ -171,8 +171,6 @@ export function JunctionScene({
   showTraffic?: boolean;
 }) {
   const { m, t } = useI18n();
-  // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
-  const arrow = overlay ? "map-arrow" : "arrow";
   const hot = (part: PartId) =>
     still || !showAnnotations || annotation === "priority"
       ? {}
@@ -190,20 +188,6 @@ export function JunctionScene({
       aria-label={t("drawingOf", { name })}
     >
       <defs>
-        {(["bike", "car"] as const).map((kind) => (
-          <marker
-            key={kind}
-            id={`${arrow}-${kind}`}
-            viewBox="0 0 10 10"
-            refX="5"
-            refY="5"
-            markerWidth="4.5"
-            markerHeight="4.5"
-            orient="auto"
-          >
-            <path d="M0 0L10 5L0 10z" fill={`var(--scene-flow-${kind})`} />
-          </marker>
-        ))}
         {/* label paths are looked up by id, which several still pictures on one page would share */}
         {!still &&
           !overlay &&
@@ -231,12 +215,7 @@ export function JunctionScene({
       <g aria-hidden="true">
         {showTraffic &&
           model.flows.map((flow, i) => (
-            <path
-              key={i}
-              d={flow.d}
-              className={`flow flow-${flow.kind}`}
-              markerEnd={flow.head ? `url(#${arrow}-${flow.kind})` : undefined}
-            />
+            <path key={i} d={flow.d} className={`flow flow-${flow.kind}`} />
           ))}
       </g>
 

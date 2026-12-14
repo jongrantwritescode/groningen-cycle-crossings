@@ -95,7 +95,7 @@ export const es: Messages = {
     numbersStep: "Los números del dibujo muestran dónde está cada uno.",
     numbersTeeth: "Los números del dibujo lo indican en cada fila de dientes de tiburón.",
     drawingCredit:
-      "El norte está arriba. Las flechas en movimiento indican el sentido del tráfico; la bici amarilla eres tú, y los coches son ejemplos, no tráfico en tiempo real. Dibujado a partir del trazado real de las calles; las marcas que no figuran en los datos del mapa no aparecen. ©",
+      "El norte está arriba. Las líneas discontinuas en movimiento indican el sentido del tráfico; la bici amarilla eres tú, y los coches son ejemplos, no tráfico en tiempo real. Dibujado a partir del trazado real de las calles; las marcas que no figuran en los datos del mapa no aparecen. ©",
     osmContributors: "colaboradores de OpenStreetMap",
     drawingOf: "Dibujo de {name}",
     sceneYou: "Tú",

@@ -87,7 +87,7 @@ export const zh: Messages = {
     numbersStep: "图中的数字标出了各方所在的位置。",
     numbersTeeth: "图中的数字在每一排鲨鱼齿标线处标出了这一顺序。",
     drawingCredit:
-      "上方为北。移动的箭头表示车流方向；黄色自行车代表你，汽车只是示例，并非实时交通。本图依据真实街道布局绘制；地图数据中未记录的标线不会显示。©",
+      "上方为北。移动的虚线表示车流方向；黄色自行车代表你，汽车只是示例，并非实时交通。本图依据真实街道布局绘制；地图数据中未记录的标线不会显示。©",
     osmContributors: "OpenStreetMap 贡献者",
     drawingOf: "{name}示意图",
     sceneYou: "你",

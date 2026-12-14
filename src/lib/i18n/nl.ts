@@ -95,7 +95,7 @@ export const nl: Messages = {
     numbersStep: "De cijfers in de tekening laten zien waar iedereen is.",
     numbersTeeth: "De cijfers in de tekening laten dit zien bij elke rij haaientanden.",
     drawingCredit:
-      "Het noorden is boven. Bewegende pijlen tonen de rijrichting van het verkeer; de gele fiets ben jij, en de auto’s zijn voorbeelden, geen actueel verkeer. Getekend naar de echte indeling van de straten; markeringen die niet in de kaartgegevens staan, worden niet getoond. ©",
+      "Het noorden is boven. Bewegende streepjes tonen de rijrichting van het verkeer; de gele fiets ben jij, en de auto’s zijn voorbeelden, geen actueel verkeer. Getekend naar de echte indeling van de straten; markeringen die niet in de kaartgegevens staan, worden niet getoond. ©",
     osmContributors: "bijdragers aan OpenStreetMap",
     drawingOf: "Tekening van {name}",
     sceneYou: "Jij",
