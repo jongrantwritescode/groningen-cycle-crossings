@@ -39,7 +39,7 @@ const PIN_SIZE = { step: "step", small: "small" } as const satisfies Record<
 >;
 /** The tone of a step pin, which isn't a kind of junction. */
 const STEP_TONE = "step";
-/** The zoom that shows the whole city, before the map fits its pins. */
+/** The zoom that shows the whole city: every map opens here, as the planning map always has. */
 const CITY_ZOOM = 13;
 /** A click this many pixels from a junction still reaches it. */
 const CLICK_REACH_PIXELS = 24;
@@ -125,7 +125,7 @@ export function GroningenMap({
         let map = mapRef.current;
         if (!map) {
           map = L.map(el, {
-            center: pins.length > 0 ? bounds.getCenter() : CITY_CENTRE,
+            center: CITY_CENTRE,
             zoom: CITY_ZOOM,
             preferCanvas: true,
             zoomControl: false,

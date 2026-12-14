@@ -27,8 +27,7 @@ jobs:
           LINT_BASE: origin/${{ github.base_ref }}
 
   # Puts main online at fiets-wijs.nl on Cloudflare Workers once the checks pass.
-  # GitHub skips it until the repository has the CLOUDFLARE_ACCOUNT_ID variable:
-  # see "Deploying" in the README.
+  # GitHub skips it until the repository has the CLOUDFLARE_ACCOUNT_ID variable.
   deploy:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
