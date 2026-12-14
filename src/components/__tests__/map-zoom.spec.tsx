@@ -2,6 +2,7 @@ import { act, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GroningenMap } from "@/components/GroningenMap";
+import { CITY_CENTRE } from "@/lib/geo";
 
 import type { MapPin } from "@/components/GroningenMap";
 
@@ -21,8 +22,8 @@ function layer() {
 }
 
 const fakeLeaflet = {
-  map: () => {
-    createMap();
+  map: (_el: unknown, options: unknown) => {
+    createMap(options);
     const map = {
       on: () => map,
       remove: () => map,
@@ -62,7 +63,27 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
+/** The zoom that the planning map has always opened on. */
+const PLANNING_ZOOM = 13;
+
 describe("Full-map zoom", () => {
+  it("opens on the planning view, however its pins are spread", async () => {
+    render(
+      <GroningenMap
+        pins={pins}
+        frame="steps"
+        autoFit={false}
+        visited={new Set()}
+        onSelect={() => {}}
+      />,
+    );
+    await waitFor(() => expect(createMap).toHaveBeenCalledOnce());
+    expect(createMap).toHaveBeenCalledWith(
+      expect.objectContaining({ center: CITY_CENTRE, zoom: PLANNING_ZOOM }),
+    );
+    expect(fitBounds).not.toHaveBeenCalled();
+  });
+
   it("does not fit all dots when opening Explore directly", async () => {
     render(
       <GroningenMap

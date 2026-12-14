@@ -28,9 +28,8 @@ jobs:
 
   # Puts main online at fiets-wijs.nl on Cloudflare Workers once the checks pass.
   # Its secrets live in the `prod` environment, which only this job names. It skips its
-  # steps until prod has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID: see
-  # "Deploying" in the README. A job's `if` can't read secrets, so the first step checks
-  # for them instead.
+  # steps until prod has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+  # A job's `if` can't read secrets, so the first step checks for them instead.
   deploy:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -52,7 +51,7 @@ jobs:
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Not deploying: add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the prod environment (see Deploying in the README)."
+            echo "::notice::Not deploying: add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the prod environment."
           fi
       - if: steps.cloudflare.outputs.ready == 'true'
         uses: actions/checkout@v4
