@@ -229,7 +229,7 @@ export function DrawingOrStreetView({
       <div
         role="group"
         aria-label="Drawing, map or street view"
-        className="mb-3 grid w-full grid-cols-3 gap-1 rounded-lg border p-1"
+        className="mb-3 grid w-full grid-cols-3 gap-1 rounded-lg border bg-card p-1"
       >
         {views.map(({ id, label, icon: Icon }) => (
           <button
