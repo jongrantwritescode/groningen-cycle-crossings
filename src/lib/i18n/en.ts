@@ -64,7 +64,7 @@ const ui = {
   chooseJunction: "Choose a junction…",
   learnTitle: "Learn Dutch bike rules in six steps.",
   learnIntro:
-    "Work through the six numbered junctions on the map of Groningen. Each one opens a drawing — roll over the markings and signs to find out what they mean.",
+    "Work through the six numbered junctions on the map of Groningen. Each one opens a drawing — point at (or tap) the markings and signs to find out what they mean.",
   done: "done",
   seeMoreHarder: "See more: six harder junctions",
   allDoneTitle: "All six steps done!",
@@ -76,7 +76,7 @@ const ui = {
   // pop-ups
   comingSoonTitle: "Coming soon",
   comingSoonText:
-    "We haven't drawn this spot yet. Try clicking right on a crossing of two streets, or pick one of the dots on the map.",
+    "We haven't drawn this spot yet. Try clicking exactly where two streets cross, or pick one of the dots on the map.",
   stepEyebrow: "Step {step} of {total} · {dutch}",
   seeMoreExamples: "See more: six real examples",
   nextStep: "Next: step {step}",
@@ -100,7 +100,7 @@ const ui = {
   remember: "Remember",
   markings: "Markings",
   priority: "Priority",
-  markingsHint: "Roll over a lane, marking or letter in the drawing — or pick one below.",
+  markingsHint: "Point at or tap a lane, marking or letter in the drawing — or pick one below.",
   whoGoesFirst: "Who goes first",
   numbersStep: "The numbers in the drawing show where each one is.",
   numbersTeeth: "The numbers in the drawing show this at each row of shark teeth.",
@@ -136,7 +136,8 @@ const ui = {
   chipRoundabout: "roundabout",
   chipPriority: "shark teeth",
   bikeBox: "bike box",
-  storeFailed: "This browser wouldn't store the route. Check that storage isn't blocked.",
+  storeFailed:
+    "This browser wouldn't store the route. Check that your browser settings let this site save data (cookies and site data).",
   savedOnDevice: "Saved on this device.",
   routeDeleted: "Route deleted.",
   startPin: "Start: {name}",
@@ -172,7 +173,7 @@ const ui = {
     "You also pass 1 smaller junction with no lights or shark teeth recorded: look for signs, and without any, traffic from the right goes first. ",
   smallerMany:
     "You also pass {count} smaller junctions with no lights or shark teeth recorded: look for signs, and without any, traffic from the right goes first. ",
-  shortLeftOut: "Bits shorter than {length} are left out of the list.",
+  shortLeftOut: "Parts of the route shorter than {length} aren't listed.",
   knowOnRide: "What to know on this ride",
   saveThisRoute: "Save this route",
   saveRoute: "Save route",
@@ -189,7 +190,7 @@ const ui = {
   addressFailed:
     "Address search couldn't load. Try again, or choose a junction or a spot on the map.",
   searchingAddresses: "Searching Groningen addresses…",
-  currentLocation: "Current location: {name}",
+  currentLocation: "Chosen spot: {name}",
   chooseResult: "Choose a search result to set this location.",
   addressResults: "{label} address results",
 

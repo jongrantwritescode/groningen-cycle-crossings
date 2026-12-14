@@ -54,7 +54,7 @@ export const es: Messages = {
     chooseJunction: "Elige un cruce…",
     learnTitle: "Aprende las normas ciclistas neerlandesas en seis pasos.",
     learnIntro:
-      "Recorre los seis cruces numerados del mapa de Groningen. Cada uno abre un dibujo: pasa el cursor por las marcas y las señales para descubrir qué significan.",
+      "Recorre los seis cruces numerados del mapa de Groningen. Cada uno abre un dibujo: señala o toca las marcas y las señales para descubrir qué significan.",
     done: "hecho",
     seeMoreHarder: "Ver más: seis cruces más difíciles",
     allDoneTitle: "¡Has completado los seis pasos!",
@@ -89,8 +89,7 @@ export const es: Messages = {
     remember: "Recuerda",
     markings: "Marcas",
     priority: "Prioridad",
-    markingsHint:
-      "Pasa el cursor por un carril, una marca o una letra del dibujo, o elige uno abajo.",
+    markingsHint: "Señala o toca un carril, una marca o una letra del dibujo, o elige uno abajo.",
     whoGoesFirst: "Quién pasa primero",
     numbersStep: "Los números del dibujo muestran dónde está cada uno.",
     numbersTeeth: "Los números del dibujo lo indican en cada fila de dientes de tiburón.",
@@ -125,7 +124,7 @@ export const es: Messages = {
     chipPriority: "dientes de tiburón",
     bikeBox: "avanzabici",
     storeFailed:
-      "Este navegador no ha permitido guardar la ruta. Comprueba que el almacenamiento no esté bloqueado.",
+      "Este navegador no ha permitido guardar la ruta. Comprueba que la configuración del navegador permite a este sitio guardar datos (cookies y datos de sitios).",
     savedOnDevice: "Guardada en este dispositivo.",
     routeDeleted: "Ruta eliminada.",
     startPin: "Salida: {name}",
@@ -180,7 +179,7 @@ export const es: Messages = {
     addressFailed:
       "No se ha podido cargar la búsqueda de direcciones. Vuelve a intentarlo o elige un cruce o un punto del mapa.",
     searchingAddresses: "Buscando direcciones de Groningen…",
-    currentLocation: "Ubicación actual: {name}",
+    currentLocation: "Lugar elegido: {name}",
     chooseResult: "Elige un resultado de la búsqueda para fijar esta ubicación.",
     addressResults: "Resultados: {label}",
     resourcesTitle: "Recursos",
@@ -279,8 +278,8 @@ export const es: Messages = {
       intro:
         "Aquí todo el mundo gira en sentido contrario a las agujas del reloj. En la ciudad, los ciclistas del anillo rojo suelen pasar antes que los coches que entran o salen; donde hay dientes de tiburón, estos indican quién tiene que esperar.",
       order: [
-        "Los ciclistas del anillo rojo y los coches que ya están en la rotonda.",
-        "El tráfico que sale de la rotonda, cuando el anillo está despejado.",
+        "Los ciclistas del anillo rojo y los coches que van dando la vuelta a la rotonda.",
+        "Los coches que salen de la rotonda, cuando no hay ciclistas en el anillo delante de ellos.",
         "El tráfico que espera para entrar en la rotonda.",
       ],
       takeaway:
@@ -315,8 +314,8 @@ export const es: Messages = {
         "Aquí no hay semáforos ni dientes de tiburón registrados, así que busca señales. Donde no haya ninguna, el tráfico que viene por tu derecha pasa primero.",
       order: [
         "El tráfico que viene por la derecha, sea una bici o un coche.",
-        "El tráfico que sigue recto.",
-        "El tráfico que gira a la izquierda atravesando el tráfico que viene de frente.",
+        "Después, entre el tráfico que viene de direcciones opuestas: el tráfico que sigue recto.",
+        "Por último: el tráfico que gira a la izquierda atravesando el tráfico que viene de frente.",
       ],
       takeaway:
         "¿Sin señales, sin dientes, sin semáforos? Quien viene por la derecha pasa primero, sea bici o coche.",
@@ -363,7 +362,7 @@ export const es: Messages = {
       intro:
         "Una especialidad de Groningen: todos los semáforos para bicis se ponen en verde a la vez mientras todos los coches esperan. Durante unos segundos, el cruce es tuyo.",
       order: [
-        "Todos los ciclistas, desde todas las direcciones a la vez; entre ellos, quien viene por la derecha.",
+        "Todos los ciclistas, desde todas las direcciones a la vez. Cuando se encuentran dos ciclistas, pasa primero el que viene por la derecha.",
         "Los coches: se quedan detrás de sus líneas de detención hasta que termina la fase de las bicis.",
       ],
       takeaway:

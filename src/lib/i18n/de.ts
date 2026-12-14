@@ -54,7 +54,7 @@ export const de: Messages = {
     chooseJunction: "Kreuzung auswählen …",
     learnTitle: "Lerne die niederländischen Radregeln in sechs Schritten.",
     learnIntro:
-      "Geh die sechs nummerierten Kreuzungen auf der Karte von Groningen durch. Jede öffnet eine Zeichnung – fahre mit der Maus über die Markierungen und Schilder, um zu erfahren, was sie bedeuten.",
+      "Geh die sechs nummerierten Kreuzungen auf der Karte von Groningen durch. Jede öffnet eine Zeichnung – zeige mit der Maus auf die Markierungen und Schilder oder tippe sie an, um zu erfahren, was sie bedeuten.",
     done: "erledigt",
     seeMoreHarder: "Mehr ansehen: sechs schwierigere Kreuzungen",
     allDoneTitle: "Alle sechs Schritte geschafft!",
@@ -90,7 +90,7 @@ export const de: Messages = {
     markings: "Markierungen",
     priority: "Vorfahrt",
     markingsHint:
-      "Fahre mit der Maus über eine Spur, eine Markierung oder einen Buchstaben in der Zeichnung – oder wähle unten einen Eintrag aus.",
+      "Zeige auf eine Spur, eine Markierung oder einen Buchstaben in der Zeichnung oder tippe darauf – oder wähle unten einen Eintrag aus.",
     whoGoesFirst: "Wer fährt zuerst",
     numbersStep: "Die Zahlen in der Zeichnung zeigen, wo sich jeder befindet.",
     numbersTeeth: "Die Zahlen in der Zeichnung zeigen dies an jeder Reihe Haifischzähne.",
@@ -125,7 +125,7 @@ export const de: Messages = {
     chipPriority: "Haifischzähne",
     bikeBox: "Radaufstellfläche",
     storeFailed:
-      "Dieser Browser hat die Route nicht gespeichert. Prüfe, ob der Speicher blockiert ist.",
+      "Dieser Browser hat die Route nicht gespeichert. Prüfe, ob deine Browsereinstellungen dieser Website erlauben, Daten zu speichern (Cookies und Websitedaten).",
     savedOnDevice: "Auf diesem Gerät gespeichert.",
     routeDeleted: "Route gelöscht.",
     startPin: "Start: {name}",
@@ -181,7 +181,7 @@ export const de: Messages = {
     addressFailed:
       "Die Adresssuche konnte nicht geladen werden. Versuche es erneut oder wähle eine Kreuzung oder eine Stelle auf der Karte.",
     searchingAddresses: "Adressen in Groningen werden gesucht …",
-    currentLocation: "Aktueller Ort: {name}",
+    currentLocation: "Gewählter Ort: {name}",
     chooseResult: "Wähle ein Suchergebnis aus, um diesen Ort festzulegen.",
     addressResults: "Suchergebnisse: {label}",
     resourcesTitle: "Materialien",
@@ -280,8 +280,8 @@ export const de: Messages = {
       intro:
         "Hier fahren alle gegen den Uhrzeigersinn im Kreis. In der Stadt haben Radfahrende auf dem roten Ring meist Vorfahrt vor Autos, die ein- oder ausfahren – wo Haifischzähne sind, zeigen sie, wer warten muss.",
       order: [
-        "Radfahrende auf dem roten Ring und Autos, die schon im Kreisverkehr sind.",
-        "Verkehr, der den Kreisverkehr verlässt, sobald der Ring frei ist.",
+        "Radfahrende auf dem roten Ring und Autos, die im Kreisverkehr fahren.",
+        "Autos, die aus dem Kreisverkehr abbiegen, sobald vor ihnen keine Radfahrenden auf dem Ring sind.",
         "Verkehr, der darauf wartet, in den Kreisverkehr einzufahren.",
       ],
       takeaway:
@@ -316,8 +316,8 @@ export const de: Messages = {
         "Hier sind keine Ampeln oder Haifischzähne erfasst, also achte auf Schilder. Wo es keine gibt, hat der Verkehr von rechts Vorfahrt.",
       order: [
         "Verkehr von rechts – egal ob Fahrrad oder Auto.",
-        "Verkehr, der geradeaus fährt.",
-        "Verkehr, der links abbiegt und dabei den Gegenverkehr kreuzt.",
+        "Danach, zwischen Verkehr aus entgegengesetzten Richtungen: Verkehr, der geradeaus fährt.",
+        "Zuletzt: Verkehr, der links abbiegt und dabei den Gegenverkehr kreuzt.",
       ],
       takeaway:
         "Keine Schilder, keine Zähne, keine Ampeln? Wer von rechts kommt, fährt zuerst – Fahrrad oder Auto.",
@@ -363,7 +363,7 @@ export const de: Messages = {
       intro:
         "Eine Groninger Spezialität: Alle Fahrradampeln werden gleichzeitig grün, während alle Autos warten. Für ein paar Sekunden gehört die Kreuzung dir.",
       order: [
-        "Alle Radfahrenden, aus allen Richtungen gleichzeitig – untereinander zuerst, wer von rechts kommt.",
+        "Alle Radfahrenden, aus allen Richtungen gleichzeitig. Treffen zwei aufeinander, fährt zuerst, wer von rechts kommt.",
         "Autos: Sie bleiben hinter ihren Haltlinien, bis die Fahrradphase vorbei ist.",
       ],
       takeaway:

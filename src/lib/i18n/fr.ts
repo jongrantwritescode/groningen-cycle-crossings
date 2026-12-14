@@ -54,7 +54,7 @@ export const fr: Messages = {
     chooseJunction: "Choisissez un carrefour…",
     learnTitle: "Apprenez les règles néerlandaises du vélo en six étapes.",
     learnIntro:
-      "Parcourez les six carrefours numérotés sur la carte de Groningen. Chacun ouvre un dessin : survolez les marquages et les panneaux pour découvrir leur signification.",
+      "Parcourez les six carrefours numérotés sur la carte de Groningen. Chacun ouvre un dessin : survolez ou touchez les marquages et les panneaux pour découvrir leur signification.",
     done: "terminé",
     seeMoreHarder: "Voir plus : six carrefours plus difficiles",
     allDoneTitle: "Les six étapes sont terminées !",
@@ -90,7 +90,7 @@ export const fr: Messages = {
     markings: "Marquages",
     priority: "Priorité",
     markingsHint:
-      "Survolez une voie, un marquage ou une lettre dans le dessin, ou choisissez-en un ci-dessous.",
+      "Survolez ou touchez une voie, un marquage ou une lettre dans le dessin, ou choisissez-en un ci-dessous.",
     whoGoesFirst: "Qui passe en premier",
     numbersStep: "Les numéros du dessin indiquent où se trouve chacun.",
     numbersTeeth: "Les numéros du dessin l’indiquent à chaque rangée de dents de requin.",
@@ -125,7 +125,7 @@ export const fr: Messages = {
     chipPriority: "dents de requin",
     bikeBox: "sas vélo",
     storeFailed:
-      "Ce navigateur n’a pas voulu enregistrer l’itinéraire. Vérifiez que le stockage n’est pas bloqué.",
+      "Ce navigateur n’a pas voulu enregistrer l’itinéraire. Vérifiez que les réglages de votre navigateur autorisent ce site à enregistrer des données (cookies et données de site).",
     savedOnDevice: "Enregistré sur cet appareil.",
     routeDeleted: "Itinéraire supprimé.",
     startPin: "Départ : {name}",
@@ -181,7 +181,7 @@ export const fr: Messages = {
     addressFailed:
       "La recherche d’adresse n’a pas pu se charger. Réessayez, ou choisissez un carrefour ou un point sur la carte.",
     searchingAddresses: "Recherche d’adresses à Groningen…",
-    currentLocation: "Emplacement actuel : {name}",
+    currentLocation: "Lieu choisi : {name}",
     chooseResult: "Choisissez un résultat de recherche pour définir cet emplacement.",
     addressResults: "{label} : résultats",
     resourcesTitle: "Ressources",
@@ -280,8 +280,8 @@ export const fr: Messages = {
       intro:
         "Ici, tout le monde tourne dans le sens inverse des aiguilles d’une montre. En ville, les cyclistes sur l’anneau rouge passent généralement avant les voitures qui entrent ou sortent ; là où il y a des dents de requin, elles indiquent qui doit attendre.",
       order: [
-        "Les cyclistes sur l’anneau rouge et les voitures déjà engagées sur le rond-point.",
-        "La circulation qui sort du rond-point, une fois l’anneau dégagé.",
+        "Les cyclistes sur l’anneau rouge et les voitures qui tournent sur le rond-point.",
+        "Les voitures qui quittent le rond-point, une fois qu’aucun cycliste n’est sur l’anneau devant elles.",
         "La circulation qui attend pour entrer sur le rond-point.",
       ],
       takeaway:
@@ -316,8 +316,8 @@ export const fr: Messages = {
         "Aucun feu ni aucune dent de requin n’est enregistré ici, alors cherchez les panneaux. En leur absence, la circulation venant de votre droite passe en premier.",
       order: [
         "La circulation venant de droite, qu’il s’agisse d’un vélo ou d’une voiture.",
-        "La circulation qui va tout droit.",
-        "La circulation qui tourne à gauche en coupant la circulation en sens inverse.",
+        "Ensuite, entre véhicules venant de directions opposées : la circulation qui va tout droit.",
+        "En dernier : la circulation qui tourne à gauche en coupant la circulation en sens inverse.",
       ],
       takeaway:
         "Ni panneaux, ni dents, ni feux ? Celui qui vient de droite passe en premier, vélo ou voiture.",
@@ -364,7 +364,7 @@ export const fr: Messages = {
       intro:
         "Une spécialité de Groningen : tous les feux vélo passent au vert en même temps pendant que toutes les voitures attendent. Le carrefour est à vous pendant quelques secondes.",
       order: [
-        "Tous les cyclistes, venant de toutes les directions à la fois ; entre eux, celui qui vient de droite.",
+        "Tous les cyclistes, venant de toutes les directions à la fois. Quand deux cyclistes se croisent, celui qui vient de droite passe en premier.",
         "Les voitures : elles restent derrière leur ligne d’arrêt jusqu’à la fin de la phase vélo.",
       ],
       takeaway:

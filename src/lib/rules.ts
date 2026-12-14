@@ -117,8 +117,8 @@ export const kinds: Record<
     intro:
       "Everyone circles anticlockwise here. In town, cyclists on the red ring usually go before cars entering or leaving — where there are shark teeth, they show who has to wait.",
     order: [
-      "Cyclists on the red ring and cars already on the roundabout.",
-      "Traffic leaving the roundabout, once the ring is clear.",
+      "Cyclists on the red ring, and cars that are going round the roundabout.",
+      "Cars turning off the roundabout, once no cyclists are on the ring in front of them.",
       "Traffic waiting to enter the roundabout.",
     ],
     takeaway: "Ride anticlockwise, check which way the teeth point, and signal before you leave.",
@@ -151,8 +151,8 @@ export const kinds: Record<
       "No lights or shark teeth are recorded here, so look for signs. Where there are none, traffic coming from your right goes first.",
     order: [
       "Traffic coming from the right — whether it's a bike or a car.",
-      "Traffic going straight on.",
-      "Traffic turning left across oncoming traffic.",
+      "Then, between traffic coming from opposite directions: traffic going straight on.",
+      "Last: traffic turning left across oncoming traffic.",
     ],
     takeaway:
       "No signs, no teeth, no lights? Whoever comes from the right goes first — bike or car.",

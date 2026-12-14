@@ -54,7 +54,7 @@ export const nl: Messages = {
     chooseJunction: "Kies een kruispunt…",
     learnTitle: "Leer de Nederlandse fietsregels in zes stappen.",
     learnIntro:
-      "Werk de zes genummerde kruispunten op de kaart van Groningen af. Elk kruispunt opent een tekening: beweeg over de markeringen en borden om te ontdekken wat ze betekenen.",
+      "Werk de zes genummerde kruispunten op de kaart van Groningen af. Elk kruispunt opent een tekening: wijs de markeringen en borden aan of tik erop om te ontdekken wat ze betekenen.",
     done: "klaar",
     seeMoreHarder: "Meer zien: zes moeilijkere kruispunten",
     allDoneTitle: "Alle zes stappen klaar!",
@@ -90,7 +90,7 @@ export const nl: Messages = {
     markings: "Markeringen",
     priority: "Voorrang",
     markingsHint:
-      "Beweeg over een strook, markering of letter in de tekening, of kies er hieronder een.",
+      "Wijs een strook, markering of letter in de tekening aan of tik erop, of kies er hieronder een.",
     whoGoesFirst: "Wie gaat eerst",
     numbersStep: "De cijfers in de tekening laten zien waar iedereen is.",
     numbersTeeth: "De cijfers in de tekening laten dit zien bij elke rij haaientanden.",
@@ -125,7 +125,7 @@ export const nl: Messages = {
     chipPriority: "haaientanden",
     bikeBox: "fietsopstelstrook",
     storeFailed:
-      "Deze browser kon de route niet opslaan. Controleer of opslag niet wordt geblokkeerd.",
+      "Deze browser kon de route niet opslaan. Controleer of je browserinstellingen deze site toestaan gegevens op te slaan (cookies en sitegegevens).",
     savedOnDevice: "Opgeslagen op dit apparaat.",
     routeDeleted: "Route verwijderd.",
     startPin: "Start: {name}",
@@ -161,7 +161,7 @@ export const nl: Messages = {
       "Je passeert ook 1 kleiner kruispunt zonder vastgelegde verkeerslichten of haaientanden: let op verkeersborden. Zijn die er niet, dan gaat verkeer van rechts voor. ",
     smallerMany:
       "Je passeert ook {count} kleinere kruispunten zonder vastgelegde verkeerslichten of haaientanden: let op verkeersborden. Zijn die er niet, dan gaat verkeer van rechts voor. ",
-    shortLeftOut: "Stukjes korter dan {length} staan niet in de lijst.",
+    shortLeftOut: "Delen van de route korter dan {length} staan niet in de lijst.",
     knowOnRide: "Wat je moet weten voor deze rit",
     saveThisRoute: "Deze route opslaan",
     saveRoute: "Route opslaan",
@@ -179,7 +179,7 @@ export const nl: Messages = {
     addressFailed:
       "Het zoeken naar adressen is niet gelukt. Probeer het opnieuw, of kies een kruispunt of een plek op de kaart.",
     searchingAddresses: "Adressen in Groningen zoeken…",
-    currentLocation: "Huidige plek: {name}",
+    currentLocation: "Gekozen plek: {name}",
     chooseResult: "Kies een zoekresultaat om deze plek in te stellen.",
     addressResults: "{label}: zoekresultaten",
     resourcesTitle: "Bronnen",
@@ -278,8 +278,8 @@ export const nl: Messages = {
       intro:
         "Iedereen rijdt hier tegen de klok in rond. Binnen de bebouwde kom gaan fietsers op de rode ring meestal voor auto’s die de rotonde op of af rijden. Waar haaientanden liggen, laten die zien wie moet wachten.",
       order: [
-        "Fietsers op de rode ring en auto’s die al op de rotonde zijn.",
-        "Verkeer dat de rotonde verlaat, zodra de ring vrij is.",
+        "Fietsers op de rode ring en auto’s die over de rotonde rijden.",
+        "Auto’s die de rotonde verlaten, zodra er vóór hen geen fietsers op de ring zijn.",
         "Verkeer dat wacht om de rotonde op te gaan.",
       ],
       takeaway:
@@ -313,8 +313,8 @@ export const nl: Messages = {
         "Hier zijn geen verkeerslichten of haaientanden vastgelegd, dus let op verkeersborden. Zijn die er niet, dan gaat verkeer van rechts voor.",
       order: [
         "Verkeer dat van rechts komt, of het nu een fiets of een auto is.",
-        "Verkeer dat rechtdoor gaat.",
-        "Verkeer dat linksaf slaat en tegemoetkomend verkeer kruist.",
+        "Daarna, tussen verkeer uit tegenovergestelde richtingen: verkeer dat rechtdoor gaat.",
+        "Als laatste: verkeer dat linksaf slaat en tegemoetkomend verkeer kruist.",
       ],
       takeaway:
         "Geen borden, geen haaientanden, geen verkeerslichten? Wie van rechts komt, gaat eerst, fiets of auto.",
@@ -359,7 +359,7 @@ export const nl: Messages = {
       intro:
         "Een Groningse specialiteit: alle fietslichten springen tegelijk op groen terwijl alle auto’s wachten. Een paar seconden lang is het kruispunt van jou.",
       order: [
-        "Alle fietsers, uit alle richtingen tegelijk; onderling gaat wie van rechts komt eerst.",
+        "Alle fietsers, uit alle richtingen tegelijk. Als twee fietsers elkaar tegenkomen, gaat wie van rechts komt eerst.",
         "Auto’s: die blijven achter hun stopstreep tot de fietsfase voorbij is.",
       ],
       takeaway:
