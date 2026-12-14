@@ -68,34 +68,45 @@ function Resources() {
 
         <section
           aria-labelledby="third-party"
-          className="flex flex-col gap-2 rounded-lg border bg-muted p-4 text-xs leading-relaxed text-muted-foreground sm:p-5"
+          className="flex flex-col gap-2 rounded-lg border bg-muted p-3 text-xs leading-relaxed text-muted-foreground"
         >
           <h2 id="third-party" className="font-display text-sm font-extrabold text-foreground">
             Third-party materials and no affiliation
           </h2>
           <p>
-            Fietswijs is an independent learning project. It is not affiliated with, endorsed by,
-            sponsored by or otherwise connected to the University of Twente, Verkeerswijzer
-            Groningen, International Welcome Center North (IWCN), or any other organisation or
-            person whose material is listed or linked on this page, and none of them has reviewed or
-            approved Fietswijs.
+            Independent project, not affiliated with IWCN, Verkeerswijzer Groningen or the
+            University of Twente. Linked materials belong to their owners.
           </p>
-          <p>
-            All linked material, including its text, illustrations, names and logos, is the property
-            of its respective owners and may be protected by copyright, trademark and other
-            intellectual property rights. Fietswijs does not host, copy or change this material; it
-            only links to where it is published. Names of organisations and titles of works are used
-            only to identify the source of each item. No licence or other right to use any of it is
-            granted or implied.
-          </p>
-          <p>
-            Links are provided for information only. A link does not mean that Fietswijs endorses
-            the linked organisation, its views or its services. Fietswijs does not control, and
-            accepts no responsibility or liability for, the content, accuracy, completeness,
-            availability or security of any linked material or website, or for any loss or damage
-            arising from its use. The terms of use and privacy policy of the linked website apply
-            when you visit it.
-          </p>
+          <details>
+            <summary className="cursor-pointer font-semibold text-foreground">
+              Read the full notice
+            </summary>
+            <div className="mt-2 flex flex-col gap-2">
+              <p>
+                Fietswijs is an independent learning project. It is not affiliated with, endorsed
+                by, sponsored by or otherwise connected to the University of Twente, Verkeerswijzer
+                Groningen, International Welcome Center North (IWCN), or any other organisation or
+                person whose material is listed or linked on this page, and none of them has
+                reviewed or approved Fietswijs.
+              </p>
+              <p>
+                All linked material, including its text, illustrations, names and logos, is the
+                property of its respective owners and may be protected by copyright, trademark and
+                other intellectual property rights. Fietswijs does not host, copy or change this
+                material; it only links to where it is published. Names of organisations and titles
+                of works are used only to identify the source of each item. No licence or other
+                right to use any of it is granted or implied.
+              </p>
+              <p>
+                Links are provided for information only. A link does not mean that Fietswijs
+                endorses the linked organisation, its views or its services. Fietswijs does not
+                control, and accepts no responsibility or liability for, the content, accuracy,
+                completeness, availability or security of any linked material or website, or for any
+                loss or damage arising from its use. The terms of use and privacy policy of the
+                linked website apply when you visit it.
+              </p>
+            </div>
+          </details>
         </section>
       </main>
 
