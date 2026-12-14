@@ -3,15 +3,14 @@ import { describe, expect, it } from "vitest";
 import { detectLanguage } from "@/lib/language-preference";
 import { fill, languages, messages, showDutch } from "@/lib/i18n";
 
-type Tree = string | Tree[] | { [key: string]: Tree };
-
 /** Every string in a message tree, keyed by its path, e.g. "lessons.equal.order.2". */
-function leaves(tree: Tree, path = ""): Map<string, string> {
+function leaves(tree: unknown, path = ""): Map<string, string> {
   const out = new Map<string, string>();
   if (typeof tree === "string") {
     out.set(path, tree);
     return out;
   }
+  if (typeof tree !== "object" || tree === null) return out;
   const entries = Array.isArray(tree)
     ? tree.map((v, i) => [String(i), v] as const)
     : Object.entries(tree);
@@ -26,13 +25,13 @@ const slots = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]
 // keys that are empty in English and must be filled in every translation
 const translationOnly = new Set(["ui.translationNote", "ui.noticeTranslation"]);
 
-const english = leaves(messages.en as unknown as Tree);
+const english = leaves(messages.en);
 
 describe("Translations", () => {
   it.each(languages.filter((l) => l.code !== "en").map((l) => l.code))(
     "%s has every English text, the same list lengths and the same {slots}",
     (code) => {
-      const own = leaves(messages[code] as unknown as Tree);
+      const own = leaves(messages[code]);
       expect([...own.keys()].sort()).toEqual([...english.keys()].sort());
       for (const [path, text] of english) {
         const translated = own.get(path) ?? "";

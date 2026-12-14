@@ -10,7 +10,8 @@ import {
 import { useEffect } from "react";
 
 import appCss from "../styles.css?url";
-import { I18nProvider, useI18n } from "../hooks/use-i18n";
+import { I18nProvider } from "../components/I18nProvider";
+import { useI18n } from "../hooks/use-i18n";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 import type { ErrorComponentProps } from "@tanstack/react-router";

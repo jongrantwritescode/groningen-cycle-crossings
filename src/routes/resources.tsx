@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useI18n } from "@/hooks/use-i18n";
 import { showDutch } from "@/lib/i18n";
 import { resources } from "@/lib/resources";
+import { safeExternalHref } from "@/lib/safe-url";
 
 /** resources route - The Resources tab, which lists outside material with the no-affiliation notice. */
 const title = "Resources: more about Dutch bike rules — Fietswijs";
@@ -59,7 +60,7 @@ function Resources() {
                 <p className="mt-2 text-sm">{r.description}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a
-                    href={url}
+                    href={safeExternalHref(url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-pop"

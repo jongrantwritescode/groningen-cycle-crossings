@@ -28,13 +28,31 @@ vi.mock("@/components/StreetView", () => ({
   ),
 }));
 
+function isJunctionData(value: unknown): value is JunctionData {
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    "id" in value &&
+    typeof value.id === "string" &&
+    "r" in value &&
+    typeof value.r === "number" &&
+    "ways" in value &&
+    Array.isArray(value.ways) &&
+    "marks" in value &&
+    Array.isArray(value.marks)
+  );
+}
+
+function readJunction(id: string): JunctionData {
+  const value: unknown = JSON.parse(readFileSync(`public/junctions/${id}.json`, "utf8"));
+  if (!isJunctionData(value)) throw new Error(`public/junctions/${id}.json is not a junction`);
+  return value;
+}
+
 describe("Detail annotation tabs", () => {
   it("independently hides annotations and traffic in both views without hiding road markings", () => {
     const lesson = lessons[0];
     if (!lesson) throw new Error("Missing first lesson");
-    const data = JSON.parse(
-      readFileSync(`public/junctions/${lesson.junction.id}.json`, "utf8"),
-    ) as JunctionData;
+    const data = readJunction(lesson.junction.id);
     const client = new QueryClient();
     client.setQueryData(["junction", lesson.junction.id], data);
     const { container } = render(
@@ -81,9 +99,7 @@ describe("Detail annotation tabs", () => {
   it("switches letter callouts and priority numbers together in drawing and map, keeping street details and real markings", () => {
     const lesson = lessons[0];
     if (!lesson) throw new Error("Missing first lesson");
-    const data = JSON.parse(
-      readFileSync(`public/junctions/${lesson.junction.id}.json`, "utf8"),
-    ) as JunctionData;
+    const data = readJunction(lesson.junction.id);
     const client = new QueryClient();
     client.setQueryData(["junction", lesson.junction.id], data);
     const { container } = render(

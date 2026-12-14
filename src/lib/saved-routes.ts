@@ -4,9 +4,12 @@ export type { SavedRoute } from "./types/SavedRoute";
 
 const KEY = "fietswijs.routes.v1";
 
-function isSavedRoute(value: unknown): value is SavedRoute {
-  if (typeof value !== "object" || value === null) return false;
-  const row = value as Record<string, unknown>;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isSavedRoute(row: unknown): row is SavedRoute {
+  if (!isRecord(row)) return false;
   return (
     typeof row["id"] === "string" &&
     typeof row["name"] === "string" &&

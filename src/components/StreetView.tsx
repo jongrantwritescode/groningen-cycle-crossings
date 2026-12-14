@@ -3,12 +3,27 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useI18n } from "@/hooks/use-i18n";
+import { METRES_PER_DEGREE_LAT, METRES_PER_DEGREE_LNG, metresPerPixel } from "@/lib/geo";
+import { LOAD_STATUS } from "@/lib/kinds";
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 import { cn } from "@/lib/utils";
 
 import type { ReactNode } from "react";
 import type { StreetViewStatus } from "./types/StreetViewStatus";
 import type { JunctionViewMode } from "./types/JunctionViewMode";
+
+const VIEW_MODE = {
+  drawing: "drawing",
+  map: "map",
+  street: "street",
+} as const satisfies Record<JunctionViewMode, JunctionViewMode>;
+
+/** The status that the Street View service rejects with when it has no photos near the spot. */
+const NO_PANORAMA_NEARBY = "ZERO_RESULTS";
+
+function errorCode(error: unknown): unknown {
+  return typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+}
 
 const messages = {
   loading: "streetLoading",
@@ -19,11 +34,11 @@ const messages = {
 function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState<StreetViewStatus>("loading");
+  const [status, setStatus] = useState<StreetViewStatus>(LOAD_STATUS.loading);
 
   useEffect(() => {
     let cancelled = false;
-    const stop = onMapsRefused(() => setStatus("failed"));
+    const stop = onMapsRefused(() => setStatus(LOAD_STATUS.failed));
     loadMaps()
       .then(() =>
         new google.maps.StreetViewService().getPanorama({
@@ -38,7 +53,7 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
         const pano = data.location?.pano;
         if (cancelled || !el) return;
         if (!pano) {
-          setStatus("none");
+          setStatus(LOAD_STATUS.none);
           return;
         }
         // every view of a junction starts facing north, like the drawing
@@ -51,12 +66,11 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
           motionTracking: false,
           motionTrackingControl: false,
         });
-        setStatus((s) => (s === "failed" ? s : "ready"));
+        setStatus((s) => (s === LOAD_STATUS.failed ? s : LOAD_STATUS.ready));
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        const code = (error as { code?: unknown } | null)?.code;
-        setStatus(code === "ZERO_RESULTS" ? "none" : "failed");
+        setStatus(errorCode(error) === NO_PANORAMA_NEARBY ? LOAD_STATUS.none : LOAD_STATUS.failed);
       });
     return () => {
       cancelled = true;
@@ -71,10 +85,10 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
         className="absolute inset-0 isolate"
         aria-label={t("streetViewOf", { name })}
       />
-      {status !== "ready" && (
+      {status !== LOAD_STATUS.ready && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card p-6 text-center text-sm text-muted-foreground">
           <p>{t(messages[status])}</p>
-          {status !== "loading" && (
+          {status !== LOAD_STATUS.loading && (
             <a
               href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`}
               target="_blank"
@@ -108,19 +122,19 @@ function TopDownMap({
   const ref = useRef<HTMLDivElement>(null);
   // the element on the map that covers the drawing's square of ground; the overlay renders into it
   const [square, setSquare] = useState<HTMLDivElement | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(LOAD_STATUS.loading);
 
   useEffect(() => {
     let cancelled = false;
     let layer: google.maps.OverlayView | null = null;
-    const stop = onMapsRefused(() => setStatus("failed"));
+    const stop = onMapsRefused(() => setStatus(LOAD_STATUS.failed));
     loadMaps()
       .then(() => {
         const el = ref.current;
         if (cancelled || !el) return;
         // the drawing shows 2 x radius metres across its width; pick the zoom that does the same
-        const metresPerPixel = (2 * radius) / Math.max(el.clientWidth, 1);
-        const zoom = Math.log2((156_543.03392 * Math.cos((lat * Math.PI) / 180)) / metresPerPixel);
+        const wanted = (2 * radius) / Math.max(el.clientWidth, 1);
+        const zoom = Math.log2(metresPerPixel(lat, 0) / wanted);
         const map = new google.maps.Map(el, {
           center: { lat, lng },
           zoom,
@@ -135,8 +149,8 @@ function TopDownMap({
         });
 
         // Same metres-per-degree as scripts/build_junctions.py, so the overlay lands where it was measured.
-        const north = radius / 110_540;
-        const east = radius / (111_320 * Math.cos((53.2194 * Math.PI) / 180));
+        const north = radius / METRES_PER_DEGREE_LAT;
+        const east = radius / METRES_PER_DEGREE_LNG;
         const bounds = new google.maps.LatLngBounds(
           { lat: lat - north, lng: lng - east },
           { lat: lat + north, lng: lng + east },
@@ -161,10 +175,10 @@ function TopDownMap({
         };
         made.setMap(map);
         setSquare(div);
-        setStatus((s) => (s === "failed" ? s : "ready"));
+        setStatus((s) => (s === LOAD_STATUS.failed ? s : LOAD_STATUS.ready));
       })
       .catch(() => {
-        if (!cancelled) setStatus("failed");
+        if (!cancelled) setStatus(LOAD_STATUS.failed);
       });
     return () => {
       cancelled = true;
@@ -178,10 +192,10 @@ function TopDownMap({
     <div className="relative aspect-square bg-card">
       <div ref={ref} className="absolute inset-0 isolate" aria-label={t("mapOf", { name })} />
       {square && overlay ? createPortal(overlay, square) : null}
-      {status !== "ready" && (
+      {status !== LOAD_STATUS.ready && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card p-6 text-center text-sm text-muted-foreground">
-          <p>{status === "loading" ? t("smallMapLoading") : t("smallMapFailed")}</p>
-          {status === "failed" && (
+          <p>{status === LOAD_STATUS.loading ? t("smallMapLoading") : t("smallMapFailed")}</p>
+          {status === LOAD_STATUS.failed && (
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
               target="_blank"
@@ -197,9 +211,9 @@ function TopDownMap({
   );
 }
 const views = [
-  { id: "drawing", label: "viewDrawing", icon: PencilRuler },
-  { id: "map", label: "viewMap", icon: MapIcon },
-  { id: "street", label: "viewStreet", icon: Camera },
+  { id: VIEW_MODE.drawing, label: "viewDrawing", icon: PencilRuler },
+  { id: VIEW_MODE.map, label: "viewMap", icon: MapIcon },
+  { id: VIEW_MODE.street, label: "viewStreet", icon: Camera },
 ] as const satisfies readonly { id: JunctionViewMode; label: string; icon: typeof MapIcon }[];
 
 const choice =
@@ -226,7 +240,7 @@ export function DrawingOrStreetView({
   children: ReactNode;
 }) {
   const { t } = useI18n();
-  const [view, setView] = useState<JunctionViewMode>("drawing");
+  const [view, setView] = useState<JunctionViewMode>(VIEW_MODE.drawing);
   const [seen, setSeen] = useState<ReadonlySet<JunctionViewMode>>(() => new Set());
   const show = (next: JunctionViewMode) => {
     setView(next);
@@ -257,10 +271,10 @@ export function DrawingOrStreetView({
       {controls}
       <div className="overflow-hidden rounded-lg border">
         {/* the drawing stays in place underneath so its letters and hover state survive a look elsewhere */}
-        <div hidden={view !== "drawing"}>{children}</div>
+        <div hidden={view !== VIEW_MODE.drawing}>{children}</div>
         {/* loaded on first use, then kept: no second load, and the visitor's position is remembered */}
-        {seen.has("map") && (
-          <div hidden={view !== "map"}>
+        {seen.has(VIEW_MODE.map) && (
+          <div hidden={view !== VIEW_MODE.map}>
             <TopDownMap
               lat={lat}
               lng={lng}
@@ -270,8 +284,8 @@ export function DrawingOrStreetView({
             />
           </div>
         )}
-        {seen.has("street") && (
-          <div hidden={view !== "street"}>
+        {seen.has(VIEW_MODE.street) && (
+          <div hidden={view !== VIEW_MODE.street}>
             <Panorama lat={lat} lng={lng} name={name} />
           </div>
         )}

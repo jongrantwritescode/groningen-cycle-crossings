@@ -1,6 +1,7 @@
+import { METRES_PER_DEGREE_LNG_AT_EQUATOR, toRadians } from "./geo";
 import rawIndex from "./junction-index.json";
+import { isJunctionData, isJunctionSummary, isMinorJunctionRow } from "./junction-data";
 
-import type { JunctionKind } from "./types/JunctionKind";
 import type { JunctionSummary } from "./types/JunctionSummary";
 import type { JunctionData } from "./types/JunctionData";
 import type { Gallery } from "./types/Gallery";
@@ -13,7 +14,12 @@ export type { JunctionMark } from "./types/JunctionMark";
 export type { JunctionData } from "./types/JunctionData";
 export type { Gallery } from "./types/Gallery";
 
-export const junctions = rawIndex as JunctionSummary[];
+/** junctions - The junctions on the map, the "See more" galleries, and loading a junction's drawing data. */
+
+/** The dotted junctions; scripts/build_junctions.py writes the index, so every row should pass. */
+const indexRows: unknown[] = rawIndex;
+export const junctions: JunctionSummary[] = indexRows.filter(isJunctionSummary);
+
 function gallery(
   id: string,
   title: string,
@@ -132,18 +138,24 @@ export const lessonGalleries: Record<string, Gallery> = {
 export async function fetchJunction(id: string): Promise<JunctionData> {
   const response = await fetch(`/junctions/${encodeURIComponent(id)}.json`);
   if (!response.ok) throw new Error(`Junction ${id} could not be loaded (${response.status})`);
-  return (await response.json()) as JunctionData;
+  const data: unknown = await response.json();
+  if (!isJunctionData(data)) throw new Error(`Junction ${id} is not in the expected shape`);
+  return data;
 }
 
 /** Smaller junctions: drawn like the others and opened by clicking the map, but without a dot. */
 export async function fetchMinorJunctions(): Promise<JunctionSummary[]> {
   const response = await fetch("/junctions-minor.json");
   if (!response.ok) throw new Error(`Smaller junctions could not be loaded (${response.status})`);
-  const rows = (await response.json()) as [string, string, JunctionKind, number, number][];
-  return rows.map(([id, name, kind, lat, lng]) => ({ id, name, kind, lat, lng }));
+  const rows: unknown = await response.json();
+  if (!Array.isArray(rows)) throw new Error("Smaller junctions are not in the expected shape");
+  return rows
+    .filter(isMinorJunctionRow)
+    .map(([id, name, kind, lat, lng]) => ({ id, name, kind, lat, lng }));
 }
 
-const METRES_PER_DEGREE = 111_320;
+/** One round figure for both directions: close enough to pick the nearest junction. */
+const METRES_PER_DEGREE = METRES_PER_DEGREE_LNG_AT_EQUATOR;
 
 /** The junction closest to a clicked spot, or null when none lies within `maxMetres`. */
 export function nearestJunction(
@@ -152,7 +164,7 @@ export function nearestJunction(
   lng: number,
   maxMetres: number,
 ): JunctionSummary | null {
-  const east = Math.cos((lat * Math.PI) / 180) * METRES_PER_DEGREE;
+  const east = Math.cos(toRadians(lat)) * METRES_PER_DEGREE;
   let best: JunctionSummary | null = null;
   let bestDistance = maxMetres;
   for (const junction of list) {

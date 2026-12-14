@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useI18n } from "@/hooks/use-i18n";
+import { metresPerPixel } from "@/lib/geo";
+import { LOAD_STATUS } from "@/lib/kinds";
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 
 import type { JunctionKind } from "@/lib/junctions";
@@ -30,12 +32,24 @@ const PIN: Record<JunctionKind | "step" | "done" | "outline" | "bike" | "road", 
 const SIGN = "M-0.72-1H0.72Q1-1 1-0.72V0.72Q1 1 0.72 1H-0.72Q-1 1-1 0.72V-0.72Q-1-1-0.72-1Z";
 // the Martinitoren, for a map without pins
 const CENTRE = { lat: 53.2194, lng: 6.5683 };
+const PIN_SIZE = { step: "step", small: "small" } as const satisfies Record<
+  MapPin["size"],
+  MapPin["size"]
+>;
 const pinScale = { step: 16, small: 3.75 } as const;
+/** The zoom that shows the whole city, before the map fits its pins. */
+const CITY_ZOOM = 13;
+/** A click this many pixels from a junction still reaches it. */
+const CLICK_REACH_PIXELS = 24;
+/** ...and never less than this many metres, however far the map is zoomed in. */
+const MIN_CLICK_REACH_METRES = 40;
+/** Room left around the pins when the map zooms to fit them. */
+const FIT_PADDING_PIXELS = 50;
 const pinOutline = { step: 3, small: 1 } as const;
 
 function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
   return {
-    path: pin.size === "step" ? SIGN : google.maps.SymbolPath.CIRCLE,
+    path: pin.size === PIN_SIZE.step ? SIGN : google.maps.SymbolPath.CIRCLE,
     scale: pinScale[pin.size],
     fillColor: done ? PIN.done : PIN[pin.tone],
     fillOpacity: 1,
@@ -73,7 +87,7 @@ export function GroningenMap({
   const frameRef = useRef(frame);
   const framedRef = useRef<string | null>(null);
   const visitedRef = useRef(visited);
-  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">(LOAD_STATUS.loading);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -85,7 +99,7 @@ export function GroningenMap({
   useEffect(() => {
     let cancelled = false;
     const markers = markersRef.current;
-    const stop = onMapsRefused(() => setStatus("failed"));
+    const stop = onMapsRefused(() => setStatus(LOAD_STATUS.failed));
 
     loadMaps()
       .then(() => {
@@ -98,7 +112,7 @@ export function GroningenMap({
           mapRef.current ??
           new google.maps.Map(el, {
             center: pins.length > 0 ? bounds.getCenter() : CENTRE,
-            zoom: 13,
+            zoom: CITY_ZOOM,
             clickableIcons: false,
             mapTypeControl: false,
             streetViewControl: false,
@@ -110,16 +124,18 @@ export function GroningenMap({
           map.addListener("click", (event: google.maps.MapMouseEvent) => {
             const spot = event.latLng;
             if (!spot) return;
-            // about 24 pixels at the current zoom, and never less than 40 m
-            const metresPerPixel =
-              (156_543 * Math.cos((spot.lat() * Math.PI) / 180)) / 2 ** (map.getZoom() ?? 13);
-            onMapClickRef.current?.(spot.lat(), spot.lng(), Math.max(40, 24 * metresPerPixel));
+            const perPixel = metresPerPixel(spot.lat(), map.getZoom() ?? CITY_ZOOM);
+            onMapClickRef.current?.(
+              spot.lat(),
+              spot.lng(),
+              Math.max(MIN_CLICK_REACH_METRES, CLICK_REACH_PIXELS * perPixel),
+            );
           });
         }
         if (!autoFit) framedRef.current = null;
         if (autoFit && framedRef.current !== frameRef.current && pins.length > 1) {
           framedRef.current = frameRef.current;
-          map.fitBounds(bounds, 50);
+          map.fitBounds(bounds, FIT_PADDING_PIXELS);
         }
         pins.forEach((pin) => {
           const marker = new google.maps.Marker({
@@ -134,10 +150,10 @@ export function GroningenMap({
           marker.addListener("click", () => onSelectRef.current(pin.id));
           markers.set(pin.id, marker);
         });
-        setStatus((s) => (s === "failed" ? s : "ready"));
+        setStatus((s) => (s === LOAD_STATUS.failed ? s : LOAD_STATUS.ready));
       })
       .catch(() => {
-        if (!cancelled) setStatus("failed");
+        if (!cancelled) setStatus(LOAD_STATUS.failed);
       });
 
     return () => {
@@ -149,7 +165,7 @@ export function GroningenMap({
   }, [pins, autoFit, frame]);
 
   useEffect(() => {
-    if (status !== "ready") return;
+    if (status !== LOAD_STATUS.ready) return;
     for (const pin of pins) {
       markersRef.current.get(pin.id)?.setIcon(pinIcon(pin, visited.has(pin.id)));
     }
@@ -157,7 +173,7 @@ export function GroningenMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (status !== "ready" || !map || !lines) return;
+    if (status !== LOAD_STATUS.ready || !map || !lines) return;
     // one layer per line, added in order: later lines lie on top of earlier ones
     const layers = lines.map((line) => {
       const layer = new google.maps.Data();
@@ -181,10 +197,10 @@ export function GroningenMap({
   return (
     <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-xl border bg-muted">
       <div ref={containerRef} className="absolute inset-0 isolate" aria-label={t("mapLabel")} />
-      {status !== "ready" && (
+      {status !== LOAD_STATUS.ready && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-muted p-6 text-center">
           <p className="max-w-xs text-sm text-muted-foreground">
-            {status === "loading" ? t("mapLoading") : t("mapFailed")}
+            {status === LOAD_STATUS.loading ? t("mapLoading") : t("mapFailed")}
           </p>
         </div>
       )}
