@@ -16,6 +16,16 @@ Source: Clark, Martin & Mahowald (2026), "Why is AI-generated language so hard t
 8. **Don't shorten a sentence at the cost of clarity.** Spread new information evenly through the text. Prefer the longer form of a sentence when it is easier to follow.
 9. **In long conversations, reset your wording.** Don't reuse a label or shorthand that you invented earlier unless you explain it again.
 
+## The site's voice
+
+The site already has a voice, and the owner likes it: friendly and direct, everyday words, contractions, and "you" for the visitor ("you included"). Keep it. The rules above make a sentence easier to read; they don't change its tone. Where they seem to clash, the voice wins in these ways:
+
+- A sign or a road marking may "tell" or "say" something ("the shark teeth tell you to wait"). That is how people talk about signs, so rule 4 doesn't apply to it.
+- Short labels and keys may use shorthand such as `=` and `·` ("Dots = junctions along your route").
+- A dash may set off an aside, as in "— you included —".
+
+Don't rewrite existing copy only to fit this guide. Apply it to text that you add or change, and to existing text only when a reader could misread it.
+
 ## UI text
 
 The site's English text is prose that every visitor reads, so the rules above apply to it too. It lives in `src/lib/i18n/en.ts` (`ui`) and in the English copy in `rules.ts`, `lessons.ts`, `junctions.ts` and `resources.ts`.
