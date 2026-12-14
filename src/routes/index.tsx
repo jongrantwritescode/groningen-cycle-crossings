@@ -174,12 +174,12 @@ function Index() {
           />
         )}
 
-        <section className="order-first h-[420px] lg:order-none lg:h-auto">
+        <section className="order-first h-[420px] lg:sticky lg:top-6 lg:order-none lg:h-[calc(100dvh-3rem)]">
           <GroningenMap
             pins={pins}
             lines={lines}
             frame={exploring ? "explore" : "steps"}
-            autoFit={!exploring}
+            autoFit={false}
             visited={visited}
             onSelect={open}
             onMapClick={exploring ? clickMap : undefined}
