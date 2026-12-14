@@ -5,6 +5,8 @@ import { SIZE, type Actor, type CrossMark, type SceneModel } from "@/lib/scene-m
 /** bike space is the one surface that also shows on the map view, where the streets are the map's */
 const bikeSpace: ReadonlySet<PartId> = new Set(["bikelane", "cyclepath", "fietsstraat"]);
 
+export type Annotation = "markings" | "priority";
+
 function ActorShape({ actor }: { actor: Actor }) {
   const transform = `translate(${actor.x.toFixed(1)} ${actor.y.toFixed(1)}) rotate(${actor.rot.toFixed(0)}) scale(${actor.size.toFixed(2)})`;
   if (actor.kind === "car") {
@@ -147,6 +149,7 @@ export function JunctionScene({
   onActivate,
   still = false,
   overlay = false,
+  annotation = "markings",
 }: {
   model: SceneModel;
   name: string;
@@ -156,11 +159,13 @@ export function JunctionScene({
   still?: boolean;
   /** only what a map doesn't show itself (red bike space, arrows, markings, letters, numbers), to lay over a map */
   overlay?: boolean;
+  /** Switch callout letters and priority numbers without hiding real road markings. */
+  annotation?: Annotation;
 }) {
   // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
   const arrow = overlay ? "map-arrow" : "arrow";
   const hot = (part: PartId) =>
-    still
+    still || annotation === "priority"
       ? {}
       : {
           className: cn("scene-part", active === part && "is-active"),
@@ -226,11 +231,13 @@ export function JunctionScene({
       </g>
 
       <g aria-hidden="true">
-        {model.marks.filter((mark) => mark.type !== "teeth").map((mark, i) => (
-          <g key={i} {...hot(mark.part)}>
-            <Marking mark={mark} scale={model.scale} />
-          </g>
-        ))}
+        {model.marks
+          .filter((mark) => mark.type !== "teeth")
+          .map((mark, i) => (
+            <g key={i} {...hot(mark.part)}>
+              <Marking mark={mark} scale={model.scale} />
+            </g>
+          ))}
         {model.signals.map(([x, y], i) => (
           <g key={i} {...hot("signals")}>
             <SignalIcon x={x} y={y} />
@@ -267,14 +274,16 @@ export function JunctionScene({
 
       {/* Teeth stay above painted bike space, other markings and decorative traffic in both views. */}
       <g aria-hidden="true">
-        {model.marks.filter((mark) => mark.type === "teeth").map((mark, i) => (
-          <g key={i} {...hot(mark.part)}>
-            <Marking mark={mark} scale={model.scale} />
-          </g>
-        ))}
+        {model.marks
+          .filter((mark) => mark.type === "teeth")
+          .map((mark, i) => (
+            <g key={i} {...hot(mark.part)}>
+              <Marking mark={mark} scale={model.scale} />
+            </g>
+          ))}
       </g>
 
-      {!still && (
+      {!still && annotation === "priority" && (
         <g aria-hidden="true" className="scene-order">
           {model.order.map((mark, i) => (
             <g key={i}>
@@ -288,6 +297,7 @@ export function JunctionScene({
       )}
 
       {!still &&
+        annotation === "markings" &&
         model.badges.map((badge) => (
           <g
             key={badge.part}

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Images, Info } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useReducer, useState } from "react";
 
 import { ComingSoonModal } from "@/components/ComingSoonModal";
 import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenMap";
@@ -20,6 +20,7 @@ import {
   type JunctionKind,
 } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
+import { modalHistory } from "@/lib/modal-history";
 import { kinds } from "@/lib/rules";
 import { cn } from "@/lib/utils";
 
@@ -98,17 +99,25 @@ function Index() {
     () => (exploring ? junctionPins.filter((pin) => !filter || pin.tone === filter) : stepPins),
     [exploring, filter],
   );
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [history, dispatchModal] = useReducer(modalHistory, []);
+  const currentModal = history.at(-1);
+  const openId = currentModal?.type === "detail" ? currentModal.id : null;
+  const galleryKey = currentModal?.type === "gallery" ? currentModal.id : null;
+  const previousModal = history.at(-2);
+  const backLabel = previousModal
+    ? previousModal.type === "gallery"
+      ? "Back to the six junctions"
+      : `Back to ${lessons.find((l) => l.id === previousModal.id)?.title ?? "the junction"}`
+    : exploring
+      ? "Back to the map"
+      : "Back to the steps";
+  const back = () => dispatchModal({ type: "back" });
   const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
 
   const open = useCallback((id: string) => {
-    setOpenId(id);
+    dispatchModal({ type: "open", modal: { type: "detail", id } });
     setVisited((prev) => new Set(prev).add(id));
   }, []);
-  // the open "See more" gallery ("main", or the id of the step it belongs to), and the gallery
-  // the open junction was picked from
-  const [galleryKey, setGalleryKey] = useState<string | null>(null);
-  const [fromGallery, setFromGallery] = useState<string | null>(null);
   const [comingSoon, setComingSoon] = useState(false);
   // smaller junctions have no dot; they are opened by clicking their spot on the full map
   const { data: minor = [] } = useQuery({
@@ -139,10 +148,8 @@ function Index() {
     [minor, open],
   );
   const close = useCallback(() => {
-    setOpenId(null);
+    dispatchModal({ type: "close" });
     setComingSoon(false);
-    setGalleryKey(null);
-    setFromGallery(null);
   }, []);
   const gallery =
     galleryKey === null
@@ -150,14 +157,8 @@ function Index() {
       : galleryKey === "main"
         ? mainGallery
         : (lessonGalleries[galleryKey] ?? null);
-  const openGallery = (key: string) => {
-    setOpenId(null);
-    setGalleryKey(key);
-  };
-  const backFromGallery = () => {
-    const key = galleryKey;
-    close();
-    if (key && key !== "main") open(key);
+  const openGallery = (id: string) => {
+    dispatchModal({ type: "open", modal: { type: "gallery", id } });
   };
 
   const stepIndex = lessons.findIndex((l) => l.id === openId);
@@ -165,21 +166,6 @@ function Index() {
   const junction = lesson
     ? null
     : (junctions.find((j) => j.id === openId) ?? minor.find((j) => j.id === openId) ?? null);
-  const pickFromGallery = (id: string) => {
-    setFromGallery(galleryKey);
-    setGalleryKey(null);
-    open(id);
-  };
-  const backFromJunction = () => {
-    setOpenId(null);
-    setGalleryKey(fromGallery);
-    setFromGallery(null);
-  };
-  const previousStep = () => {
-    const previous = lessons[stepIndex - 1];
-    if (previous) open(previous.id);
-    else close();
-  };
   const stepsDone = useMemo(() => lessons.filter((l) => visited.has(l.id)).length, [visited]);
   const allDone = stepsDone === lessons.length;
   const nextStep = () => {
@@ -400,31 +386,20 @@ function Index() {
         step={stepIndex + 1}
         total={lessons.length}
         onNext={exploring ? undefined : nextStep}
-        backLabel={exploring ? "Back to the map" : undefined}
+        backLabel={backLabel}
         onMore={() => lesson && openGallery(lesson.id)}
-        onBack={exploring ? close : previousStep}
+        onBack={back}
         onClose={close}
       />
       <MoreModal
         gallery={gallery}
-        backLabel={
-          galleryKey === "main" || !galleryKey
-            ? "Back to the steps"
-            : exploring
-              ? "Back to the example"
-              : `Back to step ${lessons.findIndex((l) => l.id === galleryKey) + 1}`
-        }
-        onPick={pickFromGallery}
-        onBack={backFromGallery}
+        backLabel={backLabel}
+        onPick={open}
+        onBack={back}
         onClose={close}
       />
       <ComingSoonModal open={comingSoon && exploring} onBack={close} />
-      <JunctionModal
-        junction={junction}
-        backLabel={fromGallery ? "Back to the six junctions" : "Back to the map"}
-        onBack={backFromJunction}
-        onClose={close}
-      />
+      <JunctionModal junction={junction} backLabel={backLabel} onBack={back} onClose={close} />
     </div>
   );
 }

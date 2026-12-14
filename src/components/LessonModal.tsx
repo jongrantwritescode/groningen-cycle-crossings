@@ -23,11 +23,11 @@ export function LessonModal({
   total: number;
   /** left out when the step is opened as an example from the full map */
   onNext?: (() => void) | undefined;
-  /** replaces the usual "Back to step ..." */
+  /** names the screen or pop-up the visitor actually came from */
   backLabel?: string | undefined;
   /** opens real examples of this step's rule */
   onMore: () => void;
-  /** to the step before, or back to the list from the first step */
+  /** returns to the actual previous screen or pop-up */
   onBack: () => void;
   onClose: () => void;
 }) {
@@ -51,8 +51,7 @@ export function LessonModal({
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border p-0 shadow-pop sm:rounded-xl">
         <div className="border-b px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
-            <ArrowLeft className="h-4 w-4" />{" "}
-            {backLabel ?? (step > 1 ? `Back to step ${step - 1}` : "Back to the steps")}
+            <ArrowLeft className="h-4 w-4" /> {backLabel ?? "Back to the steps"}
           </button>
         </div>
         {lesson && (

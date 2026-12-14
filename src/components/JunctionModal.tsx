@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 
-import { JunctionScene } from "@/components/JunctionScene";
+import { JunctionScene, type Annotation } from "@/components/JunctionScene";
 import { DrawingOrStreetView } from "@/components/StreetView";
 import {
   Dialog,
@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { backButton } from "@/components/MoreModal";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
@@ -48,6 +49,7 @@ export function JunctionBody({
   footer?: ReactNode;
 }) {
   const [active, setActive] = useState<PartId | null>(null);
+  const [annotation, setAnnotation] = useState<Annotation>("markings");
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["junction", junction.id],
     queryFn: () => fetchJunction(junction.id),
@@ -69,7 +71,13 @@ export function JunctionBody({
           {...(model
             ? {
                 mapOverlay: (
-                  <JunctionScene model={model} name={junction.name} active={active} overlay />
+                  <JunctionScene
+                    model={model}
+                    name={junction.name}
+                    active={annotation === "markings" ? active : null}
+                    annotation={annotation}
+                    overlay
+                  />
                 ),
               }
             : {})}
@@ -79,7 +87,8 @@ export function JunctionBody({
             <JunctionScene
               model={model}
               name={junction.name}
-              active={active}
+              active={annotation === "markings" ? active : null}
+              annotation={annotation}
               onActivate={setActive}
             />
           ) : (
@@ -108,19 +117,15 @@ export function JunctionBody({
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-muted-foreground">
-          North is up. Moving arrows show the direction of traffic; the yellow bike is you, and the
-          cars are examples, not live traffic. Drawn from the real street layout; markings that
-          aren't recorded in the map data don't appear. ©{" "}
-          <a
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noreferrer"
-            className="underline"
-          >
-            OpenStreetMap contributors
-          </a>
-        </p>
+
+        <div className="mt-4 flex gap-3 rounded-lg bg-callout px-4 py-3 text-callout-foreground">
+          <PriorityDiamond className="mt-0.5 h-6 w-6" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest">Remember</p>
+            <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
+          </div>
+        </div>
+        {footer}
       </div>
 
       <div className="flex min-w-0 flex-col gap-4 p-5 sm:p-6">
@@ -142,88 +147,121 @@ export function JunctionBody({
           </DialogDescription>
         </DialogHeader>
 
-        {model && (
-          <>
-            <p className="text-sm font-medium text-primary">
-              Roll over a lane, marking or letter in the drawing — or pick one below.
-            </p>
-            <ol className="flex flex-col gap-2">
-              {model.badges.map((badge) => {
-                const part = parts[badge.part];
-                const isActive = active === badge.part;
-                return (
-                  <li key={badge.part}>
-                    <button
-                      type="button"
-                      aria-expanded={isActive}
-                      onMouseEnter={() => setActive(badge.part)}
-                      onFocus={() => setActive(badge.part)}
-                      onClick={() => setActive(badge.part)}
-                      className={cn(
-                        "w-full rounded-lg border px-3 py-2 text-left transition-colors",
-                        isActive
-                          ? "border-primary bg-secondary text-secondary-foreground"
-                          : "bg-card hover:border-primary",
-                      )}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-card font-display text-xs font-extrabold">
-                          {badge.letter}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-semibold leading-tight">{part.label}</span>
-                          <span className="block text-xs italic opacity-75">{part.dutch}</span>
-                        </span>
-                      </span>
-                      {isActive && <span className="mt-2 block text-sm">{part.description}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </>
-        )}
-
-        <section
-          aria-labelledby="who-goes-first"
-          className="overflow-hidden rounded-lg border bg-card"
+        <Tabs
+          value={annotation}
+          onValueChange={(value) => {
+            if (value === "markings" || value === "priority") setAnnotation(value);
+          }}
         >
-          <h3
-            id="who-goes-first"
-            className="bg-order px-4 py-2 font-display text-base font-extrabold text-order-foreground"
-          >
-            Who goes first
-          </h3>
-          <div className="px-4 py-3">
-            {model && model.order.length > 0 && (
-              <p className="text-xs text-muted-foreground">
-                {step
-                  ? "The numbers in the drawing show where each one is."
-                  : "The numbers in the drawing show this at each row of shark teeth."}
-              </p>
+          <TabsList aria-label="Annotations" className="grid h-auto w-full grid-cols-2 border p-1">
+            <TabsTrigger
+              value="markings"
+              className="py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+            >
+              Markings
+            </TabsTrigger>
+            <TabsTrigger
+              value="priority"
+              className="py-2 data-[state=active]:bg-order data-[state=active]:text-order-foreground"
+            >
+              Priority
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value={annotation} className="mt-4 flex flex-col gap-4">
+            {annotation === "markings" && model && (
+              <>
+                <p className="text-sm font-medium text-primary">
+                  Roll over a lane, marking or letter in the drawing — or pick one below.
+                </p>
+                <ol className="flex flex-col gap-2">
+                  {model.badges.map((badge) => {
+                    const part = parts[badge.part];
+                    const isActive = active === badge.part;
+                    return (
+                      <li key={badge.part}>
+                        <button
+                          type="button"
+                          aria-expanded={isActive}
+                          onMouseEnter={() => setActive(badge.part)}
+                          onFocus={() => setActive(badge.part)}
+                          onClick={() => setActive(badge.part)}
+                          className={cn(
+                            "w-full rounded-lg border px-3 py-2 text-left transition-colors",
+                            isActive
+                              ? "border-primary bg-secondary text-secondary-foreground"
+                              : "bg-card hover:border-primary",
+                          )}
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-card font-display text-xs font-extrabold">
+                              {badge.letter}
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block font-semibold leading-tight">
+                                {part.label}
+                              </span>
+                              <span className="block text-xs italic opacity-75">{part.dutch}</span>
+                            </span>
+                          </span>
+                          {isActive && (
+                            <span className="mt-2 block text-sm">{part.description}</span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </>
             )}
-            <ol className="mt-2 flex flex-col gap-1.5 text-sm">
-              {(step?.order ?? kind.order).map((entry, i) => (
-                <li key={entry} className="flex gap-2.5">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-order font-display text-xs font-extrabold text-order-foreground">
-                    {i + 1}
-                  </span>
-                  <span>{entry}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
 
-        <div className="mt-auto flex gap-3 rounded-lg bg-callout px-4 py-3 text-callout-foreground">
-          <PriorityDiamond className="mt-0.5 h-6 w-6" />
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest">Remember</p>
-            <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
-          </div>
-        </div>
-        {footer}
+            {annotation === "priority" && (
+              <section
+                aria-labelledby="who-goes-first"
+                className="overflow-hidden rounded-lg border bg-card"
+              >
+                <h3
+                  id="who-goes-first"
+                  className="bg-order px-4 py-2 font-display text-base font-extrabold text-order-foreground"
+                >
+                  Who goes first
+                </h3>
+                <div className="px-4 py-3">
+                  {model && model.order.length > 0 && (
+                    <p className="text-xs text-muted-foreground">
+                      {step
+                        ? "The numbers in the drawing show where each one is."
+                        : "The numbers in the drawing show this at each row of shark teeth."}
+                    </p>
+                  )}
+                  <ol className="mt-2 flex flex-col gap-1.5 text-sm">
+                    {(step?.order ?? kind.order).map((entry, i) => (
+                      <li key={entry} className="flex gap-2.5">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-order font-display text-xs font-extrabold text-order-foreground">
+                          {i + 1}
+                        </span>
+                        <span>{entry}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </section>
+            )}
+          </TabsContent>
+        </Tabs>
       </div>
+      <p className="border-t px-5 py-4 text-xs text-muted-foreground md:col-span-2 sm:px-6">
+        North is up. Moving arrows show the direction of traffic; the yellow bike is you, and the
+        cars are examples, not live traffic. Drawn from the real street layout; markings that aren't
+        recorded in the map data don't appear. ©{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noreferrer"
+          className="underline"
+        >
+          OpenStreetMap contributors
+        </a>
+      </p>
     </div>
   );
 }
