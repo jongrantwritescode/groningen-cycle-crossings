@@ -11,6 +11,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Overpass gives "·" no width, so the dot that separates words comes from a system font */
+@font-face {
+  font-family: "Separator dot";
+  src:
+    local("Arial"), local("Helvetica"), local("Segoe UI"), local("Roboto"), local("Noto Sans"),
+    local("DejaVu Sans"), local("Liberation Sans");
+  unicode-range: U+00B7;
+}
+
 /*
  * Design system definition.
  *
@@ -30,11 +39,17 @@
  */
 
 @theme inline {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Overpass: modelled on road-sign lettering, so the site reads like the signs it explains */
+  --font-display: "Separator dot", "Overpass", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Separator dot", "Overpass", ui-sans-serif, system-ui, sans-serif;
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
-  --shadow-pop: 4px 4px 0 0 var(--foreground);
+  --color-callout: var(--callout);
+  --color-callout-foreground: var(--callout-foreground);
+  --color-order: var(--order);
+  --color-order-foreground: var(--order-foreground);
+  /* a soft lift on hover; no hard offset shadows */
+  --shadow-pop: 0 1px 2px oklch(0.257 0.075 263 / 0.08), 0 6px 16px oklch(0.257 0.075 263 / 0.1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -78,42 +93,48 @@
 }
 
 :root {
-  --radius: 0.9rem;
-  /* Dutch road-sign palette: sign blue, cycle-path red, priority yellow on warm paper */
-  --background: oklch(0.975 0.018 92);
-  --foreground: oklch(0.24 0.06 262);
-  --card: oklch(0.995 0.006 92);
-  --card-foreground: oklch(0.24 0.06 262);
-  --popover: oklch(0.995 0.006 92);
-  --popover-foreground: oklch(0.24 0.06 262);
-  --primary: oklch(0.46 0.18 260);
-  --primary-foreground: oklch(0.99 0.005 92);
-  --secondary: oklch(0.89 0.16 95);
-  --secondary-foreground: oklch(0.24 0.06 262);
-  --muted: oklch(0.94 0.02 92);
-  --muted-foreground: oklch(0.45 0.04 262);
-  --accent: oklch(0.6 0.17 32);
-  --accent-foreground: oklch(0.99 0.005 92);
-  --destructive: oklch(0.56 0.22 27);
-  --destructive-foreground: oklch(0.99 0.005 92);
-  --success: oklch(0.6 0.15 150);
-  --success-foreground: oklch(0.99 0.005 92);
-  --border: oklch(0.86 0.03 92);
-  --input: oklch(0.86 0.03 92);
-  --ring: oklch(0.46 0.18 260);
-  --chart-1: oklch(0.46 0.18 260);
-  --chart-2: oklch(0.6 0.17 32);
-  --chart-3: oklch(0.89 0.16 95);
-  --chart-4: oklch(0.6 0.15 150);
-  --chart-5: oklch(0.45 0.04 262);
-  --sidebar: oklch(0.995 0.006 92);
-  --sidebar-foreground: oklch(0.24 0.06 262);
-  --sidebar-primary: oklch(0.46 0.18 260);
-  --sidebar-primary-foreground: oklch(0.99 0.005 92);
-  --sidebar-accent: oklch(0.94 0.02 92);
-  --sidebar-accent-foreground: oklch(0.24 0.06 262);
-  --sidebar-border: oklch(0.86 0.03 92);
-  --sidebar-ring: oklch(0.46 0.18 260);
+  --radius: 0.625rem;
+  /* "Road sign": Dutch sign blue on a cool white page, priority-road yellow, bike-lane red */
+  --background: oklch(0.975 0.006 255);
+  --foreground: oklch(0.257 0.075 263);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.257 0.075 263);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.257 0.075 263);
+  --primary: oklch(0.46 0.172 262);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.85 0.174 92);
+  --secondary-foreground: oklch(0.257 0.075 263);
+  --muted: oklch(0.953 0.011 252);
+  --muted-foreground: oklch(0.467 0.053 263);
+  --accent: oklch(0.53 0.166 32);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.52 0.13 153);
+  --success-foreground: oklch(1 0 0);
+  /* the pale yellow "Remember" box, with the priority-road diamond */
+  --callout: oklch(0.963 0.069 98);
+  --callout-foreground: oklch(0.257 0.075 263);
+  /* who goes first: always sign blue, whatever --primary becomes */
+  --order: oklch(0.46 0.172 262);
+  --order-foreground: oklch(1 0 0);
+  --border: oklch(0.898 0.022 259);
+  --input: oklch(0.898 0.022 259);
+  --ring: oklch(0.46 0.172 262);
+  --chart-1: oklch(0.46 0.172 262);
+  --chart-2: oklch(0.53 0.166 32);
+  --chart-3: oklch(0.85 0.174 92);
+  --chart-4: oklch(0.52 0.13 153);
+  --chart-5: oklch(0.467 0.053 263);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.257 0.075 263);
+  --sidebar-primary: oklch(0.46 0.172 262);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.953 0.011 252);
+  --sidebar-accent-foreground: oklch(0.257 0.075 263);
+  --sidebar-border: oklch(0.898 0.022 259);
+  --sidebar-ring: oklch(0.46 0.172 262);
 
   /* Junction types (map dots mirror these in GroningenMap.tsx) */
   --kind-roundabout: oklch(0.5 0.17 262);
@@ -164,8 +185,21 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
+}
+
+/* Number tiles shaped like a Dutch road sign: a coloured field with a thin white border inside */
+.sign-tile {
+  --sign: var(--primary);
+  background-color: var(--sign);
+  color: var(--primary-foreground);
+  box-shadow:
+    inset 0 0 0 3px var(--sign),
+    inset 0 0 0 5px var(--primary-foreground);
+}
+.sign-tile.is-done {
+  --sign: var(--success);
 }
 
 /* Intersection drawings: hover targets and traffic flow */
@@ -196,15 +230,15 @@
   pointer-events: none;
 }
 .scene-order circle {
-  fill: var(--primary);
-  stroke: var(--primary-foreground);
+  fill: var(--order);
+  stroke: var(--order-foreground);
   stroke-width: 2;
 }
 .scene-order text {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 13px;
-  fill: var(--primary-foreground);
+  fill: var(--order-foreground);
   text-anchor: middle;
   dominant-baseline: central;
 }

@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { backButton } from "@/components/MoreModal";
+import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
 import { buildScene } from "@/lib/scene-model";
@@ -159,10 +160,10 @@ export function JunctionBody({
                       onFocus={() => setActive(badge.part)}
                       onClick={() => setActive(badge.part)}
                       className={cn(
-                        "w-full rounded-lg border-2 px-3 py-2 text-left transition-colors",
+                        "w-full rounded-lg border px-3 py-2 text-left transition-colors",
                         isActive
-                          ? "border-foreground bg-secondary text-secondary-foreground"
-                          : "border-border bg-card hover:border-foreground",
+                          ? "border-primary bg-secondary text-secondary-foreground"
+                          : "bg-card hover:border-primary",
                       )}
                     >
                       <span className="flex items-center gap-2.5">
@@ -185,33 +186,41 @@ export function JunctionBody({
 
         <section
           aria-labelledby="who-goes-first"
-          className="rounded-lg border-2 border-foreground bg-card px-4 py-3"
+          className="overflow-hidden rounded-lg border bg-card"
         >
-          <h3 id="who-goes-first" className="font-display text-base font-extrabold">
+          <h3
+            id="who-goes-first"
+            className="bg-order px-4 py-2 font-display text-base font-extrabold text-order-foreground"
+          >
             Who goes first
           </h3>
-          {model && model.order.length > 0 && (
-            <p className="mt-1 text-xs text-muted-foreground">
-              {step
-                ? "The numbers in the drawing show where each one is."
-                : "The numbers in the drawing show this at each row of shark teeth."}
-            </p>
-          )}
-          <ol className="mt-2 flex flex-col gap-1.5 text-sm">
-            {(step?.order ?? kind.order).map((entry, i) => (
-              <li key={entry} className="flex gap-2.5">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary font-display text-xs font-extrabold text-primary-foreground">
-                  {i + 1}
-                </span>
-                <span>{entry}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="px-4 py-3">
+            {model && model.order.length > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {step
+                  ? "The numbers in the drawing show where each one is."
+                  : "The numbers in the drawing show this at each row of shark teeth."}
+              </p>
+            )}
+            <ol className="mt-2 flex flex-col gap-1.5 text-sm">
+              {(step?.order ?? kind.order).map((entry, i) => (
+                <li key={entry} className="flex gap-2.5">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-order font-display text-xs font-extrabold text-order-foreground">
+                    {i + 1}
+                  </span>
+                  <span>{entry}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        <div className="mt-auto rounded-lg bg-primary px-4 py-3 text-primary-foreground">
-          <p className="text-xs font-semibold uppercase tracking-widest opacity-80">Remember</p>
-          <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
+        <div className="mt-auto flex gap-3 rounded-lg bg-callout px-4 py-3 text-callout-foreground">
+          <PriorityDiamond className="mt-0.5 h-6 w-6" />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest">Remember</p>
+            <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
+          </div>
         </div>
         {footer}
       </div>
@@ -232,8 +241,8 @@ export function JunctionModal({
 }) {
   return (
     <Dialog open={junction !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border-2 border-foreground p-0 sm:rounded-2xl">
-        <div className="border-b-2 border-foreground px-4 py-2.5 sm:px-6">
+      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border p-0 shadow-pop sm:rounded-xl">
+        <div className="border-b px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
             <ArrowLeft className="h-4 w-4" /> {backLabel}
           </button>

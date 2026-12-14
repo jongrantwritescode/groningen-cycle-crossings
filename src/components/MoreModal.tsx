@@ -16,7 +16,7 @@ import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
 
 export const backButton =
-  "inline-flex items-center gap-1.5 rounded-full border-2 border-foreground bg-card px-3 py-1 text-sm font-semibold transition-colors hover:bg-secondary hover:text-secondary-foreground";
+  "inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-primary bg-card px-3 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground";
 
 /** A still picture of a real junction: same drawing as the pop-up, without motion or letters. */
 function Thumb({ junction }: { junction: JunctionSummary }) {
@@ -52,7 +52,7 @@ export function MoreModal({
   const items = gallery?.items ?? [];
   return (
     <Dialog open={gallery !== null} onOpenChange={(next) => !next && onClose()}>
-      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-4xl translate-y-0 gap-4 overflow-y-auto border-2 border-foreground p-5 sm:rounded-2xl sm:p-6">
+      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-4xl translate-y-0 gap-4 overflow-y-auto border p-5 shadow-pop sm:rounded-xl sm:p-6">
         <button type="button" onClick={onBack} className={cn(backButton, "self-start justify-self-start")}>
           <ArrowLeft className="h-4 w-4" /> {backLabel}
         </button>
@@ -70,10 +70,10 @@ export function MoreModal({
               <button
                 type="button"
                 onClick={() => onPick(junction.id)}
-                className="flex h-full w-full flex-col overflow-hidden rounded-xl border-2 border-border bg-card text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                className="flex h-full w-full flex-col overflow-hidden rounded-lg border bg-card text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-pop"
               >
                 <Thumb junction={junction} />
-                <span className="flex min-w-0 flex-col gap-1 border-t-2 border-border px-3 py-2">
+                <span className="flex min-w-0 flex-col gap-1 border-t px-3 py-2">
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent">
                     <span className="flex gap-0.5" aria-hidden="true">
                       {items.map((_, bar) => (

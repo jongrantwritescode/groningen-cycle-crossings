@@ -48,8 +48,8 @@ export function LessonModal({
 
   return (
     <Dialog open={lesson !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border-2 border-foreground p-0 sm:rounded-2xl">
-        <div className="border-b-2 border-foreground px-4 py-2.5 sm:px-6">
+      <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border p-0 shadow-pop sm:rounded-xl">
+        <div className="border-b px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
             <ArrowLeft className="h-4 w-4" />{" "}
             {backLabel ?? (step > 1 ? `Back to step ${step - 1}` : "Back to the steps")}
@@ -62,11 +62,15 @@ export function LessonModal({
             step={text}
             footer={
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button variant="outline" onClick={onMore} className="border-2 border-foreground">
+                <Button
+                  variant="outline"
+                  onClick={onMore}
+                  className="border-[1.5px] border-primary bg-card font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+                >
                   <Images className="h-4 w-4" /> See more: six real examples
                 </Button>
                 {onNext && (
-                  <Button onClick={onNext}>
+                  <Button onClick={onNext} className="font-bold">
                     {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
                     <ArrowRight className="h-4 w-4" />
                   </Button>

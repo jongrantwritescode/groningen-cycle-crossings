@@ -13,7 +13,7 @@ import {
 export function ComingSoonModal({ open, onBack }: { open: boolean; onBack: () => void }) {
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onBack()}>
-      <DialogContent className="max-w-md gap-4 border-2 border-foreground p-5 sm:rounded-2xl sm:p-6">
+      <DialogContent className="max-w-md gap-4 border p-5 shadow-pop sm:rounded-xl sm:p-6">
         <button type="button" onClick={onBack} className={`${backButton} justify-self-start`}>
           <ArrowLeft className="h-4 w-4" /> Back to the map
         </button>

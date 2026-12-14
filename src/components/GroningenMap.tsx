@@ -7,14 +7,17 @@ import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 // The Maps API draws markers itself and needs plain colour values. These mirror the
 // --primary, --kind-* and --success tokens in src/styles.css.
 const PIN: Record<JunctionKind | "step" | "done" | "outline", string> = {
-  step: "#1f4fbf",
+  step: "#1b4fb6",
   roundabout: "#2456c7",
   signals: "#d2472e",
   priority: "#e3b008",
   plain: "#6d7482",
-  done: "#2f9e5c",
+  done: "#0c7d43",
   outline: "#ffffff",
 };
+
+// step pins are small road signs: a rounded square, two units across, centred on the spot
+const SIGN = "M-0.72-1H0.72Q1-1 1-0.72V0.72Q1 1 0.72 1H-0.72Q-1 1-1 0.72V-0.72Q-1-1-0.72-1Z";
 
 export type MapPin = {
   id: string;
@@ -28,12 +31,12 @@ export type MapPin = {
   label?: string;
 };
 
-const pinScale = { step: 17, small: 3.75 } as const;
-const pinOutline = { step: 4, small: 1 } as const;
+const pinScale = { step: 16, small: 3.75 } as const;
+const pinOutline = { step: 3, small: 1 } as const;
 
 function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
   return {
-    path: google.maps.SymbolPath.CIRCLE,
+    path: pin.size === "step" ? SIGN : google.maps.SymbolPath.CIRCLE,
     scale: pinScale[pin.size],
     fillColor: done ? PIN.done : PIN[pin.tone],
     fillOpacity: 1,
@@ -147,7 +150,7 @@ export function GroningenMap({
   }, [visited, status, pins]);
 
   return (
-    <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-2xl border-2 border-foreground bg-muted shadow-pop">
+    <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-xl border bg-muted">
       <div ref={containerRef} className="absolute inset-0 isolate" aria-label="Map of Groningen" />
       {status !== "ready" && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-muted p-6 text-center">
