@@ -11,5 +11,6 @@ export function backLabelFor(
 ): string {
   if (!previous) return exploring ? t("backToMap") : t("backToSteps");
   if (previous.type === MODAL_TYPE.gallery) return t("backToSixJunctions");
+  if (previous.type === MODAL_TYPE.explainer) return t("backToSketch");
   return t("backToNamed", { name: m.lessons[previous.id]?.title ?? t("backToTheJunction") });
 }

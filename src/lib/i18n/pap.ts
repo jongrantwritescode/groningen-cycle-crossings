@@ -66,6 +66,15 @@ export const pap: Messages = {
     comingSoonText:
       "Nos no a dibuhá e lugá aki ainda. Purba klek mes riba un krusada di dos kaya, òf skohe un di e puntonan riba e mapa.",
     stepEyebrow: "Paso {step} di {total} · {dutch}",
+    explainerLooks: "Kon e ta parse",
+    explainerPurpose: "Pa kiko e ta sirbi",
+    explainerTip: "Kon pa kòrda",
+    readMore: "Lesa mas",
+    wikipediaEnglish: "Wikipedia, na ingles",
+    wikipediaDutch: "Wikipedia, na hulandes",
+    sketchLabel: "Dibuho di ehempel, no un lugá real",
+    realJunction: "Mira e krusada real",
+    backToSketch: "Bèk na e dibuho di ehempel",
     seeMoreExamples: "Mira mas: seis ehempel real",
     nextStep: "Siguiente: paso {step}",
     finishSteps: "Kaba e seis pasonan",
@@ -333,6 +342,13 @@ export const pap: Messages = {
       ],
       takeaway:
         "Djente ta mustra na bo = abo ta warda pa tur hende riba e kaminda ku bo ta drenta.",
+      looks:
+        "Un fila di triángulo blanku pintá atraves di kaminda, djis promé ku e ta yega na otro kaminda. Nan puntanan ta mustra na e tráfiko ku mester warda. Hopi biaha un bòrchi ku un triángulo kòrá ku su punta pabou ta pará banda di nan.",
+      purpose:
+        "Nan ta bisa bo pa duna preferensia. Laga tur hende riba e kaminda ku bo ta drenta bai promé, baiskel i outo meskos, i sigui kore solamente ora kaminda ta liber.",
+      tip: "Pensa riba e boka habrí di un tribon: bo no ta drenta den dje. Si e puntanan ta mustra na bo, abo ta warda.",
+      sketchAlt:
+        "Dibuho di ehempel di un kaya di banda ku ta yega na un kaminda prinsipal. Un fila di triángulo blanku atraves di e kaya di banda ta mustra na un baiskel hel, ku ta warda miéntras un outo ta pasa riba e kaminda prinsipal.",
     },
     roundabout: {
       title: "Rotonde ku sírkulo pa baiskel",
@@ -344,6 +360,13 @@ export const pap: Messages = {
         "Outonan ku ta warda pa drenta.",
       ],
       takeaway: "Kore kontra direkshon di oloshi, wak e djentenan, i saka bo brasa ora bo ta sali.",
+      looks:
+        "Un isla rondó ku tráfiko ta bai rònt di dje. Na Groningen hopi biaha un kaminda di baiskel kòrá ta forma un sírkulo rònt di e banda pafó, ku djente di tribon unda e kayanan ta krusa e.",
+      purpose:
+        "Tur hende ta kore rònt kontra direkshon di oloshi, asina ningun hende no ta bini stret riba otro. Den stat, outonan ku ta krusa e kaminda di baiskel kòrá normalmente tin djente di tribon dilanti di nan, i nan ta warda pa bo. Pafó di stat, hopi biaha ta e baiskelnan riba e kaminda di baiskel kòrá ku ta warda pa e outonan, pues semper wak pa kua banda e djentenan ta mustra.",
+      tip: "Kore rònt di e isla kontra direkshon di oloshi, i laga e djentenan bisa bo ken ta warda.",
+      sketchAlt:
+        "Dibuho di ehempel di un rotonde ku un kaminda di baiskel kòrá rònt di dje. E djente di tribon riba kada kaminda ta mustra na e outonan, i un baiskel hel ta kore rònt riba e kaminda di baiskel kòrá.",
     },
     equal: {
       title: "Banda drechi ta bai promé",
@@ -356,6 +379,13 @@ export const pap: Messages = {
       ],
       takeaway:
         "Sin bòrchi ni djente? Esun ku ta bini for di bo banda drechi ta bai promé — baiskel òf outo.",
+      looks:
+        "Nada mes: no tin bòrchi, no tin djente di tribon i no tin lus di tráfiko. Djis dos kaya trankil ku ta krusa otro.",
+      purpose:
+        "Ora nada no ta bisa ken ta bai promé, tráfiko ku ta bini for di bo banda drechi ta bai promé. E regla ta meskos pa baiskel i pa outo, pues un outo ku ta bini for di bo banda robes ta warda pa bo.",
+      tip: "Nada pa mira? Wak banda drechi. Esun ku ta bini for di bo banda drechi ta bai promé.",
+      sketchAlt:
+        "Dibuho di ehempel di dos kaya ku ta krusa otro sin marka. Un baiskel hel ta bini for di abou i ta warda pa un outo ku ta bini for di su banda drechi.",
     },
     allgreen: {
       title: "Bèrdè pa tur direkshon",
@@ -367,6 +397,13 @@ export const pap: Messages = {
       ],
       takeaway:
         "Tur baiskel ta bai huntu — krusa den kualke direkshon ku bo ke, pero tene kuidou ku otro.",
+      looks:
+        "Un krusada ku lus di tráfiko kaminda tur lus di baiskel ta bira bèrdè na mes momento, miéntras tur lus di outo ta keda kòrá.",
+      purpose:
+        "Pa un ratu kòrtiku e krusada ta pa baiskel so, asina bo por krusa den kualke direkshon sin outo ku ta dobla atraves di bo kaminda. Aki ningun siklista no ta bai promé ku otro, ni esun ku ta bini for di banda drechi, pues wak otro i duna otro lugá.",
+      tip: "Tur baiskel bèrdè, tur outo kòrá. Despues wak e otro siklistanan i bini di akuerdo ken ta bai promé.",
+      sketchAlt:
+        "Dibuho di ehempel di un krusada ku lus di tráfiko. Baiskel ta bini for di tur kuater banda ku lus bèrdè, miéntras outonan ta warda na lus kòrá tras di e liñanan blanku kaminda nan ta para.",
     },
     fietsstraat: {
       title: "Kaya di baiskel",
@@ -378,6 +415,13 @@ export const pap: Messages = {
         "Tráfiko riba e kaya ku ta krusa: e djente di tribon ta bisa nan pa warda.",
       ],
       takeaway: "Riba un kaya di baiskel abo ta disidí e velosidat; outo ta sigui.",
+      looks:
+        "Un kaya kompletamente kòrá, di un banda te na e otro. Na e kuminsamentu hopi biaha tin un bòrchi ku ta bisa “fietsstraat” (kaya di baiskel) i “auto te gast” (outo ta invitado).",
+      purpose:
+        "E kaya ta trahá pa baiskel, i ta spera ku outonan ta keda tras di bo en bes di forsa pasa bo. E bòrchi no ta un bòrchi di tráfiko ofisial, pues e reglanan normal di ken ta bai promé ta konta ainda.",
+      tip: "Kòrá di un banda te na e otro: un kaya pa baiskel, ku outo komo invitado.",
+      sketchAlt:
+        "Dibuho di ehempel di un kaya ku ta kòrá di un banda te na e otro. Un baiskel hel ta kore meimei, i un outo ta sigui tras di dje.",
     },
     bikebox: {
       title: "Kaha di baiskel i ángulo morto",
@@ -389,6 +433,13 @@ export const pap: Messages = {
         "Outo i trùk tras di e kaha ta sigui.",
       ],
       takeaway: "Warda den e kaha, kaminda chófernan por mira bo, i nunka banda di un trùk.",
+      looks:
+        "Na lus di tráfiko, un área kòrá ku un baiskel blanku pintá aden, dilanti di e liña kaminda outonan ta para. Un faha di baiskel ta hiba te na dje.",
+      purpose:
+        "E área kòrá aki ta e kaha di baiskel. Miéntras e lus ta kòrá, bo ta warda aden, dilanti di e outonan, kaminda chófernan por mira bo. E lugá mes banda di e parti dilanti di e trùk, kaminda e chófer ta sinta, ta yama ángulo morto. E chófer no por mira un baiskel einan.",
+      tip: "Warda dilanti di e trùk, nunka banda di dje. Si bo no por mira e chófer, e chófer no por mira bo.",
+      sketchAlt:
+        "Dibuho di ehempel di un kaha kòrá ku un baiskel blanku, dilanti di un liña di stop. Un baiskel hel ta warda den e kaha i un trùk ta warda tras di e liña. Un área sombrá banda di e trùk ta mustra unda su chófer no por mira.",
     },
   },
   galleries: {

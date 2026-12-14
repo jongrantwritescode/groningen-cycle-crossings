@@ -66,6 +66,15 @@ export const es: Messages = {
     comingSoonText:
       "Todavía no hemos dibujado este lugar. Prueba a hacer clic justo encima de un cruce de dos calles o elige uno de los puntos del mapa.",
     stepEyebrow: "Paso {step} de {total} · {dutch}",
+    explainerLooks: "Cómo es",
+    explainerPurpose: "Para qué sirve",
+    explainerTip: "Cómo recordarlo",
+    readMore: "Para saber más",
+    wikipediaEnglish: "Wikipedia, en inglés",
+    wikipediaDutch: "Wikipedia, en neerlandés",
+    sketchLabel: "Boceto de ejemplo, no es un lugar real",
+    realJunction: "Ver el cruce real",
+    backToSketch: "Volver al boceto",
     seeMoreExamples: "Ver más: seis ejemplos reales",
     nextStep: "Siguiente: paso {step}",
     finishSteps: "Terminar los seis pasos",
@@ -332,6 +341,13 @@ export const es: Messages = {
       ],
       takeaway:
         "Dientes que apuntan hacia ti = esperas a todos los que circulan por la vía a la que te incorporas.",
+      looks:
+        "Una fila de triángulos blancos pintados de lado a lado de la calzada, justo antes de que se una a otra vía. Sus puntas miran hacia el tráfico que tiene que esperar. A menudo hay al lado una señal con un triángulo rojo invertido.",
+      purpose:
+        "Te indican que cedas el paso. Deja pasar primero a todos los que circulan por la vía a la que te incorporas, bicis y coches por igual, y sigue solo cuando esté despejado.",
+      tip: "Piensa en la boca abierta de un tiburón: ahí no te metes. Si las puntas te apuntan a ti, esperas.",
+      sketchAlt:
+        "Boceto de una calle lateral que desemboca en una vía principal. Una fila de triángulos blancos de lado a lado de la calle lateral apunta hacia una bici amarilla, que espera mientras un coche pasa por la vía principal.",
     },
     roundabout: {
       title: "Rotonda con anillo ciclista",
@@ -344,6 +360,13 @@ export const es: Messages = {
       ],
       takeaway:
         "Circula en sentido contrario a las agujas del reloj, fíjate en los dientes y extiende el brazo al salir.",
+      looks:
+        "Una isleta redonda alrededor de la cual gira el tráfico. En Groningen, a menudo una pista bici roja la rodea por fuera como un anillo, con dientes de tiburón donde las calles la cruzan.",
+      purpose:
+        "Todo el mundo gira en sentido contrario a las agujas del reloj, así que nadie viene de frente hacia otro. En la ciudad, los coches que cruzan la pista bici roja suelen tener dientes de tiburón delante y te esperan. Fuera de la ciudad, en cambio, a menudo son las bicis de la pista bici roja las que esperan a los coches, así que fíjate siempre hacia dónde apuntan los dientes.",
+      tip: "Rodea la isleta en sentido contrario a las agujas del reloj y deja que los dientes te digan quién espera.",
+      sketchAlt:
+        "Boceto de una rotonda rodeada por una pista bici roja. En cada calle, los dientes de tiburón apuntan hacia los coches, y una bici amarilla da la vuelta por la pista bici roja.",
     },
     equal: {
       title: "Prioridad a la derecha",
@@ -356,6 +379,13 @@ export const es: Messages = {
       ],
       takeaway:
         "¿Sin señales ni dientes? Quien viene por tu derecha pasa primero, sea bici o coche.",
+      looks:
+        "Nada de nada: ni señales, ni dientes de tiburón, ni semáforos. Solo dos calles tranquilas que se cruzan.",
+      purpose:
+        "Cuando nada indica quién pasa primero, pasa primero el tráfico que viene por tu derecha. La norma es la misma para bicis y coches, así que un coche que llega por tu izquierda te espera.",
+      tip: "¿No ves nada? Mira a la derecha. Quien viene por tu derecha pasa primero.",
+      sketchAlt:
+        "Boceto de dos calles que se cruzan sin marcas. Una bici amarilla llega desde abajo y espera a un coche que viene por su derecha.",
     },
     allgreen: {
       title: "Verde en todas las direcciones",
@@ -367,6 +397,13 @@ export const es: Messages = {
       ],
       takeaway:
         "Todas las bicis pasan a la vez: cruza como quieras, pero estad atentos unos a otros.",
+      looks:
+        "Un cruce con semáforos donde todos los semáforos para bicis se ponen en verde a la vez, mientras todos los de los coches siguen en rojo.",
+      purpose:
+        "Durante un rato, el cruce es solo para bicis, así que puedes cruzar en cualquier dirección sin coches que giren delante de ti. Aquí ningún ciclista pasa antes que otro, ni siquiera el que viene por la derecha, así que miraos y dejaos sitio.",
+      tip: "Todas las bicis en verde, todos los coches en rojo. Entonces mira a los demás ciclistas y poneos de acuerdo en quién pasa primero.",
+      sketchAlt:
+        "Boceto de un cruce con semáforos. Llegan bicis por los cuatro lados en verde, mientras los coches esperan en rojo detrás de las líneas blancas de detención.",
     },
     fietsstraat: {
       title: "Calle ciclista",
@@ -378,6 +415,13 @@ export const es: Messages = {
         "El tráfico de la calle que cruza: los dientes de tiburón le indican que espere.",
       ],
       takeaway: "En una calle ciclista, el ritmo lo marcas tú; los coches van detrás.",
+      looks:
+        "Una calle pavimentada en rojo de un lado a otro. Al principio suele haber una señal que dice «fietsstraat» (calle ciclista) y «auto te gast» (los coches son invitados).",
+      purpose:
+        "La calle está pensada para las bicis, y se espera que los coches se queden detrás de ti en lugar de adelantarte a la fuerza. La señal no es una señal de tráfico oficial, así que siguen valiendo las normas de prioridad de siempre.",
+      tip: "Roja de lado a lado: una calle para bicis, con los coches como invitados.",
+      sketchAlt:
+        "Boceto de una calle roja de lado a lado. Una bici amarilla va por el centro y un coche la sigue por detrás.",
     },
     bikebox: {
       title: "Avanzabici y ángulo muerto",
@@ -390,6 +434,13 @@ export const es: Messages = {
       ],
       takeaway:
         "Espera en el avanzabici, donde los conductores pueden verte, nunca al lado de un camión.",
+      looks:
+        "En los semáforos, una zona roja con una bici blanca pintada, delante de la línea donde paran los coches. Un carril bici lleva hasta ella.",
+      purpose:
+        "Esta zona roja es el avanzabici. Con el semáforo en rojo, esperas en ella, delante de los coches, donde los conductores pueden verte. El sitio justo al lado de la parte delantera del camión, donde va sentado el conductor, se llama ángulo muerto. Ahí el conductor no puede ver una bici.",
+      tip: "Espera delante del camión, nunca a su lado. Si no ves al conductor, el conductor no te ve a ti.",
+      sketchAlt:
+        "Boceto de un recuadro rojo con una bici blanca, delante de una línea de detención. Una bici amarilla espera en el recuadro y un camión espera detrás de la línea. Una zona sombreada al lado del camión muestra dónde su conductor no puede ver.",
     },
   },
   galleries: {

@@ -66,6 +66,15 @@ export const fr: Messages = {
     comingSoonText:
       "Nous n’avons pas encore dessiné cet endroit. Essayez de cliquer juste sur un croisement de deux rues, ou choisissez l’un des points de la carte.",
     stepEyebrow: "Étape {step} sur {total} · {dutch}",
+    explainerLooks: "À quoi ça ressemble",
+    explainerPurpose: "À quoi ça sert",
+    explainerTip: "Pour s’en souvenir",
+    readMore: "Pour en savoir plus",
+    wikipediaEnglish: "Wikipédia, en anglais",
+    wikipediaDutch: "Wikipédia, en néerlandais",
+    sketchLabel: "Croquis d’exemple, pas un lieu réel",
+    realJunction: "Voir le vrai carrefour",
+    backToSketch: "Retour au croquis",
     seeMoreExamples: "Voir plus : six exemples réels",
     nextStep: "Suivant : étape {step}",
     finishSteps: "Terminer les six étapes",
@@ -334,6 +343,13 @@ export const fr: Messages = {
       ],
       takeaway:
         "Dents tournées vers vous = vous attendez tous ceux qui sont sur la route où vous vous engagez.",
+      looks:
+        "Une rangée de triangles blancs peints en travers de la route, juste avant qu’elle en rejoigne une autre. Leurs pointes sont tournées vers la circulation qui doit attendre. Un panneau avec un triangle rouge pointe en bas se trouve souvent à côté.",
+      purpose:
+        "Elles vous indiquent de céder le passage. Laissez passer d’abord tous ceux qui sont sur la route où vous vous engagez, vélos comme voitures, et ne repartez que lorsque la voie est libre.",
+      tip: "Pensez à la gueule ouverte d’un requin : on n’y entre pas. Si les pointes sont tournées vers vous, vous attendez.",
+      sketchAlt:
+        "Croquis d’une rue latérale qui rejoint une route principale. Une rangée de triangles blancs en travers de la rue latérale pointe vers un vélo jaune, qui attend pendant qu’une voiture passe sur la route principale.",
     },
     roundabout: {
       title: "Rond-point avec anneau cyclable",
@@ -346,6 +362,13 @@ export const fr: Messages = {
       ],
       takeaway:
         "Roulez dans le sens inverse des aiguilles d’une montre, regardez les dents et tendez le bras quand vous sortez.",
+      looks:
+        "Un îlot rond autour duquel tourne la circulation. À Groningen, une piste cyclable rouge en fait souvent le tour par l’extérieur, comme un anneau, avec des dents de requin là où les routes la croisent.",
+      purpose:
+        "Tout le monde tourne dans le sens inverse des aiguilles d’une montre, donc personne n’arrive droit sur quelqu’un d’autre. En ville, les voitures qui croisent la piste cyclable rouge ont généralement des dents de requin devant elles et vous attendent. Hors agglomération, ce sont souvent les vélos sur la piste cyclable rouge qui attendent les voitures, alors regardez toujours de quel côté pointent les dents.",
+      tip: "Faites le tour de l’îlot dans le sens inverse des aiguilles d’une montre, et laissez les dents vous dire qui attend.",
+      sketchAlt:
+        "Croquis d’un rond-point entouré d’une piste cyclable rouge. Sur chaque route, des dents de requin sont tournées vers les voitures, et un vélo jaune fait le tour sur la piste cyclable rouge.",
     },
     equal: {
       title: "Priorité à droite",
@@ -358,6 +381,13 @@ export const fr: Messages = {
       ],
       takeaway:
         "Ni panneaux ni dents ? Celui qui vient de votre droite passe en premier, vélo ou voiture.",
+      looks:
+        "Rien du tout : pas de panneaux, pas de dents de requin et pas de feux. Juste deux rues calmes qui se croisent.",
+      purpose:
+        "Quand rien n’indique qui passe en premier, la circulation venant de votre droite passe d’abord. La règle est la même pour les vélos et les voitures, donc une voiture qui arrive de votre gauche vous attend.",
+      tip: "Rien à voir ? Regardez à droite. Celui qui vient de votre droite passe en premier.",
+      sketchAlt:
+        "Croquis de deux rues qui se croisent sans aucun marquage. Un vélo jaune arrive par le bas et attend une voiture qui vient de sa droite.",
     },
     allgreen: {
       title: "Vert dans toutes les directions",
@@ -369,6 +399,13 @@ export const fr: Messages = {
       ],
       takeaway:
         "Tous les vélos partent ensemble : traversez dans le sens que vous voulez, mais faites attention les uns aux autres.",
+      looks:
+        "Un carrefour à feux où tous les feux vélo passent au vert en même temps, pendant que tous les feux des voitures restent au rouge.",
+      purpose:
+        "Pendant un court moment, le carrefour est réservé aux vélos : vous pouvez traverser dans n’importe quelle direction sans qu’une voiture tourne devant vous. Ici, aucun cycliste ne passe avant un autre, pas même celui qui vient de droite. Regardez-vous donc et laissez-vous de la place.",
+      tip: "Tous les vélos au vert, toutes les voitures au rouge. Regardez alors les autres cyclistes et mettez-vous d’accord sur qui passe en premier.",
+      sketchAlt:
+        "Croquis d’un carrefour à feux. Des vélos arrivent des quatre côtés au vert, pendant que les voitures attendent au rouge derrière les lignes d’arrêt blanches.",
     },
     fietsstraat: {
       title: "Rue cyclable",
@@ -380,6 +417,13 @@ export const fr: Messages = {
         "La circulation sur la rue transversale : les dents de requin lui indiquent d’attendre.",
       ],
       takeaway: "Dans une rue cyclable, c’est vous qui donnez le rythme ; les voitures suivent.",
+      looks:
+        "Une rue au revêtement rouge d’un bord à l’autre. Au début, un panneau indique souvent « fietsstraat » (rue cyclable) et « auto te gast » (les voitures sont invitées).",
+      purpose:
+        "La rue est conçue pour les vélos, et les voitures sont censées rester derrière vous plutôt que de forcer le passage. Ce panneau n’est pas un panneau de signalisation officiel, donc les règles de priorité habituelles s’appliquent toujours.",
+      tip: "Rouge d’un bord à l’autre : une rue pour les vélos, où les voitures sont invitées.",
+      sketchAlt:
+        "Croquis d’une rue rouge d’un bord à l’autre. Un vélo jaune roule au milieu, et une voiture le suit.",
     },
     bikebox: {
       title: "Sas vélo et angle mort",
@@ -392,6 +436,13 @@ export const fr: Messages = {
       ],
       takeaway:
         "Attendez dans le sas, là où les conducteurs vous voient, jamais à côté d’un poids lourd.",
+      looks:
+        "Aux feux, une zone rouge avec un vélo blanc peint dedans, devant la ligne où les voitures s’arrêtent. Une bande cyclable y mène.",
+      purpose:
+        "Cette zone rouge, c’est le sas vélo. Quand le feu est rouge, vous y attendez, devant les voitures, là où les conducteurs vous voient. L’endroit juste à côté de l’avant du poids lourd, là où le conducteur est assis, s’appelle l’angle mort. Le conducteur ne peut pas y voir un vélo.",
+      tip: "Attendez devant le poids lourd, jamais à côté. Si vous ne voyez pas le conducteur, le conducteur ne vous voit pas.",
+      sketchAlt:
+        "Croquis d’une case rouge avec un vélo blanc, devant une ligne d’arrêt. Un vélo jaune attend dans la case et un poids lourd attend derrière la ligne. Une zone ombrée à côté du poids lourd montre où son conducteur ne voit rien.",
     },
   },
   galleries: {

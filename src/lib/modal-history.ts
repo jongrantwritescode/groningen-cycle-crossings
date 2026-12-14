@@ -11,6 +11,8 @@ export const MODAL_ACTION = {
 } as const satisfies Record<ModalAction["type"], ModalAction["type"]>;
 
 export const MODAL_TYPE = {
+  /** a step's explainer card, which opens before the step's real junction */
+  explainer: "explainer",
   detail: "detail",
   gallery: "gallery",
 } as const satisfies Record<ModalEntry["type"], ModalEntry["type"]>;

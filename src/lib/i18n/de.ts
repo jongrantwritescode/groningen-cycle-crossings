@@ -66,6 +66,15 @@ export const de: Messages = {
     comingSoonText:
       "Diese Stelle haben wir noch nicht gezeichnet. Klicke direkt auf eine Kreuzung zweier Straßen oder wähle einen der Punkte auf der Karte.",
     stepEyebrow: "Schritt {step} von {total} · {dutch}",
+    explainerLooks: "So sieht es aus",
+    explainerPurpose: "Wozu es da ist",
+    explainerTip: "So merkst du es dir",
+    readMore: "Weiterlesen",
+    wikipediaEnglish: "Wikipedia, auf Englisch",
+    wikipediaDutch: "Wikipedia, auf Niederländisch",
+    sketchLabel: "Beispielskizze, kein echter Ort",
+    realJunction: "Echte Kreuzung ansehen",
+    backToSketch: "Zurück zur Skizze",
     seeMoreExamples: "Mehr ansehen: sechs echte Beispiele",
     nextStep: "Weiter: Schritt {step}",
     finishSteps: "Die sechs Schritte abschließen",
@@ -333,6 +342,13 @@ export const de: Messages = {
         "Alle, die aus der Seitenstraße kommen: Sie warten hinter den Haifischzähnen, bis frei ist.",
       ],
       takeaway: "Zähne zeigen auf dich = du wartest auf alle auf der Straße, in die du einbiegst.",
+      looks:
+        "Eine Reihe weißer Dreiecke quer über die Straße, kurz bevor sie auf eine andere trifft. Ihre Spitzen zeigen auf den Verkehr, der warten muss. Daneben steht oft ein Schild mit einem roten Dreieck, das auf dem Kopf steht.",
+      purpose:
+        "Sie sagen dir, dass du Vorfahrt gewähren musst. Lass alle auf der Straße, in die du einbiegst, zuerst fahren, Fahrräder wie Autos, und fahr erst weiter, wenn frei ist.",
+      tip: "Denk an das offene Maul eines Hais: Da fährst du nicht hinein. Zeigen die Spitzen auf dich, wartest du.",
+      sketchAlt:
+        "Eine Skizze einer Seitenstraße, die auf eine Hauptstraße trifft. Eine Reihe weißer Dreiecke quer über die Seitenstraße zeigt auf ein gelbes Fahrrad, das wartet, während ein Auto auf der Hauptstraße vorbeifährt.",
     },
     roundabout: {
       title: "Kreisverkehr mit Radring",
@@ -345,6 +361,13 @@ export const de: Messages = {
       ],
       takeaway:
         "Fahre gegen den Uhrzeigersinn, achte auf die Zähne und streck den Arm aus, wenn du hinausfährst.",
+      looks:
+        "Eine runde Insel, um die der Verkehr herumfährt. In Groningen führt außen oft ein roter Radweg als Ring herum, mit Haifischzähnen dort, wo die Straßen ihn kreuzen.",
+      purpose:
+        "Alle fahren gegen den Uhrzeigersinn, also kommt niemand einem anderen direkt entgegen. In der Stadt haben Autos, die den roten Radweg kreuzen, meist Haifischzähne vor sich und warten auf dich. Außerhalb der Stadt warten dagegen oft die Fahrräder auf dem roten Radweg auf die Autos, also schau immer, in welche Richtung die Zähne zeigen.",
+      tip: "Fahr gegen den Uhrzeigersinn um die Insel, und lass dir von den Zähnen sagen, wer wartet.",
+      sketchAlt:
+        "Eine Skizze eines Kreisverkehrs mit einem roten Radweg rundherum. Auf jeder Straße zeigen Haifischzähne auf die Autos, und ein gelbes Fahrrad fährt auf dem roten Radweg im Kreis.",
     },
     equal: {
       title: "Rechts vor links",
@@ -357,6 +380,13 @@ export const de: Messages = {
       ],
       takeaway:
         "Keine Schilder oder Zähne? Wer von rechts kommt, fährt zuerst – Fahrrad oder Auto.",
+      looks:
+        "Gar nichts: keine Schilder, keine Haifischzähne und keine Ampeln. Nur zwei ruhige Straßen, die sich kreuzen.",
+      purpose:
+        "Wenn nichts sagt, wer zuerst fährt, hat der Verkehr von rechts Vorfahrt. Die Regel gilt für Fahrräder und Autos gleich, also wartet ein Auto, das von links kommt, auf dich.",
+      tip: "Nichts zu sehen? Schau nach rechts. Wer von rechts kommt, fährt zuerst.",
+      sketchAlt:
+        "Eine Skizze von zwei Straßen, die sich ohne Markierungen kreuzen. Ein gelbes Fahrrad kommt von unten und wartet auf ein Auto, das von seiner rechten Seite kommt.",
     },
     allgreen: {
       title: "Grün in alle Richtungen",
@@ -368,6 +398,13 @@ export const de: Messages = {
       ],
       takeaway:
         "Alle Fahrräder fahren zusammen – quere in jede Richtung, aber achte auf die anderen.",
+      looks:
+        "Eine Kreuzung mit Ampeln, an der alle Fahrradampeln gleichzeitig grün werden, während alle Ampeln für Autos rot bleiben.",
+      purpose:
+        "Für kurze Zeit gehört die Kreuzung nur den Fahrrädern. Du kannst also in jede Richtung queren, ohne dass Autos vor dir abbiegen. Hier hat niemand auf dem Rad Vorfahrt vor den anderen, auch nicht, wer von rechts kommt. Schaut euch also an und lasst einander Platz.",
+      tip: "Alle Fahrräder grün, alle Autos rot. Dann schau zu den anderen Radfahrenden, und einigt euch, wer zuerst fährt.",
+      sketchAlt:
+        "Eine Skizze einer Kreuzung mit Ampeln. Fahrräder kommen bei Grün von allen vier Seiten, während Autos bei Rot hinter den weißen Haltlinien warten.",
     },
     fietsstraat: {
       title: "Fahrradstraße",
@@ -379,6 +416,13 @@ export const de: Messages = {
         "Verkehr auf der kreuzenden Straße: Die Haifischzähne sagen ihm, dass er warten muss.",
       ],
       takeaway: "Auf einer Fahrradstraße bestimmst du das Tempo; Autos folgen.",
+      looks:
+        "Eine Straße, die von einem Rand zum anderen rot gepflastert ist. Am Anfang steht oft ein Schild mit „fietsstraat“ (Fahrradstraße) und „auto te gast“ (Autos sind Gäste).",
+      purpose:
+        "Die Straße ist für Fahrräder angelegt, und Autos sollen hinter dir bleiben, statt sich vorbeizudrängen. Das Schild ist kein amtliches Verkehrszeichen, also gelten die üblichen Vorfahrtsregeln weiter.",
+      tip: "Rot von Rand zu Rand: eine Straße für Fahrräder, mit Autos als Gästen.",
+      sketchAlt:
+        "Eine Skizze einer Straße, die von Rand zu Rand rot ist. Ein gelbes Fahrrad fährt in der Mitte, und ein Auto fährt hinterher.",
     },
     bikebox: {
       title: "Radaufstellfläche & toter Winkel",
@@ -391,6 +435,13 @@ export const de: Messages = {
       ],
       takeaway:
         "Warte in der Aufstellfläche, wo Fahrer dich sehen können, niemals neben einem Lkw.",
+      looks:
+        "An Ampeln eine rote Fläche mit einem weißen Fahrrad darauf, vor der Linie, an der die Autos halten. Ein Radfahrstreifen führt zu ihr hin.",
+      purpose:
+        "Diese rote Fläche ist die Radaufstellfläche. Bei Rot wartest du darin, vor den Autos, wo die Fahrer dich sehen können. Die Stelle direkt neben der Front des Lkw, wo der Fahrer sitzt, heißt toter Winkel. Dort kann der Fahrer kein Fahrrad sehen.",
+      tip: "Warte vor dem Lkw, nie daneben. Wenn du den Fahrer nicht siehst, sieht der Fahrer dich auch nicht.",
+      sketchAlt:
+        "Eine Skizze einer roten Fläche mit einem weißen Fahrrad, vor einer Haltlinie. Ein gelbes Fahrrad wartet in der Fläche, und ein Lkw wartet hinter der Linie. Eine schattierte Fläche neben dem Lkw zeigt, wo sein Fahrer nichts sehen kann.",
     },
   },
   galleries: {
