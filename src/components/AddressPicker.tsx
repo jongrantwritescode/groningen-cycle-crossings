@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/hooks/use-i18n";
 import { searchAddresses, type AddressResult } from "@/lib/address-search";
 
 export function AddressPicker({
   label,
+  end,
   value,
   currentName,
   onSelect,
 }: {
   label: string;
+  /** which end of the ride this picker sets */
+  end: "start" | "destination";
   value: string | undefined;
   currentName: string;
   onSelect: (spot: string) => void;
 }) {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<AddressResult[]>([]);
   const [message, setMessage] = useState<string | null>(null);
@@ -44,13 +49,9 @@ export function AddressPicker({
       const found = await searchAddresses(query, abort.signal);
       if (id !== request.current) return;
       setResults(found);
-      if (found.length === 0)
-        setMessage("No addresses found in Groningen. Try the street name and house number.");
+      if (found.length === 0) setMessage(t("noAddresses"));
     } catch {
-      if (id === request.current)
-        setMessage(
-          "Address search couldn't load. Try again, or choose a junction or a spot on the map.",
-        );
+      if (id === request.current) setMessage(t("addressFailed"));
     } finally {
       if (id === request.current) setLoading(false);
     }
@@ -79,7 +80,7 @@ export function AddressPicker({
           required
           minLength={3}
           maxLength={160}
-          placeholder="Street and house number in Groningen"
+          placeholder={t("addressPlaceholder")}
           autoComplete="off"
           className="w-full rounded-lg border bg-card px-3 py-2 text-sm font-normal"
         />
@@ -89,20 +90,18 @@ export function AddressPicker({
         disabled={loading || query.trim().length < 3}
         className="self-start rounded-lg border-[1.5px] border-primary bg-card px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
       >
-        {loading
-          ? "Searching…"
-          : `Find ${label.startsWith("From") ? "start" : "destination"} address`}
+        {loading ? t("searching") : end === "start" ? t("findStart") : t("findDestination")}
       </button>
       <div role="status" className="text-xs text-muted-foreground">
         {message ??
           (loading
-            ? "Searching Groningen addresses…"
+            ? t("searchingAddresses")
             : value
-              ? `Current location: ${currentName}`
-              : "Choose a search result to set this location.")}
+              ? t("currentLocation", { name: currentName })
+              : t("chooseResult"))}
       </div>
       {results.length > 0 && (
-        <ul aria-label={`${label} address results`} className="flex flex-col gap-1">
+        <ul aria-label={t("addressResults", { label })} className="flex flex-col gap-1">
           {results.map((result) => (
             <li key={result.id}>
               <button

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import { parts, type PartId } from "@/lib/rules";
+import { useI18n } from "@/hooks/use-i18n";
+import type { PartId } from "@/lib/rules";
 import { SIZE, type Actor, type CrossMark, type SceneModel } from "@/lib/scene-model";
 
 /** bike space is the one surface that also shows on the map view, where the streets are the map's */
@@ -169,6 +170,7 @@ export function JunctionScene({
   /** Show or hide the animated traffic-direction lines independently of annotations. */
   showTraffic?: boolean;
 }) {
+  const { m, t } = useI18n();
   // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
   const arrow = overlay ? "map-arrow" : "arrow";
   const hot = (part: PartId) =>
@@ -185,7 +187,7 @@ export function JunctionScene({
       viewBox={`0 0 ${SIZE} ${SIZE}`}
       className={cn("block h-auto w-full", still && "scene-still", overlay && "scene-overlay")}
       role={still ? "img" : "group"}
-      aria-label={`Drawing of ${name}`}
+      aria-label={t("drawingOf", { name })}
     >
       <defs>
         {(["bike", "car"] as const).map((kind) => (
@@ -260,7 +262,7 @@ export function JunctionScene({
               <ActorShape actor={actor} />
               {actor.kind === "you" && (
                 <text x={actor.x} y={actor.y + 30 * actor.size}>
-                  You
+                  {t("sceneYou")}
                 </text>
               )}
             </g>
@@ -312,7 +314,7 @@ export function JunctionScene({
             key={badge.part}
             role="button"
             tabIndex={overlay ? -1 : 0}
-            aria-label={parts[badge.part].label}
+            aria-label={m.parts[badge.part].label}
             aria-pressed={active === badge.part}
             className={cn("scene-part scene-badge", active === badge.part && "is-active")}
             onMouseEnter={() => onActivate?.(badge.part)}
