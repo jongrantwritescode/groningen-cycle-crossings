@@ -65,6 +65,15 @@ export const ro: Messages = {
     comingSoonText:
       "Încă n-am desenat acest loc. Încearcă să dai clic exact pe încrucișarea a două străzi sau alege unul dintre punctele de pe hartă.",
     stepEyebrow: "Pasul {step} din {total} · {dutch}",
+    explainerLooks: "Cum arată",
+    explainerPurpose: "La ce folosește",
+    explainerTip: "Cum să ții minte",
+    readMore: "Citește mai mult",
+    wikipediaEnglish: "Wikipedia, în engleză",
+    wikipediaDutch: "Wikipedia, în neerlandeză",
+    sketchLabel: "Schiță de exemplu, nu un loc real",
+    realJunction: "Vezi intersecția reală",
+    backToSketch: "Înapoi la schiță",
     seeMoreExamples: "Vezi mai multe: șase exemple reale",
     nextStep: "Următorul: pasul {step}",
     finishSteps: "Termină cei șase pași",
@@ -331,6 +340,13 @@ export const ro: Messages = {
         "Oricine iese de pe strada laterală: așteaptă în spatele dinților de rechin până când drumul este liber.",
       ],
       takeaway: "Dinți îndreptați spre tine = aștepți pe toți cei de pe drumul în care intri.",
+      looks:
+        "Un rând de triunghiuri albe pictate de-a curmezișul drumului, chiar înainte ca acesta să se unească cu altul. Vârfurile lor sunt îndreptate spre traficul care trebuie să aștepte. Adesea, alături se află un indicator cu un triunghi roșu întors cu vârful în jos.",
+      purpose:
+        "Îți spun să cedezi trecerea. Lasă-i să treacă mai întâi pe toți cei de pe drumul în care intri, biciclete și mașini deopotrivă, și pornește mai departe doar când drumul este liber.",
+      tip: "Gândește-te la gura deschisă a unui rechin: nu intri în ea. Dacă vârfurile sunt îndreptate spre tine, aștepți.",
+      sketchAlt:
+        "Schiță a unei străzi laterale care se unește cu un drum principal. Un rând de triunghiuri albe de-a curmezișul străzii laterale arată spre o bicicletă galbenă, care așteaptă cât timp o mașină trece pe drumul principal.",
     },
     roundabout: {
       title: "Sens giratoriu cu inel pentru biciclete",
@@ -343,6 +359,13 @@ export const ro: Messages = {
       ],
       takeaway:
         "Circulă în sens invers acelor de ceasornic, verifică dinții și întinde brațul când ieși.",
+      looks:
+        "O insulă rotundă, în jurul căreia circulă traficul. În Groningen, o pistă roșie pentru biciclete face adesea un inel pe exterior, cu dinți de rechin acolo unde drumurile o traversează.",
+      purpose:
+        "Toată lumea circulă în sens invers acelor de ceasornic, așa că nimeni nu vine direct din față spre altcineva. În oraș, mașinile care traversează pista roșie pentru biciclete au de obicei dinți de rechin în față și te așteaptă pe tine. În afara orașului, adesea bicicletele de pe pista roșie sunt cele care așteaptă mașinile, așa că verifică întotdeauna încotro sunt îndreptați dinții.",
+      tip: "Ocolește insula în sens invers acelor de ceasornic și lasă dinții să-ți spună cine așteaptă.",
+      sketchAlt:
+        "Schiță a unui sens giratoriu cu o pistă roșie pentru biciclete de jur împrejur. Dinții de rechin de pe fiecare drum sunt îndreptați spre mașini, iar o bicicletă galbenă circulă pe pista roșie.",
     },
     equal: {
       title: "Prioritate de dreapta",
@@ -355,17 +378,31 @@ export const ro: Messages = {
       ],
       takeaway:
         "Fără indicatoare sau dinți? Cine vine din dreapta ta trece primul — bicicletă sau mașină.",
+      looks:
+        "Absolut nimic: fără indicatoare, fără dinți de rechin și fără semafoare. Doar două străzi liniștite care se intersectează.",
+      purpose:
+        "Când nimic nu arată cine trece primul, are prioritate traficul care vine din dreapta ta. Regula e aceeași pentru biciclete și mașini, așa că o mașină care vine din stânga ta te așteaptă pe tine.",
+      tip: "Nu vezi nimic? Uită-te la dreapta. Cine vine din dreapta ta trece primul.",
+      sketchAlt:
+        "Schiță a două străzi care se intersectează fără marcaje. O bicicletă galbenă vine de jos și așteaptă o mașină care vine din dreapta ei.",
     },
     allgreen: {
       title: "Verde în toate direcțiile",
       intro:
         "O specialitate a orașului Groningen: toate semafoarele pentru biciclete se fac verzi deodată, în timp ce toate mașinile așteaptă. Pentru câteva secunde, intersecția este a ta.",
       order: [
-        "Toți bicicliștii, din toate direcțiile deodată. Când se întâlnesc doi bicicliști, trece primul cel care vine din dreapta.",
+        "Toți bicicliștii, din toate direcțiile deodată. Niciun biciclist nu trece înaintea altuia, așa că uitați-vă unii la alții și faceți-vă loc unii altora.",
         "Mașinile: rămân în spatele liniilor de oprire până se termină faza pentru biciclete.",
       ],
       takeaway:
         "Toate bicicletele pornesc împreună — traversează cum vrei, dar fiți atenți unii la alții.",
+      looks:
+        "O intersecție cu semafoare în care toate semafoarele pentru biciclete se fac verzi în același timp, iar toate semafoarele pentru mașini rămân roșii.",
+      purpose:
+        "Pentru scurt timp, intersecția este doar pentru biciclete, așa că poți traversa în orice direcție fără mașini care să vireze peste traiectoria ta. Aici niciun biciclist nu trece înaintea altuia, nici măcar cel care vine din dreapta, așa că uitați-vă unii la alții și faceți-vă loc unii altora.",
+      tip: "Toate bicicletele pe verde, toate mașinile pe roșu. Apoi uită-te la ceilalți bicicliști și înțelegeți-vă cine trece primul.",
+      sketchAlt:
+        "Schiță a unei intersecții cu semafoare. Bicicletele vin din toate cele patru părți pe verde, în timp ce mașinile așteaptă la roșu în spatele liniilor albe la care opresc.",
     },
     fietsstraat: {
       title: "Stradă pentru biciclete",
@@ -377,6 +414,13 @@ export const ro: Messages = {
         "Traficul de pe strada transversală: dinții de rechin îi spun să aștepte.",
       ],
       takeaway: "Pe o stradă pentru biciclete tu dai ritmul; mașinile vin în urma ta.",
+      looks:
+        "O stradă pavată cu roșu de la o margine la alta. La început, un indicator scrie adesea „fietsstraat” (stradă pentru biciclete) și „auto te gast” (mașinile sunt oaspeți).",
+      purpose:
+        "Strada este amenajată pentru biciclete, iar de la mașini se așteaptă să rămână în spatele tău, nu să te depășească forțat. Indicatorul nu este unul oficial de circulație, așa că regulile obișnuite despre cine trece primul se aplică în continuare.",
+      tip: "Roșie de la o margine la alta: o stradă pentru biciclete, cu mașinile ca oaspeți.",
+      sketchAlt:
+        "Schiță a unei străzi roșii de la o margine la alta. O bicicletă galbenă merge pe mijloc, iar o mașină vine în urma ei.",
     },
     bikebox: {
       title: "Zona de așteptare pentru biciclete și unghiul mort",
@@ -388,6 +432,13 @@ export const ro: Messages = {
         "Mașinile și camioanele din spatele zonei vin după ei.",
       ],
       takeaway: "Așteaptă în zona marcată, unde te văd șoferii, niciodată lângă un camion.",
+      looks:
+        "La semafoare, o zonă roșie cu o bicicletă albă pictată pe ea, în fața liniei la care opresc mașinile. O bandă pentru biciclete duce până la ea.",
+      purpose:
+        "Această zonă roșie este zona de așteptare pentru biciclete. Cât timp semaforul e roșu, aștepți în ea, în fața mașinilor, unde te văd șoferii. Locul de chiar lângă partea din față a camionului, unde stă șoferul, se numește unghi mort. Șoferul nu poate vedea o bicicletă acolo.",
+      tip: "Așteaptă în fața camionului, niciodată lângă el. Dacă tu nu-l vezi pe șofer, nici șoferul nu te vede pe tine.",
+      sketchAlt:
+        "Schiță a unei zone roșii cu o bicicletă albă, în fața unei linii de oprire. O bicicletă galbenă așteaptă în zonă, iar un camion așteaptă în spatele liniei. O zonă umbrită de lângă camion arată unde șoferul nu vede.",
     },
   },
   galleries: {

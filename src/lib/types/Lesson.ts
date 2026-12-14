@@ -1,4 +1,5 @@
 import type { JunctionSummary } from "./JunctionSummary";
+import type { LessonLink } from "./LessonLink";
 
 /**
  * One of the six guided steps: a rule taught on a real Groningen junction. The drawing is generated
@@ -19,4 +20,14 @@ export type Lesson = {
    */
   spots: [number, number][][];
   takeaway: string;
+  /** The explainer card that opens before the junction: what the thing looks like. */
+  looks: string;
+  /** what it is for */
+  purpose: string;
+  /** a tip for remembering it */
+  tip: string;
+  /** what the example sketch shows, for people who can't see it */
+  sketchAlt: string;
+  /** Wikipedia articles to read more, each checked to load and to be about the topic */
+  links: LessonLink[];
 };

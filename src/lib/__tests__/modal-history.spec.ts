@@ -29,6 +29,16 @@ describe("Pop-up Back history", () => {
     expect(modalHistory(history, { type: "back" })).toEqual([lesson, gallery]);
     expect(modalHistory([lesson, gallery], { type: "back" })).toEqual([lesson]);
   });
+  it("returns from a step's real junction to its explainer card, then to the screen", () => {
+    const explainer: ModalEntry = { type: "explainer", id: "sharkteeth" };
+    const history = modalHistory([explainer], {
+      type: "open",
+      modal: { type: "detail", id: "sharkteeth" },
+    });
+    const back = modalHistory(history, { type: "back" });
+    expect(back).toEqual([explainer]);
+    expect(modalHistory(back, { type: "back" })).toEqual([]);
+  });
   it("closes the whole chain without reopening an earlier pop-up", () => {
     expect(modalHistory([{ type: "gallery", id: "main" }], { type: "close" })).toEqual([]);
   });

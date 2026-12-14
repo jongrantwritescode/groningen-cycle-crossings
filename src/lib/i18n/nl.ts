@@ -66,6 +66,15 @@ export const nl: Messages = {
     comingSoonText:
       "Deze plek hebben we nog niet getekend. Klik precies op een kruising van twee straten, of kies een van de stippen op de kaart.",
     stepEyebrow: "Stap {step} van {total} · {dutch}",
+    explainerLooks: "Hoe het eruitziet",
+    explainerPurpose: "Waar het voor is",
+    explainerTip: "Zo onthoud je het",
+    readMore: "Meer lezen",
+    wikipediaEnglish: "Wikipedia, in het Engels",
+    wikipediaDutch: "Wikipedia, in het Nederlands",
+    sketchLabel: "Voorbeeldschets, geen echte plek",
+    realJunction: "Bekijk het echte kruispunt",
+    backToSketch: "Terug naar de schets",
     seeMoreExamples: "Meer zien: zes echte voorbeelden",
     nextStep: "Volgende: stap {step}",
     finishSteps: "Rond de zes stappen af",
@@ -330,6 +339,13 @@ export const nl: Messages = {
         "Iedereen die uit de zijstraat komt: die wacht achter de haaientanden tot de weg vrij is.",
       ],
       takeaway: "Haaientanden naar jou gericht = jij wacht op iedereen op de weg waar je op komt.",
+      looks:
+        "Een rij witte driehoeken dwars over de weg, vlak voordat die op een andere weg uitkomt. De punten wijzen naar het verkeer dat moet wachten. Vaak staat er een bord naast met een rode driehoek op zijn kop.",
+      purpose:
+        "Ze zeggen dat je voorrang moet geven. Laat iedereen op de weg waar je op komt eerst gaan, fietsers en auto’s, en rijd pas verder als de weg vrij is.",
+      tip: "Denk aan de open bek van een haai: daar rijd je niet in. Wijzen de punten naar jou, dan wacht je.",
+      sketchAlt:
+        "Een schets van een zijstraat die uitkomt op een hoofdweg. Een rij witte driehoeken over de zijstraat wijst naar een gele fiets, die wacht terwijl er een auto over de hoofdweg rijdt.",
     },
     roundabout: {
       title: "Rotonde met een fietsring",
@@ -342,6 +358,13 @@ export const nl: Messages = {
       ],
       takeaway:
         "Rijd tegen de klok in, kijk naar de haaientanden, en steek je arm uit als je de rotonde verlaat.",
+      looks:
+        "Een rond eiland waar het verkeer omheen rijdt. In Groningen loopt er vaak een rood fietspad als een ring om de buitenkant, met haaientanden waar de wegen het fietspad kruisen.",
+      purpose:
+        "Iedereen rijdt tegen de klok in rond, dus niemand komt recht op een ander af. Binnen de bebouwde kom hebben auto’s die het rode fietspad oversteken meestal haaientanden voor zich, en wachten ze op jou. Buiten de bebouwde kom wachten fietsers op het rode fietspad vaak juist op de auto’s, dus kijk altijd welke kant de haaientanden op wijzen.",
+      tip: "Rijd tegen de klok in om het eiland, en laat de haaientanden zeggen wie er wacht.",
+      sketchAlt:
+        "Een schets van een rotonde met een rood fietspad eromheen. Op elke weg wijzen haaientanden naar de auto’s, en een gele fiets rijdt rond over het rode fietspad.",
     },
     equal: {
       title: "Rechts gaat voor",
@@ -353,17 +376,31 @@ export const nl: Messages = {
         "Verkeer dat van links komt, uit de westelijke tak: dat wacht op jou.",
       ],
       takeaway: "Geen borden of haaientanden? Wie van rechts komt, gaat eerst, fiets of auto.",
+      looks:
+        "Helemaal niets: geen borden, geen haaientanden en geen verkeerslichten. Gewoon twee rustige straten die elkaar kruisen.",
+      purpose:
+        "Als niets zegt wie eerst gaat, gaat verkeer van rechts voor. Die regel geldt voor fietsers en auto’s, dus een auto die van links komt, wacht op jou.",
+      tip: "Niets te zien? Kijk naar rechts. Wie van rechts komt, gaat eerst.",
+      sketchAlt:
+        "Een schets van twee straten die elkaar kruisen, zonder markeringen. Een gele fiets komt van onderen en wacht op een auto die van rechts komt.",
     },
     allgreen: {
       title: "Tegelijk groen",
       intro:
         "Een Groningse specialiteit: alle fietslichten springen tegelijk op groen terwijl alle auto’s wachten. Een paar seconden lang is het kruispunt van jou.",
       order: [
-        "Alle fietsers, uit alle richtingen tegelijk. Als twee fietsers elkaar tegenkomen, gaat wie van rechts komt eerst.",
+        "Alle fietsers, uit alle richtingen tegelijk. Geen fietser gaat voor een ander. Kijk dus naar elkaar en geef elkaar ruimte.",
         "Auto’s: die blijven achter hun stopstreep tot de fietsfase voorbij is.",
       ],
       takeaway:
         "Alle fietsers gaan tegelijk: steek over in welke richting je wilt, maar let op elkaar.",
+      looks:
+        "Een kruispunt met verkeerslichten waar alle fietslichten tegelijk op groen springen, terwijl alle lichten voor auto’s op rood blijven.",
+      purpose:
+        "Even is het kruispunt alleen voor fietsers, dus je kunt in elke richting oversteken zonder dat er auto’s voor je langs afslaan. Hier gaat geen fietser voor een ander, ook niet wie van rechts komt. Kijk dus naar elkaar en geef elkaar ruimte.",
+      tip: "Alle fietsen groen, alle auto’s rood. Kijk dan naar de andere fietsers en spreek samen af wie eerst gaat.",
+      sketchAlt:
+        "Een schets van een kruispunt met verkeerslichten. Fietsen komen bij groen van alle vier de kanten, terwijl auto’s bij rood wachten achter de witte stopstrepen.",
     },
     fietsstraat: {
       title: "Fietsstraat",
@@ -375,6 +412,13 @@ export const nl: Messages = {
         "Verkeer op de kruisende straat: de haaientanden zeggen dat het moet wachten.",
       ],
       takeaway: "Op een fietsstraat bepaal jij het tempo; auto’s volgen.",
+      looks:
+        "Een straat met een rood wegdek van de ene kant tot de andere. Aan het begin staat vaak een bord met „fietsstraat” en „auto te gast”.",
+      purpose:
+        "De straat is ingericht voor fietsers, en auto’s horen achter je te blijven in plaats van zich langs je te dringen. Het bord is geen officieel verkeersbord, dus de gewone voorrangsregels blijven gelden.",
+      tip: "Rood van kant tot kant: een straat voor fietsers, met auto’s als gast.",
+      sketchAlt:
+        "Een schets van een straat die van kant tot kant rood is. Een gele fiets rijdt in het midden, en een auto rijdt erachter.",
     },
     bikebox: {
       title: "Fietsopstelstrook en dode hoek",
@@ -387,6 +431,13 @@ export const nl: Messages = {
       ],
       takeaway:
         "Wacht in het vak, waar bestuurders je kunnen zien, en nooit naast een vrachtwagen.",
+      looks:
+        "Bij verkeerslichten een rood vak met een witte fiets erin, vóór de streep waar de auto’s stoppen. Er loopt een fietsstrook naartoe.",
+      purpose:
+        "Dit rode vak is de fietsopstelstrook. Bij rood licht wacht je erin, vóór de auto’s, waar bestuurders je kunnen zien. De plek vlak naast de voorkant van de vrachtwagen, waar de chauffeur zit, heet de dode hoek. Daar kan de chauffeur geen fiets zien.",
+      tip: "Wacht vóór de vrachtwagen, nooit ernaast. Zie jij de chauffeur niet, dan ziet de chauffeur jou ook niet.",
+      sketchAlt:
+        "Een schets van een rood vak met een witte fiets, vóór een stopstreep. Een gele fiets wacht in het vak en een vrachtwagen wacht achter de streep. Een gearceerd vlak naast de vrachtwagen laat zien waar de chauffeur niets kan zien.",
     },
   },
   galleries: {

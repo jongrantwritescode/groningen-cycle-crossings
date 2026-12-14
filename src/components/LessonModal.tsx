@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Images } from "lucide-react";
 import { useMemo } from "react";
 
 import { JunctionBody } from "@/components/JunctionModal";
+import { LessonExplainer } from "@/components/LessonExplainer";
 import { backButton } from "@/components/MoreModal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -10,11 +11,13 @@ import { useI18n } from "@/hooks/use-i18n";
 import type { StepText } from "@/components/JunctionModal";
 import type { Lesson } from "@/lib/lessons";
 
-/** One of the six guided steps: its own rule text on the real drawing of its junction. */
+/** One of the six guided steps: first its explainer card, then its own rule text on the real drawing of its junction. */
 export function LessonModal({
   lesson,
   step,
   total,
+  explaining,
+  onShowJunction,
   onNext,
   onMore,
   backLabel,
@@ -24,6 +27,10 @@ export function LessonModal({
   lesson: Lesson | null;
   step: number;
   total: number;
+  /** true while the step shows its explainer card, before the real junction */
+  explaining: boolean;
+  /** moves from the explainer card to the step's real junction */
+  onShowJunction: () => void;
   /** left out when the step is opened as an example from the full map */
   onNext?: (() => void) | undefined;
   /** names the screen or pop-up the visitor actually came from */
@@ -57,7 +64,16 @@ export function LessonModal({
             <ArrowLeft className="h-4 w-4" /> {backLabel ?? t("backToSteps")}
           </button>
         </div>
-        {lesson && (
+        {lesson && explaining && text && (
+          <LessonExplainer
+            key={lesson.id}
+            lesson={lesson}
+            eyebrow={text.eyebrow}
+            title={text.title}
+            onShowJunction={onShowJunction}
+          />
+        )}
+        {lesson && !explaining && (
           <JunctionBody
             key={lesson.id}
             junction={lesson.junction}

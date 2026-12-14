@@ -87,15 +87,18 @@ function Index() {
   );
   const [history, dispatchModal] = useReducer(modalHistory, []);
   const openId = topIdOfType(history, MODAL_TYPE.detail);
+  const explainerId = topIdOfType(history, MODAL_TYPE.explainer);
   const galleryKey = topIdOfType(history, MODAL_TYPE.gallery);
   const backLabel = backLabelFor(i18n, history.at(PREVIOUS_ENTRY), exploring);
   const back = () => dispatchModal({ type: MODAL_ACTION.back });
   const { visited, visit, saveFailed } = useVisitedProgress();
 
+  // a step opens on its explainer card; anything else opens straight on its junction
   const open = useCallback(
     (id: string) => {
-      dispatchModal({ type: MODAL_ACTION.open, modal: { type: MODAL_TYPE.detail, id } });
       const lesson = lessons.find((l) => l.id === id);
+      const type = lesson ? MODAL_TYPE.explainer : MODAL_TYPE.detail;
+      dispatchModal({ type: MODAL_ACTION.open, modal: { type, id } });
       visit(id, ...(lesson ? [lesson.junction.id] : []));
     },
     [visit],
@@ -137,7 +140,7 @@ function Index() {
     dispatchModal({ type: MODAL_ACTION.open, modal: { type: MODAL_TYPE.gallery, id } });
   };
 
-  const stepIndex = lessons.findIndex((l) => l.id === openId);
+  const stepIndex = lessons.findIndex((l) => l.id === (explainerId ?? openId));
   const lesson = lessons[stepIndex] ?? null;
   const junction = lesson ? null : junctionById(openId, minor);
   const stepsDone = useMemo(() => lessons.filter((l) => visited.has(l.id)).length, [visited]);
@@ -193,6 +196,14 @@ function Index() {
         lesson={lesson}
         step={stepIndex + 1}
         total={lessons.length}
+        explaining={explainerId !== null}
+        onShowJunction={() =>
+          lesson &&
+          dispatchModal({
+            type: MODAL_ACTION.open,
+            modal: { type: MODAL_TYPE.detail, id: lesson.id },
+          })
+        }
         onNext={exploring ? undefined : nextStep}
         backLabel={backLabel}
         onMore={() => lesson && openGallery(lesson.id)}

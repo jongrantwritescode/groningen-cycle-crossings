@@ -65,6 +65,15 @@ export const tr: Messages = {
     comingSoonText:
       "Bu noktayı henüz çizmedik. İki sokağın tam kesiştiği yere tıklamayı deneyin ya da haritadaki noktalardan birini seçin.",
     stepEyebrow: "Adım {step} / {total} · {dutch}",
+    explainerLooks: "Neye benzer",
+    explainerPurpose: "Ne işe yarar",
+    explainerTip: "Nasıl akılda tutulur",
+    readMore: "Daha fazlasını okuyun",
+    wikipediaEnglish: "Wikipedia, İngilizce",
+    wikipediaDutch: "Wikipedia, Felemenkçe",
+    sketchLabel: "Örnek eskiz, gerçek bir yer değil",
+    realJunction: "Gerçek kavşağı görün",
+    backToSketch: "Eskize geri dön",
     seeMoreExamples: "Daha fazlası: altı gerçek örnek",
     nextStep: "Sonraki: adım {step}",
     finishSteps: "Altı adımı bitirin",
@@ -331,6 +340,13 @@ export const tr: Messages = {
         "Yan sokaktan çıkan herkes: yol boşalana kadar köpekbalığı dişlerinin gerisinde bekler.",
       ],
       takeaway: "Dişler size dönükse = katıldığınız yoldaki herkesi beklersiniz.",
+      looks:
+        "Bir yol başka bir yola bağlanmadan hemen önce, yolun enine boyanmış bir sıra beyaz üçgen. Sivri uçları, beklemesi gereken trafiğe dönüktür. Yanlarında çoğu zaman ters duran kırmızı üçgenli bir levha bulunur.",
+      purpose:
+        "Size yol vermenizi söylerler. Katıldığınız yoldaki herkesin, bisikletlerin de arabaların da önce geçmesine izin verin ve ancak yol boşken devam edin.",
+      tip: "Bir köpekbalığının açık ağzını düşünün: içine girmezsiniz. Sivri uçlar size dönükse beklersiniz.",
+      sketchAlt:
+        "Ana yola bağlanan bir yan sokağın eskizi. Yan sokağın enine çizilmiş bir sıra beyaz üçgenin uçları sarı bir bisiklete dönüktür; bisiklet, ana yoldan bir araba geçerken bekler.",
     },
     roundabout: {
       title: "Bisiklet halkalı dönel kavşak",
@@ -342,6 +358,13 @@ export const tr: Messages = {
         "Kavşağa girmek için bekleyen arabalar.",
       ],
       takeaway: "Saat yönünün tersine gidin, dişleri kontrol edin ve çıkarken kolunuzu uzatın.",
+      looks:
+        "Çevresinde trafiğin döndüğü yuvarlak bir ada. Groningen’de dış tarafta çoğu zaman halka şeklinde kırmızı bir bisiklet yolu bulunur; yolların onu kestiği yerlerde köpekbalığı dişleri vardır.",
+      purpose:
+        "Herkes saat yönünün tersine döner, böylece kimse kimsenin üzerine doğru gelmez. Şehir içinde kırmızı bisiklet yolunu geçen arabaların önünde genellikle köpekbalığı dişleri vardır ve sizi beklerler. Şehir dışında ise çoğu zaman kırmızı bisiklet yolundaki bisikletler arabaları bekler; bu yüzden dişlerin hangi yöne baktığını her zaman kontrol edin.",
+      tip: "Adanın çevresinde saat yönünün tersine dönün; kimin bekleyeceğini dişler size söylesin.",
+      sketchAlt:
+        "Çevresinde kırmızı bir bisiklet yolu olan bir dönel kavşağın eskizi. Her yoldaki köpekbalığı dişleri arabalara dönüktür ve sarı bir bisiklet kırmızı bisiklet yolunda döner.",
     },
     equal: {
       title: "Sağdan gelenin önceliği",
@@ -354,17 +377,31 @@ export const tr: Messages = {
       ],
       takeaway:
         "Levha ya da diş yok mu? Sağınızdan gelen önce geçer; bisiklet de olsa araba da olsa.",
+      looks:
+        "Hiçbir şey: levha yok, köpekbalığı dişi yok, trafik ışığı yok. Yalnızca kesişen iki sakin sokak.",
+      purpose:
+        "Önce kimin geçeceğini hiçbir şey söylemiyorsa sağınızdan gelen trafik önce geçer. Kural bisikletler ve arabalar için aynıdır; yani solunuzdan gelen bir araba sizi bekler.",
+      tip: "Görecek bir şey yok mu? Sağa bakın. Sağınızdan gelen önce geçer.",
+      sketchAlt:
+        "Hiçbir işaret olmadan kesişen iki sokağın eskizi. Sarı bir bisiklet alttan gelir ve sağından gelen bir arabayı bekler.",
     },
     allgreen: {
       title: "Her yön yeşil",
       intro:
         "Groningen’e özgü bir uygulama: tüm arabalar beklerken bütün bisiklet ışıkları aynı anda yeşile döner. Kavşak birkaç saniyeliğine sizindir.",
       order: [
-        "Her yönden aynı anda tüm bisikletliler. İki bisikletli karşılaştığında önce sağdan gelen geçer.",
+        "Her yönden aynı anda tüm bisikletliler. Hiçbir bisikletli diğerinden önce geçmez; bu yüzden birbirinize bakın ve birbirinize yer açın.",
         "Arabalar: bisiklet aşaması bitene kadar dur çizgilerinin gerisinde kalırlar.",
       ],
       takeaway:
         "Bütün bisikletler birlikte geçer; istediğiniz yönde geçin, ama birbirinize dikkat edin.",
+      looks:
+        "Tüm bisiklet ışıklarının aynı anda yeşile döndüğü, tüm araba ışıklarının ise kırmızı kaldığı ışıklı bir kavşak.",
+      purpose:
+        "Kısa bir süre için kavşak yalnızca bisikletlerindir; böylece önünüzden dönen araba olmadan istediğiniz yöne geçebilirsiniz. Burada hiçbir bisikletli diğerinden önce geçmez, sağdan gelen bile; bu yüzden birbirinize bakın ve birbirinize yer açın.",
+      tip: "Bütün bisikletlere yeşil, bütün arabalara kırmızı. Sonra diğer bisikletlilere bakın ve önce kimin geçeceğinde anlaşın.",
+      sketchAlt:
+        "Trafik ışıklı bir kavşağın eskizi. Bisikletler yeşil ışıkta dört yönden gelir, arabalar ise kırmızı ışıkta durdukları beyaz çizgilerin gerisinde bekler.",
     },
     fietsstraat: {
       title: "Bisiklet sokağı",
@@ -376,6 +413,13 @@ export const tr: Messages = {
         "Kesişen sokaktaki trafik: köpekbalığı dişleri ona beklemesini söyler.",
       ],
       takeaway: "Bisiklet sokağında hızı siz belirlersiniz; arabalar sizi izler.",
+      looks:
+        "Bir kenardan öbür kenara kırmızı kaplanmış bir sokak. Başındaki levhada çoğu zaman “fietsstraat” (bisiklet sokağı) ve “auto te gast” (arabalar misafirdir) yazar.",
+      purpose:
+        "Sokak bisikletler için düzenlenmiştir; arabaların sizi zorla geçmek yerine arkanızda kalması beklenir. Bu levha resmî bir trafik işareti değildir, bu yüzden önce kimin geçeceğine dair olağan kurallar yine geçerlidir.",
+      tip: "Kenardan kenara kırmızı: arabaların misafir olduğu bir bisiklet sokağı.",
+      sketchAlt:
+        "Kenardan kenara kırmızı bir sokağın eskizi. Sarı bir bisiklet ortada gider, bir araba da arkasından gelir.",
     },
     bikebox: {
       title: "Bisiklet bekleme alanı ve kör nokta",
@@ -388,6 +432,13 @@ export const tr: Messages = {
       ],
       takeaway:
         "Sürücülerin sizi görebileceği bekleme alanında bekleyin, asla bir kamyonun yanında değil.",
+      looks:
+        "Trafik ışıklarında, arabaların durduğu çizginin önünde, içine beyaz bir bisiklet boyanmış kırmızı bir alan. Buraya bir bisiklet şeridi ulaşır.",
+      purpose:
+        "Bu kırmızı alan bisiklet bekleme alanıdır. Işık kırmızıyken arabaların önünde, sürücülerin sizi görebileceği bu alanda beklersiniz. Kamyonun ön kısmının hemen yanındaki, sürücünün oturduğu taraftaki yere kör nokta denir. Sürücü orada bir bisikleti göremez.",
+      tip: "Kamyonun önünde bekleyin, asla yanında değil. Siz sürücüyü göremiyorsanız sürücü de sizi göremez.",
+      sketchAlt:
+        "Dur çizgisinin önünde, içinde beyaz bir bisiklet olan kırmızı bir alanın eskizi. Sarı bir bisiklet alanda, bir kamyon da çizginin gerisinde bekler. Kamyonun yanındaki gölgeli bir alan, sürücüsünün göremediği yeri gösterir.",
     },
   },
   galleries: {

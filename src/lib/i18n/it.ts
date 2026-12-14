@@ -66,6 +66,15 @@ export const it: Messages = {
     comingSoonText:
       "Non abbiamo ancora disegnato questo punto. Prova a cliccare proprio sull’incrocio di due strade, oppure scegli uno dei punti sulla mappa.",
     stepEyebrow: "Passo {step} di {total} · {dutch}",
+    explainerLooks: "Com’è fatto",
+    explainerPurpose: "A cosa serve",
+    explainerTip: "Come ricordarlo",
+    readMore: "Per saperne di più",
+    wikipediaEnglish: "Wikipedia, in inglese",
+    wikipediaDutch: "Wikipedia, in olandese",
+    sketchLabel: "Schizzo di esempio, non un luogo reale",
+    realJunction: "Vedi l’incrocio reale",
+    backToSketch: "Torna allo schizzo",
     seeMoreExamples: "Vedi altro: sei esempi reali",
     nextStep: "Avanti: passo {step}",
     finishSteps: "Completa i sei passi",
@@ -333,6 +342,13 @@ export const it: Messages = {
       ],
       takeaway:
         "Denti rivolti verso di te = aspetti tutti quelli sulla strada in cui ti stai immettendo.",
+      looks:
+        "Una fila di triangoli bianchi dipinti di traverso sulla strada, poco prima che si immetta in un’altra. Le punte sono rivolte verso il traffico che deve aspettare. Spesso accanto c’è un cartello con un triangolo rosso capovolto.",
+      purpose:
+        "Ti dicono di dare la precedenza. Lascia passare prima tutti quelli sulla strada in cui ti stai immettendo, bici e auto, e riparti solo quando la via è libera.",
+      tip: "Pensa alla bocca aperta di uno squalo: lì dentro non ci entri. Se le punte sono rivolte verso di te, aspetti.",
+      sketchAlt:
+        "Schizzo di una strada laterale che si immette in una strada principale. Una fila di triangoli bianchi di traverso sulla strada laterale punta verso una bici gialla, che aspetta mentre un’auto passa sulla strada principale.",
     },
     roundabout: {
       title: "Rotatoria con anello ciclabile",
@@ -344,6 +360,13 @@ export const it: Messages = {
         "Le auto in attesa di entrare.",
       ],
       takeaway: "Gira in senso antiorario, controlla i denti e tendi il braccio quando esci.",
+      looks:
+        "Un’isola rotonda con il traffico che le gira intorno. A Groningen spesso una pista ciclabile rossa forma un anello tutto intorno, con i denti di squalo dove le strade la attraversano.",
+      purpose:
+        "Tutti girano in senso antiorario, così nessuno arriva dritto contro un altro. In città le auto che attraversano la pista ciclabile rossa di solito hanno davanti i denti di squalo e aspettano te. Fuori città spesso sono invece le bici sulla pista ciclabile rossa ad aspettare le auto, quindi controlla sempre da che parte puntano i denti.",
+      tip: "Gira intorno all’isola nel senso opposto alle lancette dell’orologio, e lascia che siano i denti a dirti chi aspetta.",
+      sketchAlt:
+        "Schizzo di una rotatoria con una pista ciclabile rossa tutto intorno. I denti di squalo su ogni strada sono rivolti verso le auto, e una bici gialla gira sulla pista ciclabile rossa.",
     },
     equal: {
       title: "Precedenza a destra",
@@ -356,17 +379,31 @@ export const it: Messages = {
       ],
       takeaway:
         "Niente cartelli né denti? Chi viene dalla tua destra passa per primo, bici o auto che sia.",
+      looks:
+        "Proprio niente: niente cartelli, niente denti di squalo e niente semafori. Solo due strade tranquille che si incrociano.",
+      purpose:
+        "Quando niente dice chi passa per primo, ha la precedenza il traffico che viene dalla tua destra. La regola vale sia per le bici sia per le auto, quindi un’auto che arriva dalla tua sinistra aspetta te.",
+      tip: "Non vedi niente? Guarda a destra. Chi viene dalla tua destra passa per primo.",
+      sketchAlt:
+        "Schizzo di due strade che si incrociano senza segnaletica. Una bici gialla arriva dal basso e aspetta un’auto che viene dalla sua destra.",
     },
     allgreen: {
       title: "Verde in tutte le direzioni",
       intro:
         "Una specialità di Groningen: tutti i semafori per bici diventano verdi insieme mentre tutte le auto aspettano. Per qualche secondo l’incrocio è tuo.",
       order: [
-        "Tutti i ciclisti, da ogni direzione contemporaneamente. Quando due ciclisti si incontrano, passa per primo chi viene da destra.",
+        "Tutti i ciclisti, da ogni direzione contemporaneamente. Nessun ciclista passa prima di un altro, quindi guardatevi e fatevi spazio a vicenda.",
         "Le auto: restano dietro le linee di arresto finché non finisce la fase per le bici.",
       ],
       takeaway:
         "Tutte le bici partono insieme: attraversa nella direzione che vuoi, ma fai attenzione agli altri ciclisti.",
+      looks:
+        "Un incrocio con semafori dove tutti i semafori per bici diventano verdi nello stesso momento, mentre quelli per le auto restano tutti rossi.",
+      purpose:
+        "Per un breve momento l’incrocio è solo per le bici, così puoi attraversare in qualsiasi direzione senza auto che svoltano tagliandoti la strada. Qui nessun ciclista passa prima di un altro, nemmeno chi viene da destra, quindi guardatevi e fatevi spazio a vicenda.",
+      tip: "Tutte le bici col verde, tutte le auto col rosso. Poi guarda gli altri ciclisti e mettetevi d’accordo su chi passa per primo.",
+      sketchAlt:
+        "Schizzo di un incrocio con semafori. Le bici arrivano da tutti e quattro i lati col verde, mentre le auto aspettano col rosso dietro le linee bianche dove si fermano.",
     },
     fietsstraat: {
       title: "Strada ciclabile",
@@ -378,6 +415,13 @@ export const it: Messages = {
         "Il traffico sulla strada che incrocia: i denti di squalo gli dicono di aspettare.",
       ],
       takeaway: "Su una strada ciclabile il ritmo lo decidi tu; le auto seguono.",
+      looks:
+        "Una strada pavimentata di rosso da un lato all’altro. All’inizio spesso c’è un cartello con scritto «fietsstraat» (strada ciclabile) e «auto te gast» (le auto sono ospiti).",
+      purpose:
+        "La strada è pensata per le bici, e ci si aspetta che le auto restino dietro di te invece di sorpassarti a forza. Il cartello non è un segnale stradale ufficiale, quindi per la precedenza valgono le solite regole.",
+      tip: "Rossa da un lato all’altro: una strada per le bici, dove le auto sono ospiti.",
+      sketchAlt:
+        "Schizzo di una strada rossa da un lato all’altro. Una bici gialla va nel mezzo e un’auto la segue.",
     },
     bikebox: {
       title: "Casa avanzata e angolo cieco",
@@ -390,6 +434,13 @@ export const it: Messages = {
       ],
       takeaway:
         "Aspetta nella casa avanzata, dove i conducenti possono vederti, mai accanto a un camion.",
+      looks:
+        "A un semaforo, un’area rossa con una bici bianca dipinta sopra, davanti alla linea dove si fermano le auto. Una corsia ciclabile porta fin lì.",
+      purpose:
+        "Quest’area rossa è la casa avanzata. Finché il semaforo è rosso, aspetti lì dentro, davanti alle auto, dove i conducenti possono vederti. Il punto proprio accanto alla parte anteriore del camion, dove siede il conducente, si chiama angolo cieco. Lì il conducente non vede una bici.",
+      tip: "Aspetta davanti al camion, mai accanto. Se tu non vedi il conducente, il conducente non vede te.",
+      sketchAlt:
+        "Schizzo di un riquadro rosso con una bici bianca, davanti a una linea di arresto. Una bici gialla aspetta nel riquadro e un camion aspetta dietro la linea. Un’area ombreggiata accanto al camion mostra dove il conducente non vede.",
     },
   },
   galleries: {

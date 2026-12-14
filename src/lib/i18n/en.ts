@@ -80,6 +80,15 @@ export const ui = {
   comingSoonText:
     "We haven't drawn this spot yet. Try clicking exactly where two streets cross, or pick one of the dots on the map.",
   stepEyebrow: "Step {step} of {total} · {dutch}",
+  explainerLooks: "What it looks like",
+  explainerPurpose: "What it's for",
+  explainerTip: "How to remember it",
+  readMore: "Read more",
+  wikipediaEnglish: "Wikipedia, in English",
+  wikipediaDutch: "Wikipedia, in Dutch",
+  sketchLabel: "Example sketch, not a real place",
+  realJunction: "See the real junction",
+  backToSketch: "Back to the sketch",
   seeMoreExamples: "See more: six real examples",
   nextStep: "Next: step {step}",
   finishSteps: "Finish the six steps",
@@ -249,7 +258,16 @@ export const en = {
   },
   lessons: Object.fromEntries(
     lessons.map((l) =>
-      entry(l.id, { title: l.title, intro: l.intro, order: l.order, takeaway: l.takeaway }),
+      entry(l.id, {
+        title: l.title,
+        intro: l.intro,
+        order: l.order,
+        takeaway: l.takeaway,
+        looks: l.looks,
+        purpose: l.purpose,
+        tip: l.tip,
+        sketchAlt: l.sketchAlt,
+      }),
     ),
   ),
   galleries: Object.fromEntries(
