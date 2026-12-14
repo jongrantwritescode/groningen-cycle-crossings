@@ -10,6 +10,7 @@ import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { useI18n } from "@/hooks/use-i18n";
 import { useVisitedProgress } from "@/hooks/use-visited-progress";
 import { fetchBikeLayer } from "@/lib/bike-network";
 import {
@@ -22,7 +23,7 @@ import {
 } from "@/lib/junctions";
 import { lessons } from "@/lib/lessons";
 import { modalHistory } from "@/lib/modal-history";
-import { kinds } from "@/lib/rules";
+import { showDutch } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const title = "Fietswijs — learn Dutch bike rules on a map of Groningen";
@@ -58,15 +59,6 @@ const kindDot: Record<JunctionKind, string> = {
   plain: "bg-(--kind-plain)",
 };
 
-const stepPins: MapPin[] = lessons.map((l, i) => ({
-  id: l.id,
-  lat: l.junction.lat,
-  lng: l.junction.lng,
-  title: `Step ${i + 1}: ${l.title}`,
-  tone: "step",
-  size: "step",
-  label: String(i + 1),
-}));
 // the step that teaches each kind of junction: the legend's information buttons open it
 const kindExample: Record<JunctionKind, string> = {
   roundabout: "roundabout",
@@ -94,11 +86,26 @@ const actionOutline = "border-[1.5px] border-primary bg-card text-primary";
 const row =
   "rounded-lg border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-pop";
 function Index() {
+  const { m, t, language } = useI18n();
+  const kinds = m.kinds;
   const { view, kind: filter } = Route.useSearch();
+  const stepPins = useMemo<MapPin[]>(
+    () =>
+      lessons.map((l, i) => ({
+        id: l.id,
+        lat: l.junction.lat,
+        lng: l.junction.lng,
+        title: t("stepPinTitle", { number: i + 1, title: m.lessons[l.id]?.title ?? l.title }),
+        tone: "step",
+        size: "step",
+        label: String(i + 1),
+      })),
+    [m, t],
+  );
   const exploring = view === "explore";
   const pins = useMemo(
     () => (exploring ? junctionPins.filter((pin) => !filter || pin.tone === filter) : stepPins),
-    [exploring, filter],
+    [exploring, filter, stepPins],
   );
   const [history, dispatchModal] = useReducer(modalHistory, []);
   const currentModal = history.at(-1);
@@ -107,11 +114,13 @@ function Index() {
   const previousModal = history.at(-2);
   const backLabel = previousModal
     ? previousModal.type === "gallery"
-      ? "Back to the six junctions"
-      : `Back to ${lessons.find((l) => l.id === previousModal.id)?.title ?? "the junction"}`
+      ? t("backToSixJunctions")
+      : t("backToNamed", {
+          name: m.lessons[previousModal.id]?.title ?? t("backToTheJunction"),
+        })
     : exploring
-      ? "Back to the map"
-      : "Back to the steps";
+      ? t("backToMap")
+      : t("backToSteps");
   const back = () => dispatchModal({ type: "back" });
   const { visited, visit, saveFailed } = useVisitedProgress();
 
@@ -183,12 +192,14 @@ function Index() {
     <div className="flex min-h-dvh flex-col bg-background">
       <SiteHeader active={exploring ? "explore" : "learn"} onNavigate={close}>
         {exploring
-          ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
-          : `${stepsDone} of ${lessons.length} steps`}
+          ? t("exploredCounter", {
+              count: [...junctions, ...minor].filter((j) => visited.has(j.id)).length,
+            })
+          : t("stepsCounter", { done: stepsDone, total: lessons.length })}
       </SiteHeader>
       {saveFailed && (
         <p role="status" className="border-b bg-callout px-4 py-2 text-sm text-callout-foreground">
-          This browser couldn't save your progress. It will last only until you leave this page.
+          {t("progressSaveFailed")}
         </p>
       )}
 
@@ -197,21 +208,17 @@ function Index() {
           <section className="flex min-w-0 flex-col gap-5">
             <div>
               <h1 className="font-display text-3xl font-extrabold leading-[1.05] sm:text-4xl">
-                Now explore the real thing.
+                {t("exploreTitle")}
               </h1>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Every dot on the map is a real junction in Groningen — and you can click any other
-                crossing of streets too. Click one to see how it is laid out, which way traffic
-                flows, and what each lane and marking means.
-              </p>
+              <p className="mt-3 text-sm text-muted-foreground">{t("exploreIntro")}</p>
             </div>
 
             <div>
-              <h2 className="font-display text-lg font-extrabold">What the dots mean</h2>
+              <h2 className="font-display text-lg font-extrabold">{t("dotsTitle")}</h2>
               <p className="mt-1 text-xs text-muted-foreground">
-                Pick a kind to show only those dots. The{" "}
-                <Info className="inline h-3.5 w-3.5 align-text-bottom" aria-hidden="true" /> opens
-                the worked example for it.
+                {t("dotsHintBefore")}{" "}
+                <Info className="inline h-3.5 w-3.5 align-text-bottom" aria-hidden="true" />{" "}
+                {t("dotsHintAfter")}
               </p>
               <ul className="mt-3 flex flex-col gap-2">
                 {kindOrder.map((kind) => {
@@ -241,8 +248,8 @@ function Index() {
                       <button
                         type="button"
                         onClick={() => open(kindExample[kind])}
-                        aria-label={`Example: ${kinds[kind].label}`}
-                        title="See the worked example"
+                        aria-label={t("exampleLabel", { kind: kinds[kind].label })}
+                        title={t("seeWorkedExample")}
                         className={cn(
                           row,
                           "flex w-11 items-center justify-center hover:text-primary",
@@ -260,24 +267,24 @@ function Index() {
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="flex items-center gap-2">
                   <span className="h-3 w-3 shrink-0 rounded-full bg-success" />
-                  Green = you have explored it
+                  {t("exploredKey")}
                 </span>
                 {filter && (
                   <Link to="/" search={{ view: "explore" }} className="font-semibold underline">
-                    Show all kinds
+                    {t("showAllKinds")}
                   </Link>
                 )}
               </div>
             </div>
 
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
-              Open a junction by name
+              {t("openByName")}
               <select
                 value=""
                 onChange={(event) => event.target.value && open(event.target.value)}
                 className="w-full rounded-lg border bg-card px-3 py-2 text-sm font-normal hover:border-primary"
               >
-                <option value="">Choose a junction…</option>
+                <option value="">{t("chooseJunction")}</option>
                 {kindOrder
                   .filter((kind) => !filter || kind === filter)
                   .map((kind) => (
@@ -298,17 +305,15 @@ function Index() {
           <section className="flex min-w-0 flex-col gap-4">
             <div>
               <h1 className="font-display text-3xl font-extrabold leading-[1.05] sm:text-4xl">
-                Learn Dutch bike rules in six steps.
+                {t("learnTitle")}
               </h1>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Work through the six numbered junctions on the map of Groningen. Each one opens a
-                drawing — roll over the markings and signs to find out what they mean.
-              </p>
+              <p className="mt-3 text-sm text-muted-foreground">{t("learnIntro")}</p>
             </div>
 
             <ol className="flex flex-col gap-2">
               {lessons.map((l, index) => {
                 const done = visited.has(l.id);
+                const lessonTitle = m.lessons[l.id]?.title ?? l.title;
                 return (
                   <li key={l.id}>
                     <button
@@ -325,14 +330,22 @@ function Index() {
                           done && "is-done",
                         )}
                       >
-                        {done ? <Check className="h-4 w-4" aria-label="done" /> : index + 1}
+                        {done ? <Check className="h-4 w-4" aria-label={t("done")} /> : index + 1}
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate font-semibold leading-tight">
-                          {l.title}
+                          {lessonTitle}
                         </span>
                         <span className="block truncate text-xs text-muted-foreground">
-                          <span className="italic">{l.dutch}</span> · {l.junction.name}
+                          {showDutch(language, lessonTitle, l.dutch) && (
+                            <>
+                              <span className="italic" lang="nl">
+                                {l.dutch}
+                              </span>{" "}
+                              ·{" "}
+                            </>
+                          )}
+                          {l.junction.name}
                         </span>
                       </span>
                     </button>
@@ -348,29 +361,26 @@ function Index() {
               onClick={() => openGallery("main")}
               className={cn(actionLink, actionPrimary)}
             >
-              <Images className="h-4 w-4" /> See more: six harder junctions
+              <Images className="h-4 w-4" /> {t("seeMoreHarder")}
             </button>
 
             {allDone ? (
               <div className="rounded-lg bg-callout p-4 text-callout-foreground">
                 <p className="flex items-center gap-2 font-display text-lg font-extrabold">
-                  <PriorityDiamond className="h-5 w-5" /> All six steps done!
+                  <PriorityDiamond className="h-5 w-5" /> {t("allDoneTitle")}
                 </p>
-                <p className="mt-1 text-sm">
-                  Ready for the real thing? See how {junctions.length} junctions across Groningen
-                  are actually laid out.
-                </p>
+                <p className="mt-1 text-sm">{t("allDoneText", { count: junctions.length })}</p>
                 <Link
                   to="/"
                   search={{ view: "explore" }}
                   className={cn(actionLink, actionPrimary, "mt-3")}
                 >
-                  Continue to the full map <ArrowRight className="h-4 w-4" />
+                  {t("continueToMap")} <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             ) : (
               <Link to="/" search={{ view: "explore" }} className={cn(actionLink, actionOutline)}>
-                Skip the steps <ArrowRight className="h-4 w-4" />
+                {t("skipSteps")} <ArrowRight className="h-4 w-4" />
               </Link>
             )}
           </section>

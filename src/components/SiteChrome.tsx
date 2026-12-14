@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { Languages } from "lucide-react";
+import { useId, type ReactNode } from "react";
 
 import { PriorityDiamond } from "@/components/PriorityDiamond";
+import { useI18n } from "@/hooks/use-i18n";
+import { isLanguage, languages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const tab =
@@ -27,6 +30,32 @@ function Logo() {
   );
 }
 
+/** The site's languages, each named in itself; the choice is kept in this browser. */
+function LanguagePicker() {
+  const { language, choose, t } = useI18n();
+  const id = useId();
+  return (
+    <div className="flex shrink-0 items-center gap-1.5 text-sm font-semibold">
+      <label htmlFor={id} className="flex items-center">
+        <Languages className="h-4 w-4" aria-hidden="true" />
+        <span className="sr-only">{t("languageLabel")}</span>
+      </label>
+      <select
+        id={id}
+        value={language}
+        onChange={(event) => isLanguage(event.target.value) && choose(event.target.value)}
+        className="rounded-md border border-primary-foreground/40 bg-primary px-2 py-1 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10"
+      >
+        {languages.map((l) => (
+          <option key={l.code} value={l.code} lang={l.code}>
+            {l.name}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
 export type SiteTab = "learn" | "explore" | "plan" | "resources";
 
 /** The site's name, its four tabs and, on the right, whatever the page counts (`children`). */
@@ -40,6 +69,7 @@ export function SiteHeader({
   onNavigate?: () => void;
   children?: ReactNode;
 }) {
+  const { t } = useI18n();
   const current = (name: SiteTab) => (active === name ? ("page" as const) : undefined);
   const look = (name: SiteTab) => cn(tab, active === name ? tabOn : tabOff);
   return (
@@ -48,18 +78,18 @@ export function SiteHeader({
         to="/"
         search={{}}
         onClick={onNavigate}
-        aria-label="Fietswijs home"
+        aria-label={t("homeLabel")}
         className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <Logo />
         <div className="min-w-0">
           <p className="font-display text-xl font-extrabold leading-none">Fietswijs</p>
-          <p className="truncate text-xs opacity-85">Bike-wise in Groningen</p>
+          <p className="truncate text-xs opacity-85">{t("siteTagline")}</p>
         </div>
       </Link>
 
       <nav
-        aria-label="Views"
+        aria-label={t("viewsLabel")}
         className="order-last flex w-full gap-1 overflow-x-auto rounded-lg bg-primary-foreground/15 p-1 sm:justify-center lg:order-none lg:w-auto"
       >
         <Link
@@ -69,7 +99,8 @@ export function SiteHeader({
           aria-current={current("learn")}
           className={look("learn")}
         >
-          Learn<span className="hidden sm:inline"> the basics</span>
+          {t("tabLearn")}
+          <span className="hidden sm:inline">{t("tabLearnMore")}</span>
         </Link>
         <Link
           to="/"
@@ -78,7 +109,8 @@ export function SiteHeader({
           aria-current={current("explore")}
           className={look("explore")}
         >
-          Explore<span className="hidden sm:inline"> the full map</span>
+          {t("tabExplore")}
+          <span className="hidden sm:inline">{t("tabExploreMore")}</span>
         </Link>
         <Link
           to="/plan"
@@ -87,7 +119,7 @@ export function SiteHeader({
           aria-current={current("plan")}
           className={look("plan")}
         >
-          Planning
+          {t("tabPlan")}
         </Link>
         <Link
           to="/resources"
@@ -95,40 +127,44 @@ export function SiteHeader({
           aria-current={current("resources")}
           className={look("resources")}
         >
-          Resources
+          {t("tabResources")}
         </Link>
       </nav>
 
-      {children && (
-        <p className="flex shrink-0 items-center gap-2 text-sm font-semibold">
-          <PriorityDiamond className="h-5 w-5" />
-          {children}
-        </p>
-      )}
+      <div className="flex shrink-0 items-center gap-4">
+        {children && (
+          <p className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+            <PriorityDiamond className="h-5 w-5" />
+            {children}
+          </p>
+        )}
+        <LanguagePicker />
+      </div>
     </header>
   );
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
+  const note = t("translationNote");
   return (
     <footer className="border-t bg-card px-4 py-4 text-xs text-muted-foreground sm:px-6">
       <p className="max-w-4xl">
-        <strong className="font-semibold text-foreground">Disclaimer.</strong> Fietswijs is a
-        learning aid, not an official source and not legal advice. The drawings are made from
-        volunteer-mapped street data and can be incomplete or out of date; the cars and the "You"
-        bike are examples, not live traffic. On the street, always follow the actual signs, lights
-        and road markings and the Dutch traffic rules, and ride at your own risk.
+        <strong className="font-semibold text-foreground">{t("disclaimerTitle")}</strong>{" "}
+        {t("disclaimer")}
       </p>
+      {note && <p className="mt-2 max-w-4xl">{note}</p>}
     </footer>
   );
 }
 
 /** Explains the red lines drawn over the main maps. */
 export function BikeSpaceKey() {
+  const { t } = useI18n();
   return (
     <p className="flex items-center gap-2 text-xs text-muted-foreground">
       <span className="h-1 w-6 shrink-0 rounded-full bg-(--scene-bikepath)" />
-      Red lines = cycle paths, bike lanes and bicycle streets
+      {t("bikeSpaceKey")}
     </p>
   );
 }

@@ -66,12 +66,15 @@ export const junctions = rawIndex as JunctionSummary[];
 
 /** A "See more" pop-up: six still pictures of real junctions, calmest layout first. */
 export type Gallery = {
+  /** "main" or a lesson id; its translated text is keyed by this */
+  id: string;
   title: string;
   description: string;
   items: { junction: JunctionSummary; level?: string }[];
 };
 
 function gallery(
+  id: string,
   title: string,
   description: string,
   ids: string[],
@@ -82,11 +85,12 @@ function gallery(
     const level = levels[i];
     return junction ? [level ? { junction, level } : { junction }] : [];
   });
-  return { title, description, items };
+  return { id, title, description, items };
 }
 
 /** "See more" on the learning tab itself. */
 export const mainGallery = gallery(
+  "main",
   "Six real junctions, from easy to hard",
   "Real places in Groningen, each a little busier than the one before. Pick a picture to open its drawing.",
   [
@@ -105,6 +109,7 @@ const pick = "Pick a picture to open its drawing.";
 /** "See more" inside each of the six steps, keyed by lesson id: real examples of that step's rule. */
 export const lessonGalleries: Record<string, Gallery> = {
   sharkteeth: gallery(
+    "sharkteeth",
     "Six junctions with shark teeth",
     `Real places in Groningen where the white triangles tell someone to wait, from one row of teeth to many. ${pick}`,
     [
@@ -117,6 +122,7 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   roundabout: gallery(
+    "roundabout",
     "Six roundabouts",
     `Real roundabouts in Groningen, from a plain ring to ones with bike paths and crossings all around. ${pick}`,
     [
@@ -129,6 +135,7 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   equal: gallery(
+    "equal",
     "Six junctions without teeth or lights",
     `Real places in Groningen with no shark teeth, stop lines or traffic lights in the map data. Signs aren't recorded, so check for them on the street. ${pick}`,
     [
@@ -141,6 +148,7 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   allgreen: gallery(
+    "allgreen",
     "Six traffic-light junctions",
     `Real junctions with lights in Groningen. The map data doesn't record which ones give all cyclists green at once — look for the sign on the street. ${pick}`,
     [
@@ -153,6 +161,7 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   fietsstraat: gallery(
+    "fietsstraat",
     "Six junctions on bicycle streets",
     `Real places in Groningen where a bicycle street meets other streets. ${pick}`,
     [
@@ -165,6 +174,7 @@ export const lessonGalleries: Record<string, Gallery> = {
     ],
   ),
   bikebox: gallery(
+    "bikebox",
     "Six traffic lights for bikes to wait at",
     `The first four have a bike box in the map data, drawn in red in front of the cars. The last two are lights with bike lanes where no box is recorded — check on the street. ${pick}`,
     [

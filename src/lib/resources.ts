@@ -1,5 +1,7 @@
 /** Outside material listed on the Resources tab. Fietswijs is not affiliated with any of it. */
 export type Resource = {
+  /** stable key for the translated text */
+  id: string;
   title: string;
   /** the original title, when the material is Dutch */
   dutch?: string;
@@ -17,6 +19,7 @@ export type Resource = {
 
 export const resources: Resource[] = [
   {
+    id: "fietsfriend",
     title: "FietsFriend: cycling with confidence",
     description:
       "IWCN’s FietsFriend initiative helps people learn to cycle, understand Dutch road rules and discover the city by bike. Visit their page for FietsFriend Festival information and how to ask about one-on-one biking lessons.",
@@ -26,6 +29,7 @@ export const resources: Resource[] = [
     url: "https://iwcn.nl/about-us/our-integration-programs/fietsfriend/",
   },
   {
+    id: "traffic-in-the-netherlands",
     title: "Traffic in the Netherlands: safe walking and cycling",
     dutch: "Verkeer in Nederland: veilig lopen en fietsen",
     description:

@@ -5,6 +5,7 @@ import { JunctionBody, type StepText } from "@/components/JunctionModal";
 import { backButton } from "@/components/MoreModal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { useI18n } from "@/hooks/use-i18n";
 import type { Lesson } from "@/lib/lessons";
 
 /** One of the six guided steps: its own rule text on the real drawing of its junction. */
@@ -31,27 +32,27 @@ export function LessonModal({
   onBack: () => void;
   onClose: () => void;
 }) {
-  const text = useMemo<StepText | undefined>(
-    () =>
-      lesson
-        ? {
-            eyebrow: `Step ${step} of ${total} · ${lesson.dutch}`,
-            title: lesson.title,
-            intro: lesson.intro,
-            order: lesson.order,
-            takeaway: lesson.takeaway,
-            spots: lesson.spots,
-          }
-        : undefined,
-    [lesson, step, total],
-  );
+  const { m, t } = useI18n();
+  const text = useMemo<StepText | undefined>(() => {
+    if (!lesson) return undefined;
+    // the translated text, falling back on the English of lessons.ts; `order` must match `spots`
+    const own = m.lessons[lesson.id];
+    return {
+      eyebrow: t("stepEyebrow", { step, total, dutch: lesson.dutch }),
+      title: own?.title ?? lesson.title,
+      intro: own?.intro ?? lesson.intro,
+      order: own?.order.length === lesson.order.length ? own.order : lesson.order,
+      takeaway: own?.takeaway ?? lesson.takeaway,
+      spots: lesson.spots,
+    };
+  }, [lesson, step, total, m, t]);
 
   return (
     <Dialog open={lesson !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-5xl translate-y-0 gap-0 overflow-y-auto border p-0 shadow-pop sm:rounded-xl">
         <div className="border-b px-4 py-2.5 sm:px-6">
           <button type="button" onClick={onBack} className={backButton}>
-            <ArrowLeft className="h-4 w-4" /> {backLabel ?? "Back to the steps"}
+            <ArrowLeft className="h-4 w-4" /> {backLabel ?? t("backToSteps")}
           </button>
         </div>
         {lesson && (
@@ -66,11 +67,11 @@ export function LessonModal({
                   onClick={onMore}
                   className="border-[1.5px] border-primary bg-card font-bold text-primary hover:bg-primary hover:text-primary-foreground"
                 >
-                  <Images className="h-4 w-4" /> See more: six real examples
+                  <Images className="h-4 w-4" /> {t("seeMoreExamples")}
                 </Button>
                 {onNext && (
                   <Button onClick={onNext} className="font-bold">
-                    {step < total ? `Next: step ${step + 1}` : "Finish the six steps"}
+                    {step < total ? t("nextStep", { step: step + 1 }) : t("finishSteps")}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 )}
