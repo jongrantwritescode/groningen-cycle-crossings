@@ -33,10 +33,16 @@ function spotOrNothing(value: unknown): string | undefined {
 
 export const Route = createFileRoute("/plan")({
   // where the ride starts and ends: each a junction id or "lat,lng"
-  validateSearch: (search: Record<string, unknown>): { from?: string; to?: string; entry?: "address" } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { from?: string; to?: string; entry?: "address" } => {
     const from = spotOrNothing(search["from"]);
     const to = spotOrNothing(search["to"]);
-    return { ...(from ? { from } : {}), ...(to ? { to } : {}), ...(search["entry"] === "address" ? { entry: "address" as const } : {}) };
+    return {
+      ...(from ? { from } : {}),
+      ...(to ? { to } : {}),
+      ...(search["entry"] === "address" ? { entry: "address" as const } : {}),
+    };
   },
   head: () => ({
     meta: [
@@ -113,7 +119,10 @@ function Plan() {
   const navigate = Route.useNavigate();
   const setEnds = useCallback(
     (nextFrom: string | undefined, nextTo: string | undefined) =>
-      void navigate({ to: "/plan", search: { ...ends(nextFrom, nextTo), ...(entry ? { entry } : {}) } }),
+      void navigate({
+        to: "/plan",
+        search: { ...ends(nextFrom, nextTo), ...(entry ? { entry } : {}) },
+      }),
     [navigate, entry],
   );
 
@@ -302,24 +311,65 @@ function Plan() {
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
               Choose where you start (A) and where you're going (B) — from the lists, or by clicking
-              the map, or search for an address: the first map click sets A, the next sets B. The route prefers cycle paths and
-              bicycle streets, and lists the bike rules you'll need along the way.
+              the map, or search for an address: the first map click sets A, the next sets B. The
+              route prefers cycle paths and bicycle streets, and lists the bike rules you'll need
+              along the way.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
             <nav aria-label="Route entry options" className="flex gap-2">
-              <Link to="/plan" search={ends(from, to)} aria-current={!entry ? "page" : undefined} className={cn(smallButton, !entry && "bg-primary text-primary-foreground")}>Choose junctions</Link>
-              <Link to="/plan" search={{ ...ends(from, to), entry: "address" }} aria-current={entry ? "page" : undefined} className={cn(smallButton, entry && "bg-primary text-primary-foreground")}>Enter addresses</Link>
+              <Link
+                to="/plan"
+                search={ends(from, to)}
+                aria-current={!entry ? "page" : undefined}
+                className={cn(smallButton, !entry && "bg-primary text-primary-foreground")}
+              >
+                Choose junctions
+              </Link>
+              <Link
+                to="/plan"
+                search={{ ...ends(from, to), entry: "address" }}
+                aria-current={entry ? "page" : undefined}
+                className={cn(smallButton, entry && "bg-primary text-primary-foreground")}
+              >
+                Enter addresses
+              </Link>
             </nav>
-            {entry === "address" ? <>
-              <AddressPicker label="From (A) address" value={from} currentName={nameOf(from)} onSelect={(spot) => setEnds(spot, to)} />
-              <AddressPicker label="To (B) address" value={to} currentName={nameOf(to)} onSelect={(spot) => setEnds(from, spot)} />
-              <p className="text-xs text-muted-foreground">Groningen addresses from <a href="https://www.pdok.nl/" target="_blank" rel="noreferrer" className="underline">PDOK / BAG</a>. Choose a result, then repeat for the other end. Routes join the nearest bike-accessible street.</p>
-            </> : <>
-              {picker("From (A)", from, (next) => setEnds(next, to))}
-              {picker("To (B)", to, (next) => setEnds(from, next))}
-            </>}
+            {entry === "address" ? (
+              <>
+                <AddressPicker
+                  label="From (A) address"
+                  value={from}
+                  currentName={nameOf(from)}
+                  onSelect={(spot) => setEnds(spot, to)}
+                />
+                <AddressPicker
+                  label="To (B) address"
+                  value={to}
+                  currentName={nameOf(to)}
+                  onSelect={(spot) => setEnds(from, spot)}
+                />
+                <p className="text-xs text-muted-foreground">
+                  Groningen addresses from{" "}
+                  <a
+                    href="https://www.pdok.nl/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
+                    PDOK / BAG
+                  </a>
+                  . Choose a result, then repeat for the other end. Routes join the nearest
+                  bike-accessible street.
+                </p>
+              </>
+            ) : (
+              <>
+                {picker("From (A)", from, (next) => setEnds(next, to))}
+                {picker("To (B)", to, (next) => setEnds(from, next))}
+              </>
+            )}
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -339,8 +389,10 @@ function Plan() {
               </button>
             </div>
             <BikeSpaceKey />
-            <div aria-label="Route junction dots" className="rounded-lg border-2 border-border bg-card p-3">
-              <p className="text-xs font-semibold">Dots = junctions along your route. Click one to see its drawing.</p>
+            <div aria-label="Route junction dots" className="rounded-lg border bg-card p-3">
+              <p className="text-xs font-semibold">
+                Dots = junctions along your route. Click one to see its drawing.
+              </p>
               <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-2 text-xs">
                 {(["signals", "roundabout", "priority", "plain"] as const).map((kind) => (
                   <li key={kind} className="flex items-center gap-1.5">
