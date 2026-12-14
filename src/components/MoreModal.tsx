@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { fetchJunction, type Gallery, type JunctionSummary } from "@/lib/junctions";
-import { kinds } from "@/lib/rules";
+import { useI18n } from "@/hooks/use-i18n";
 import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,7 @@ export const backButton =
 
 /** A still picture of a real junction: same drawing as the pop-up, without motion or letters. */
 function Thumb({ junction }: { junction: JunctionSummary }) {
+  const { t } = useI18n();
   const { data, isError } = useQuery({
     queryKey: ["junction", junction.id],
     queryFn: () => fetchJunction(junction.id),
@@ -29,7 +30,7 @@ function Thumb({ junction }: { junction: JunctionSummary }) {
   if (!model) {
     return (
       <div className="flex aspect-square items-center justify-center bg-muted p-3 text-center text-xs text-muted-foreground">
-        {isError ? "Picture couldn't be loaded" : "Drawing…"}
+        {isError ? t("pictureFailed") : t("drawingThumb")}
       </div>
     );
   }
@@ -49,19 +50,26 @@ export function MoreModal({
   onBack: () => void;
   onClose: () => void;
 }) {
+  const { m } = useI18n();
+  const kinds = m.kinds;
   const items = gallery?.items ?? [];
+  const text = gallery ? m.galleries[gallery.id] : undefined;
   return (
     <Dialog open={gallery !== null} onOpenChange={(next) => !next && onClose()}>
       <DialogContent className="top-[3dvh] max-h-[94dvh] max-w-4xl translate-y-0 gap-4 overflow-y-auto border p-5 shadow-pop sm:rounded-xl sm:p-6">
-        <button type="button" onClick={onBack} className={cn(backButton, "self-start justify-self-start")}>
+        <button
+          type="button"
+          onClick={onBack}
+          className={cn(backButton, "self-start justify-self-start")}
+        >
           <ArrowLeft className="h-4 w-4" /> {backLabel}
         </button>
         <DialogHeader>
           <DialogTitle className="font-display text-2xl leading-tight sm:text-3xl">
-            {gallery?.title}
+            {text?.title ?? gallery?.title}
           </DialogTitle>
           <DialogDescription className="text-sm">
-            {gallery?.description}
+            {text?.description ?? gallery?.description}
           </DialogDescription>
         </DialogHeader>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
@@ -79,15 +87,20 @@ export function MoreModal({
                       {items.map((_, bar) => (
                         <span
                           key={bar}
-                          className={cn("h-2.5 w-1.5 rounded-sm", bar <= i ? "bg-primary" : "bg-border")}
+                          className={cn(
+                            "h-2.5 w-1.5 rounded-sm",
+                            bar <= i ? "bg-primary" : "bg-border",
+                          )}
                         />
                       ))}
                     </span>
-                    {level ?? kinds[junction.kind].label}
+                    {level ? (text?.levels[i] ?? level) : kinds[junction.kind].label}
                   </span>
                   <span className="font-semibold leading-tight">{junction.name}</span>
                   {level && (
-                    <span className="text-xs text-muted-foreground">{kinds[junction.kind].label}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {kinds[junction.kind].label}
+                    </span>
                   )}
                 </span>
               </button>

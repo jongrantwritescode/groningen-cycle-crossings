@@ -16,20 +16,22 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { useVisitedProgress } from "@/hooks/use-visited-progress";
 import { useOverlayPreferences } from "@/hooks/use-overlay-preferences";
+import { useI18n } from "@/hooks/use-i18n";
+import { showDutch } from "@/lib/i18n";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
-import { kinds, parts, type PartId } from "@/lib/rules";
+import { parts, type PartId } from "@/lib/rules";
 import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
 
 const legend = [
-  { label: "You", swatch: "bg-(--scene-you) border border-foreground" },
-  { label: "Bikes", swatch: "bg-(--scene-flow-bike)" },
-  { label: "Cars", swatch: "bg-(--scene-flow-car)" },
-  { label: "Bike space", swatch: "bg-(--scene-bikepath)" },
-  { label: "Road", swatch: "bg-(--scene-asphalt)" },
-  { label: "Footpath", swatch: "bg-(--scene-pavement) border border-border" },
-];
+  { label: "legendYou", swatch: "bg-(--scene-you) border border-foreground" },
+  { label: "legendBikes", swatch: "bg-(--scene-flow-bike)" },
+  { label: "legendCars", swatch: "bg-(--scene-flow-car)" },
+  { label: "legendBikeSpace", swatch: "bg-(--scene-bikepath)" },
+  { label: "legendRoad", swatch: "bg-(--scene-asphalt)" },
+  { label: "legendFootpath", swatch: "bg-(--scene-pavement) border border-border" },
+] as const;
 
 /** What a guided step says about its junction, in place of the general text for that kind. */
 export type StepText = {
@@ -51,6 +53,7 @@ export function JunctionBody({
   step?: StepText | undefined;
   footer?: ReactNode;
 }) {
+  const { m, t, language } = useI18n();
   const [active, setActive] = useState<PartId | null>(null);
   const [annotation, setAnnotation] = useState<Annotation>("markings");
   const { preferences, change, saveFailed: overlaySaveFailed } = useOverlayPreferences();
@@ -70,19 +73,19 @@ export function JunctionBody({
     if (!data) return null;
     return buildScene(data, step?.spots);
   }, [data, step]);
-  const kind = kinds[junction.kind];
+  const kind = m.kinds[junction.kind];
 
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
         {overlaySaveFailed && (
           <p role="status" className="mb-3 text-xs text-muted-foreground">
-            This browser couldn't save your switch choices for other pop-ups or your next visit.
+            {t("switchesSaveFailed")}
           </p>
         )}
         {saveFailed && (
           <p role="status" className="mb-3 text-xs text-muted-foreground">
-            This browser couldn't save this explored junction for your next visit.
+            {t("visitSaveFailed")}
           </p>
         )}
         <DrawingOrStreetView
@@ -108,7 +111,7 @@ export function JunctionBody({
           controls={
             <div
               role="group"
-              aria-label="Overlay visibility"
+              aria-label={t("overlayVisibility")}
               className="mb-3 grid w-full grid-cols-2 gap-3 py-1"
             >
               <label
@@ -120,7 +123,7 @@ export function JunctionBody({
                   checked={showAnnotations}
                   onCheckedChange={(enabled) => change("annotations", enabled)}
                 />
-                Annotations
+                {t("annotations")}
               </label>
               <label
                 htmlFor={`${controlsId}-traffic`}
@@ -131,7 +134,7 @@ export function JunctionBody({
                   checked={showTraffic}
                   onCheckedChange={(enabled) => change("traffic", enabled)}
                 />
-                Traffic
+                {t("traffic")}
               </label>
             </div>
           }
@@ -148,16 +151,16 @@ export function JunctionBody({
             />
           ) : (
             <div className="flex aspect-square items-center justify-center bg-card p-6 text-center text-sm text-muted-foreground">
-              {isPending && "Drawing the junction…"}
+              {isPending && t("drawingLoading")}
               {isError && (
                 <span>
-                  This drawing couldn't be loaded.{" "}
+                  {t("drawingFailed")}{" "}
                   <button
                     type="button"
                     className="font-semibold text-primary underline"
                     onClick={() => refetch()}
                   >
-                    Try again
+                    {t("tryAgain")}
                   </button>
                 </span>
               )}
@@ -168,7 +171,7 @@ export function JunctionBody({
           {legend.map((item) => (
             <li key={item.label} className="flex items-center gap-1.5">
               <span className={cn("inline-block h-2.5 w-5 rounded-sm", item.swatch)} />
-              {item.label}
+              {t(item.label)}
             </li>
           ))}
         </ul>
@@ -176,7 +179,7 @@ export function JunctionBody({
         <div className="mt-4 flex gap-3 rounded-lg bg-callout px-4 py-3 text-callout-foreground">
           <PriorityDiamond className="mt-0.5 h-6 w-6" />
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest">Remember</p>
+            <p className="text-xs font-bold uppercase tracking-widest">{t("remember")}</p>
             <p className="text-sm font-medium">{step?.takeaway ?? kind.takeaway}</p>
           </div>
         </div>
@@ -208,29 +211,30 @@ export function JunctionBody({
             if (value === "markings" || value === "priority") setAnnotation(value);
           }}
         >
-          <TabsList aria-label="Annotations" className="grid h-auto w-full grid-cols-2 border p-1">
+          <TabsList
+            aria-label={t("annotations")}
+            className="grid h-auto w-full grid-cols-2 border p-1"
+          >
             <TabsTrigger
               value="markings"
               className="py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
             >
-              Markings
+              {t("markings")}
             </TabsTrigger>
             <TabsTrigger
               value="priority"
               className="py-2 data-[state=active]:bg-order data-[state=active]:text-order-foreground"
             >
-              Priority
+              {t("priority")}
             </TabsTrigger>
           </TabsList>
           <TabsContent value={annotation} className="mt-4 flex flex-col gap-4">
             {annotation === "markings" && model && (
               <>
-                <p className="text-sm font-medium text-primary">
-                  Roll over a lane, marking or letter in the drawing — or pick one below.
-                </p>
+                <p className="text-sm font-medium text-primary">{t("markingsHint")}</p>
                 <ol className="flex flex-col gap-2">
                   {model.badges.map((badge) => {
-                    const part = parts[badge.part];
+                    const part = { ...parts[badge.part], ...m.parts[badge.part] };
                     const isActive = active === badge.part;
                     return (
                       <li key={badge.part}>
@@ -255,7 +259,11 @@ export function JunctionBody({
                               <span className="block font-semibold leading-tight">
                                 {part.label}
                               </span>
-                              <span className="block text-xs italic opacity-75">{part.dutch}</span>
+                              {showDutch(language, part.label, part.dutch) && (
+                                <span className="block text-xs italic opacity-75" lang="nl">
+                                  {part.dutch}
+                                </span>
+                              )}
                             </span>
                           </span>
                           {isActive && (
@@ -278,14 +286,12 @@ export function JunctionBody({
                   id="who-goes-first"
                   className="bg-order px-4 py-2 font-display text-base font-extrabold text-order-foreground"
                 >
-                  Who goes first
+                  {t("whoGoesFirst")}
                 </h3>
                 <div className="px-4 py-3">
                   {model && model.order.length > 0 && (
                     <p className="text-xs text-muted-foreground">
-                      {step
-                        ? "The numbers in the drawing show where each one is."
-                        : "The numbers in the drawing show this at each row of shark teeth."}
+                      {step ? t("numbersStep") : t("numbersTeeth")}
                     </p>
                   )}
                   <ol className="mt-2 flex flex-col gap-1.5 text-sm">
@@ -305,16 +311,14 @@ export function JunctionBody({
         </Tabs>
       </div>
       <p className="border-t px-5 py-4 text-xs text-muted-foreground md:col-span-2 sm:px-6">
-        North is up. Moving dashes show the direction of traffic; the yellow bike is you, and the
-        cars are examples, not live traffic. Drawn from the real street layout; markings that aren't
-        recorded in the map data don't appear. ©{" "}
+        {t("drawingCredit")}{" "}
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noreferrer"
           className="underline"
         >
-          OpenStreetMap contributors
+          {t("osmContributors")}
         </a>
       </p>
     </div>

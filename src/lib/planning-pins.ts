@@ -1,13 +1,19 @@
 import type { JunctionOnRoute } from "./route-planner";
-import { kinds } from "./rules";
+import { messages, type Messages } from "./i18n";
 
-/** All passed junctions get a dot, including unmarked crossings, not just lights and give-way. */
-export function planningJunctionPins(passed: readonly JunctionOnRoute[]) {
+/**
+ * All passed junctions get a dot, including unmarked crossings, not just lights and give-way.
+ * `m` is the text of the page's language.
+ */
+export function planningJunctionPins(
+  passed: readonly JunctionOnRoute[],
+  m: Messages = messages.en,
+) {
   return passed.map(({ junction }) => ({
     id: junction.id,
     lat: junction.lat,
     lng: junction.lng,
-    title: `${kinds[junction.kind].label}${junction.f?.includes("box") ? " · bike box" : ""}: ${junction.name}`,
+    title: `${m.kinds[junction.kind].label}${junction.f?.includes("box") ? ` · ${m.ui.bikeBox}` : ""}: ${junction.name}`,
     tone: junction.kind,
     size: "small" as const,
   }));

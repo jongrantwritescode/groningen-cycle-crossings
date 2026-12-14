@@ -2,18 +2,20 @@ import { Camera, ExternalLink, Map as MapIcon, PencilRuler } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
+import { useI18n } from "@/hooks/use-i18n";
 import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 import { cn } from "@/lib/utils";
 
 type Status = "loading" | "ready" | "none" | "failed";
 
-const messages: Record<Exclude<Status, "ready">, string> = {
-  loading: "Loading street view…",
-  none: "Google has no street view photos of this spot.",
-  failed: "Street view couldn't load right now.",
-};
+const messages = {
+  loading: "streetLoading",
+  none: "streetNone",
+  failed: "streetFailed",
+} as const satisfies Record<Exclude<Status, "ready">, string>;
 
 function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }) {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("loading");
 
@@ -62,10 +64,14 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
 
   return (
     <div className="relative aspect-square bg-card">
-      <div ref={ref} className="absolute inset-0 isolate" aria-label={`Street view of ${name}`} />
+      <div
+        ref={ref}
+        className="absolute inset-0 isolate"
+        aria-label={t("streetViewOf", { name })}
+      />
       {status !== "ready" && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card p-6 text-center text-sm text-muted-foreground">
-          <p>{messages[status]}</p>
+          <p>{t(messages[status])}</p>
           {status !== "loading" && (
             <a
               href={`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`}
@@ -73,7 +79,7 @@ function Panorama({ lat, lng, name }: { lat: number; lng: number; name: string }
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-primary underline"
             >
-              Open this spot in Google Maps <ExternalLink className="h-3.5 w-3.5" />
+              {t("openInGoogleMaps")} <ExternalLink className="h-3.5 w-3.5" />
             </a>
           )}
         </div>
@@ -96,6 +102,7 @@ function TopDownMap({
   name: string;
   overlay?: ReactNode;
 }) {
+  const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
   // the element on the map that covers the drawing's square of ground; the overlay renders into it
   const [square, setSquare] = useState<HTMLDivElement | null>(null);
@@ -167,11 +174,11 @@ function TopDownMap({
 
   return (
     <div className="relative aspect-square bg-card">
-      <div ref={ref} className="absolute inset-0 isolate" aria-label={`Map of ${name}`} />
+      <div ref={ref} className="absolute inset-0 isolate" aria-label={t("mapOf", { name })} />
       {square && overlay ? createPortal(overlay, square) : null}
       {status !== "ready" && (
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-card p-6 text-center text-sm text-muted-foreground">
-          <p>{status === "loading" ? "Loading the map…" : "The map couldn't load right now."}</p>
+          <p>{status === "loading" ? t("smallMapLoading") : t("smallMapFailed")}</p>
           {status === "failed" && (
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
@@ -179,7 +186,7 @@ function TopDownMap({
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-primary underline"
             >
-              Open this spot in Google Maps <ExternalLink className="h-3.5 w-3.5" />
+              {t("openInGoogleMaps")} <ExternalLink className="h-3.5 w-3.5" />
             </a>
           )}
         </div>
@@ -189,11 +196,11 @@ function TopDownMap({
 }
 
 type View = "drawing" | "map" | "street";
-const views: { id: View; label: string; icon: typeof MapIcon }[] = [
-  { id: "drawing", label: "Drawing", icon: PencilRuler },
-  { id: "map", label: "Map", icon: MapIcon },
-  { id: "street", label: "Street view", icon: Camera },
-];
+const views = [
+  { id: "drawing", label: "viewDrawing", icon: PencilRuler },
+  { id: "map", label: "viewMap", icon: MapIcon },
+  { id: "street", label: "viewStreet", icon: Camera },
+] as const satisfies readonly { id: View; label: string; icon: typeof MapIcon }[];
 
 const choice =
   "inline-flex min-w-0 items-center justify-center gap-1.5 rounded-md px-2 py-2 text-sm font-semibold transition-colors";
@@ -218,6 +225,7 @@ export function DrawingOrStreetView({
   controls?: ReactNode;
   children: ReactNode;
 }) {
+  const { t } = useI18n();
   const [view, setView] = useState<View>("drawing");
   const [seen, setSeen] = useState<ReadonlySet<View>>(() => new Set());
   const show = (next: View) => {
@@ -228,7 +236,7 @@ export function DrawingOrStreetView({
     <>
       <div
         role="group"
-        aria-label="Drawing, map or street view"
+        aria-label={t("viewChoice")}
         className="mb-3 grid w-full grid-cols-3 gap-1 rounded-lg border bg-card p-1"
       >
         {views.map(({ id, label, icon: Icon }) => (
@@ -242,7 +250,7 @@ export function DrawingOrStreetView({
               view === id ? "bg-primary text-primary-foreground" : "hover:bg-muted",
             )}
           >
-            <Icon className="h-4 w-4" /> {label}
+            <Icon className="h-4 w-4" /> {t(label)}
           </button>
         ))}
       </div>

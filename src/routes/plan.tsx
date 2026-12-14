@@ -7,6 +7,7 @@ import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenM
 import { AddressPicker } from "@/components/AddressPicker";
 import { JunctionModal } from "@/components/JunctionModal";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { useI18n, type I18n } from "@/hooks/use-i18n";
 import { fetchBikeLayer, fetchNetwork, type BikeSpace, type LatLng } from "@/lib/bike-network";
 import {
   fetchMinorJunctions,
@@ -16,7 +17,8 @@ import {
 } from "@/lib/junctions";
 import { junctionsAlong, planRoute } from "@/lib/route-planner";
 import { planningJunctionPins } from "@/lib/planning-pins";
-import { kinds, parts } from "@/lib/rules";
+import { showDutch, type Messages } from "@/lib/i18n";
+import { parts } from "@/lib/rules";
 import { loadRoutes, storeRoutes, withRoute, type SavedRoute } from "@/lib/saved-routes";
 import { cn } from "@/lib/utils";
 
@@ -71,28 +73,32 @@ function position(value: string | undefined): LatLng | null {
     : null;
 }
 
-function nameOf(value: string | undefined): string {
+function nameOfIn(value: string | undefined, t: I18n["t"]): string {
   const junction = junctions.find((j) => j.id === value);
   if (junction) return junction.name;
   const spot = position(value);
   if (!spot) return "";
   const near = nearestJunction(junctions, spot[0], spot[1], 250);
-  return near ? `Near ${near.name}` : "A spot on the map";
+  return near ? t("nearJunction", { name: near.name }) : t("spotOnMap");
 }
 
-function distance(metres: number): string {
+function distanceIn(metres: number, num: I18n["num"]): string {
   return metres < 1000
-    ? `${Math.max(10, Math.round(metres / 10) * 10)} m`
-    : `${(metres / 1000).toFixed(1)} km`;
+    ? `${num(Math.max(10, Math.round(metres / 10) * 10))} m`
+    : `${num(metres / 1000, 1)} km`;
 }
 
 /** What each kind of stretch is called, and the rule that goes with it (from src/lib/rules.ts). */
-const spaces: Record<BikeSpace, { label: string; dutch: string; description: string }> = {
-  cyclepath: parts.cyclepath,
-  bikelane: parts.bikelane,
-  fietsstraat: parts.fietsstraat,
-  road: { ...parts.street, label: "Shared with cars" },
-};
+function spacesIn(
+  m: Messages,
+): Record<BikeSpace, { label: string; dutch: string; description: string }> {
+  return {
+    cyclepath: { ...parts.cyclepath, ...m.parts.cyclepath },
+    bikelane: { ...parts.bikelane, ...m.parts.bikelane },
+    fietsstraat: { ...parts.fietsstraat, ...m.parts.fietsstraat },
+    road: { ...parts.street, ...m.parts.street, label: m.ui.sharedWithCars },
+  };
+}
 const spaceOrder: BikeSpace[] = ["cyclepath", "bikelane", "fietsstraat", "road"];
 const kindDot: Record<JunctionKind, string> = {
   roundabout: "bg-(--kind-roundabout)",
@@ -100,11 +106,11 @@ const kindDot: Record<JunctionKind, string> = {
   priority: "bg-(--kind-priority)",
   plain: "bg-(--kind-plain)",
 };
-const chips: { kind: JunctionKind; label: string }[] = [
-  { kind: "signals", label: "traffic lights" },
-  { kind: "roundabout", label: "roundabout" },
-  { kind: "priority", label: "shark teeth" },
-];
+const chips = [
+  { kind: "signals", label: "chipSignals" },
+  { kind: "roundabout", label: "chipRoundabout" },
+  { kind: "priority", label: "chipPriority" },
+] as const satisfies readonly { kind: JunctionKind; label: keyof Messages["ui"] }[];
 /** stretches shorter than this are too small to list */
 const SHORT = 30;
 
@@ -115,6 +121,11 @@ const smallButton =
 const nothingVisited: ReadonlySet<string> = new Set();
 
 function Plan() {
+  const { m, t, num, language } = useI18n();
+  const kinds = m.kinds;
+  const spaces = useMemo(() => spacesIn(m), [m]);
+  const nameOf = (value: string | undefined) => nameOfIn(value, t);
+  const distance = (metres: number) => distanceIn(metres, num);
   const { from, to, entry } = Route.useSearch();
   const navigate = Route.useNavigate();
   const setEnds = useCallback(
@@ -176,7 +187,7 @@ function Plan() {
       setSaved(next);
       setNotice(done);
     } else {
-      setNotice("This browser wouldn't store the route. Check that storage isn't blocked.");
+      setNotice(t("storeFailed"));
     }
   };
   const save = () => {
@@ -190,7 +201,7 @@ function Plan() {
         metres: Math.round(route.metres),
         savedAt: Date.now(),
       }),
-      "Saved on this device.",
+      t("savedOnDevice"),
     );
   };
 
@@ -201,7 +212,7 @@ function Plan() {
         id: "a",
         lat: start[0],
         lng: start[1],
-        title: `Start: ${nameOf(from)}`,
+        title: t("startPin", { name: nameOfIn(from, t) }),
         tone: "step",
         size: "step",
         label: "A",
@@ -211,14 +222,14 @@ function Plan() {
         id: "b",
         lat: finish[0],
         lng: finish[1],
-        title: `End: ${nameOf(to)}`,
+        title: t("endPin", { name: nameOfIn(to, t) }),
         tone: "step",
         size: "step",
         label: "B",
       });
-    out.push(...planningJunctionPins(passed));
+    out.push(...planningJunctionPins(passed, m));
     return out;
-  }, [start, finish, from, to, passed]);
+  }, [start, finish, from, to, passed, m, t]);
 
   const lines = useMemo<MapLine[]>(() => {
     const out: MapLine[] = [];
@@ -288,7 +299,7 @@ function Plan() {
         onChange={(event) => set(event.target.value || undefined)}
         className={field}
       >
-        <option value="">Choose a junction…</option>
+        <option value="">{t("chooseJunction")}</option>
         {value && spotPattern.test(value) && <option value={value}>{nameOf(value)}</option>}
         {junctions.map((j) => (
           <option key={j.id} value={j.id}>
@@ -301,31 +312,26 @@ function Plan() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <SiteHeader active="plan">{`${saved.length} saved`}</SiteHeader>
+      <SiteHeader active="plan">{t("savedCounter", { count: saved.length })}</SiteHeader>
 
       <main className="grid flex-1 gap-5 p-4 sm:p-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         <section className="flex min-w-0 flex-col gap-5">
           <div>
             <h1 className="font-display text-3xl font-extrabold leading-[1.05] sm:text-4xl">
-              Plan a ride, see what you'll meet.
+              {t("planTitle")}
             </h1>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Choose where you start (A) and where you're going (B) — from the lists, or by clicking
-              the map, or search for an address: the first map click sets A, the next sets B. The
-              route prefers cycle paths and bicycle streets, and lists the bike rules you'll need
-              along the way.
-            </p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("planIntro")}</p>
           </div>
 
           <div className="flex flex-col gap-3">
-            <nav aria-label="Route entry options" className="flex gap-2">
+            <nav aria-label={t("entryOptions")} className="flex gap-2">
               <Link
                 to="/plan"
                 search={ends(from, to)}
                 aria-current={!entry ? "page" : undefined}
                 className={cn(smallButton, !entry && "bg-primary text-primary-foreground")}
               >
-                Choose junctions
+                {t("chooseJunctions")}
               </Link>
               <Link
                 to="/plan"
@@ -333,25 +339,27 @@ function Plan() {
                 aria-current={entry ? "page" : undefined}
                 className={cn(smallButton, entry && "bg-primary text-primary-foreground")}
               >
-                Enter addresses
+                {t("enterAddresses")}
               </Link>
             </nav>
             {entry === "address" ? (
               <>
                 <AddressPicker
-                  label="From (A) address"
+                  label={t("fromAddress")}
+                  end="start"
                   value={from}
                   currentName={nameOf(from)}
                   onSelect={(spot) => setEnds(spot, to)}
                 />
                 <AddressPicker
-                  label="To (B) address"
+                  label={t("toAddress")}
+                  end="destination"
                   value={to}
                   currentName={nameOf(to)}
                   onSelect={(spot) => setEnds(from, spot)}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Groningen addresses from{" "}
+                  {t("addressesFrom")}{" "}
                   <a
                     href="https://www.pdok.nl/"
                     target="_blank"
@@ -360,14 +368,13 @@ function Plan() {
                   >
                     PDOK / BAG
                   </a>
-                  . Choose a result, then repeat for the other end. Routes join the nearest
-                  bike-accessible street.
+                  {t("addressesHelp")}
                 </p>
               </>
             ) : (
               <>
-                {picker("From (A)", from, (next) => setEnds(next, to))}
-                {picker("To (B)", to, (next) => setEnds(from, next))}
+                {picker(t("from"), from, (next) => setEnds(next, to))}
+                {picker(t("to"), to, (next) => setEnds(from, next))}
               </>
             )}
             <div className="flex flex-wrap gap-2">
@@ -377,7 +384,7 @@ function Plan() {
                 disabled={!from && !to}
                 onClick={() => setEnds(to, from)}
               >
-                <ArrowLeftRight className="h-4 w-4" /> Swap
+                <ArrowLeftRight className="h-4 w-4" /> {t("swap")}
               </button>
               <button
                 type="button"
@@ -385,14 +392,12 @@ function Plan() {
                 disabled={!from && !to}
                 onClick={() => setEnds(undefined, undefined)}
               >
-                <X className="h-4 w-4" /> Clear
+                <X className="h-4 w-4" /> {t("clear")}
               </button>
             </div>
             <BikeSpaceKey />
-            <div aria-label="Route junction dots" className="rounded-lg border bg-card p-3">
-              <p className="text-xs font-semibold">
-                Dots = junctions along your route. Click one to see its drawing.
-              </p>
+            <div aria-label={t("routeDots")} className="rounded-lg border bg-card p-3">
+              <p className="text-xs font-semibold">{t("routeDotsText")}</p>
               <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-2 text-xs">
                 {(["signals", "roundabout", "priority", "plain"] as const).map((kind) => (
                   <li key={kind} className="flex items-center gap-1.5">
@@ -406,23 +411,22 @@ function Plan() {
 
           {network.isError && (
             <p role="alert" className="rounded-lg border border-destructive px-3 py-2 text-sm">
-              The street data for planning couldn't be loaded.{" "}
+              {t("networkFailed")}{" "}
               <button
                 type="button"
                 className="font-semibold underline"
                 onClick={() => void network.refetch()}
               >
-                Try again
+                {t("tryAgain")}
               </button>
             </p>
           )}
           {start && finish && network.isPending && (
-            <p className="text-sm text-muted-foreground">Working out your route…</p>
+            <p className="text-sm text-muted-foreground">{t("workingOut")}</p>
           )}
           {start && finish && network.data && !route && (
             <p role="alert" className="rounded-lg border bg-card px-3 py-2 text-sm">
-              We couldn't find a way to cycle between these two spots. Try a spot closer to a
-              street.
+              {t("noRoute")}
             </p>
           )}
 
@@ -430,11 +434,11 @@ function Plan() {
             <>
               <section aria-labelledby="route-summary" className="rounded-lg border bg-card p-4">
                 <h2 id="route-summary" className="font-display text-lg font-extrabold">
-                  Your route
+                  {t("yourRoute")}
                 </h2>
                 <p className="mt-1 text-sm" data-testid="route-summary">
-                  <span className="font-semibold">{distance(route.metres)}</span> · about{" "}
-                  {route.minutes} min at an easy pace · {ownShare}% on bike space
+                  <span className="font-semibold">{distance(route.metres)}</span> ·{" "}
+                  {t("routeSummary", { minutes: num(route.minutes), share: num(ownShare) })}
                 </p>
                 <div
                   className="mt-3 flex h-3 overflow-hidden rounded-full border border-foreground"
@@ -464,9 +468,11 @@ function Plan() {
                       />
                       <span className="truncate">
                         {spaces[row.space].label}{" "}
-                        <span className="text-xs italic text-muted-foreground">
-                          {spaces[row.space].dutch}
-                        </span>
+                        {showDutch(language, spaces[row.space].label, spaces[row.space].dutch) && (
+                          <span className="text-xs italic text-muted-foreground" lang="nl">
+                            {spaces[row.space].dutch}
+                          </span>
+                        )}
                       </span>
                       <span className="tabular-nums">{distance(row.metres)}</span>
                     </li>
@@ -481,22 +487,22 @@ function Plan() {
                         className="flex items-center gap-1.5 rounded-md border px-2.5 py-1"
                       >
                         <span className={cn("h-2.5 w-2.5 rounded-full", kindDot[chip.kind])} />
-                        {count(chip.kind)} × {chip.label}
+                        {count(chip.kind)} × {t(chip.label)}
                       </li>
                     ))}
                   {boxes > 0 && (
-                    <li className="rounded-md border px-2.5 py-1">{boxes} × with a bike box</li>
+                    <li className="rounded-md border px-2.5 py-1">
+                      {boxes} × {t("chipWithBox")}
+                    </li>
                   )}
                 </ul>
               </section>
 
               <section aria-labelledby="route-along">
                 <h2 id="route-along" className="font-display text-lg font-extrabold">
-                  Along your route
+                  {t("alongRoute")}
                 </h2>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  From A to B. Pick a junction to open its drawing.
-                </p>
+                <p className="mt-1 text-xs text-muted-foreground">{t("alongHint")}</p>
                 <ul className="mt-3 flex flex-col gap-2" data-testid="route-along">
                   {along.map((item) =>
                     item.junction ? (
@@ -515,7 +521,7 @@ function Plan() {
                           <span className="min-w-0">
                             <span className="block truncate font-semibold leading-tight">
                               {kinds[item.junction.kind].label}
-                              {item.junction.f?.includes("box") ? " · bike box" : ""}
+                              {item.junction.f?.includes("box") ? ` · ${t("bikeBox")}` : ""}
                             </span>
                             <span className="block truncate text-xs text-muted-foreground">
                               {item.junction.name}
@@ -553,15 +559,15 @@ function Plan() {
                   )}
                 </ul>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  {plainCount > 0 &&
-                    `You also pass ${plainCount} smaller ${plainCount === 1 ? "junction" : "junctions"} with no lights or shark teeth recorded: look for signs, and without any, traffic from the right goes first. `}
-                  Bits shorter than {SHORT} m are left out of the list.
+                  {plainCount === 1 && t("smallerOne")}
+                  {plainCount > 1 && t("smallerMany", { count: num(plainCount) })}
+                  {t("shortLeftOut", { length: `${num(SHORT)} m` })}
                 </p>
               </section>
 
               <section aria-labelledby="route-rules">
                 <h2 id="route-rules" className="font-display text-lg font-extrabold">
-                  What to know on this ride
+                  {t("knowOnRide")}
                 </h2>
                 <dl className="mt-2 flex flex-col gap-2 text-sm">
                   {perSpace.map((row) => (
@@ -581,7 +587,7 @@ function Plan() {
                 }}
               >
                 <label className="flex flex-col gap-1.5 text-sm font-semibold">
-                  Save this route
+                  {t("saveThisRoute")}
                   <input
                     value={name}
                     onChange={(event) => setName(event.target.value)}
@@ -594,10 +600,10 @@ function Plan() {
                   type="submit"
                   className={cn(smallButton, "self-start bg-primary text-primary-foreground")}
                 >
-                  <Save className="h-4 w-4" /> Save route
+                  <Save className="h-4 w-4" /> {t("saveRoute")}
                 </button>
                 <p className="text-xs" role="status">
-                  {notice ?? "Routes are kept in this browser only, for now."}
+                  {notice ?? t("browserOnly")}
                 </p>
               </form>
             </>
@@ -605,12 +611,10 @@ function Plan() {
 
           <section aria-labelledby="saved-routes">
             <h2 id="saved-routes" className="font-display text-lg font-extrabold">
-              Saved routes
+              {t("savedRoutes")}
             </h2>
             {saved.length === 0 ? (
-              <p className="mt-1 text-sm text-muted-foreground">
-                Nothing saved yet. Plan a route and save it to find it here next time.
-              </p>
+              <p className="mt-1 text-sm text-muted-foreground">{t("nothingSaved")}</p>
             ) : (
               <ul className="mt-2 flex flex-col gap-2">
                 {saved.map((row) => (
@@ -630,11 +634,11 @@ function Plan() {
                     </Link>
                     <button
                       type="button"
-                      aria-label={`Delete ${row.name}`}
+                      aria-label={t("deleteRoute", { name: row.name })}
                       onClick={() =>
                         keep(
                           saved.filter((r) => r.id !== row.id),
-                          "Route deleted.",
+                          t("routeDeleted"),
                         )
                       }
                       className="flex w-11 items-center justify-center rounded-lg border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-pop"
@@ -664,7 +668,7 @@ function Plan() {
 
       <JunctionModal
         junction={openJunction}
-        backLabel="Back to the route"
+        backLabel={t("backToRoute")}
         onBack={() => setOpenId(null)}
         onClose={() => setOpenId(null)}
       />
