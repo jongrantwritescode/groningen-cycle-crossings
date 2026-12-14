@@ -1,9 +1,10 @@
 import type * as Leaflet from "leaflet";
 import { useEffect, useRef, useState } from "react";
 
+import { useI18n } from "@/hooks/use-i18n";
 import {
+  addControls,
   baseMapLayer,
-  creditOverlays,
   followSize,
   loadLeaflet,
   metresPerPixel,
@@ -93,6 +94,7 @@ export function GroningenMap({
   /** a click beside the pins: where it landed and how far (in metres) a click may be off at this zoom */
   onMapClick?: ((lat: number, lng: number, reach: number) => void) | undefined;
 }) {
+  const { t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const leafletRef = useRef<LeafletModule | null>(null);
   const mapRef = useRef<Leaflet.Map | null>(null);
@@ -131,9 +133,7 @@ export function GroningenMap({
             preferCanvas: true,
             zoomControl: false,
           });
-          L.control.zoom({ position: "bottomright" }).addTo(map);
           baseMapLayer(L, "map").addTo(map);
-          creditOverlays(map);
           const pane = map.createPane(DOT_PANE);
           pane.style.zIndex = "450";
           // a few pixels of slack around each small dot, so it is easy to click
@@ -209,6 +209,20 @@ export function GroningenMap({
     return () => drawn.forEach((line) => line.remove());
   }, [lines, status]);
 
+  // zoom buttons and credits, again whenever the language changes
+  useEffect(() => {
+    const L = leafletRef.current;
+    const map = mapRef.current;
+    if (status !== "ready" || !L || !map) return;
+    return addControls(L, map, "map", {
+      zoomIn: t("zoomIn"),
+      zoomOut: t("zoomOut"),
+      map: t("viewMap"),
+      aerial: t("aerialPhoto"),
+      bikeData: t("bikeData"),
+    });
+  }, [t, status]);
+
   // the map itself lives as long as the component; declared last, so pins and lines go first
   useEffect(
     () => () => {
@@ -220,13 +234,11 @@ export function GroningenMap({
 
   return (
     <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-xl border bg-muted">
-      <div ref={containerRef} className="absolute inset-0 isolate" aria-label="Map of Groningen" />
+      <div ref={containerRef} className="absolute inset-0 isolate" aria-label={t("mapLabel")} />
       {status !== "ready" && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-muted p-6 text-center">
           <p className="max-w-xs text-sm text-muted-foreground">
-            {status === "loading"
-              ? "Loading the map of Groningen…"
-              : "The map couldn't load right now. You can still open everything from the list beside it."}
+            {status === "loading" ? t("mapLoading") : t("mapFailed")}
           </p>
         </div>
       )}

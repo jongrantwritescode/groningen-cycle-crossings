@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
@@ -48,7 +50,7 @@ use the editor.
 - Rule texts live in `src/lib/rules.ts`, keyed by part id and junction kind. Why: copy changes never touch drawing code.
 - Hover targets in a drawing are lettered (A, B, C). Numbers appear only for the six steps (their sequence) and for the order of priority (who goes first): in the lists and as blue `.scene-order` marks in the drawings (a step's `spots`; otherwise `order` in the scene model, placed only where shark teeth or stop lines say who waits), both coloured by the `--order` token rather than `--primary`. Why: the owner reads numbers as order of priority.
 - Drawing colours are `--scene-*` tokens in `src/styles.css`; only the map's dot and line colours in `GroningenMap` are literals, because Leaflet paints them on a canvas, which needs plain values. Step pins on the map are HTML and use `.sign-tile`.
-- The maps are Leaflet over PDOK's free BRT-Achtergrondkaart (pastel style) and PDOK aerial photos, with no key; `src/lib/base-map.ts` loads Leaflet in the browser only and holds the tile addresses and credits (Kadaster, Beeldmateriaal Nederland, OpenStreetMap). The junction picker beside the map must always work without the map. Why: the owner moved the maps off Google so each map load costs nothing.
+- The maps are Leaflet over PDOK's free BRT-Achtergrondkaart (pastel style) and PDOK aerial photos, with no key; `src/lib/base-map.ts` loads Leaflet in the browser only and holds the tile addresses; its `addControls` puts the zoom buttons and credits (Kadaster, Beeldmateriaal Nederland, OpenStreetMap) on a map in the visitor's language. The junction picker beside the map must always work without the map. Why: the owner moved the maps off Google so each map load costs nothing.
 - Keep the OpenStreetMap credit in the drawing pop-up (ODbL requires it).
 - The "See more" gallery (`src/components/MoreModal.tsx`) reuses `JunctionScene` with `still` for its pictures; its junctions and difficulty labels are `mainGallery` in `src/lib/junctions.ts`, labelled with words, not numbers. Why: numbers are reserved for priority and the six steps.
 - Every pop-up takes an `onBack` and shows the shared `backButton` at its top-left; the page decides where back leads. Why: the owner wants a back arrow in every pop-up.
@@ -69,3 +71,5 @@ use the editor.
 - `src/lib/planning-pins.ts` maps all passed junctions to clickable route dots, including plain crossings, and names recorded bike boxes. Why: map annotations must not omit junctions that lack traffic lights or give-way markings.
 - `src/lib/address-search.ts` searches PDOK/BAG Groningen addresses on explicit submit; `AddressPicker` ignores stale results and stores chosen coordinates through the existing endpoint URL. Why: address planning stays public without paid Google lookups or a new saved-route format.
 
+- The site speaks English, Dutch, German, Papiamentu, Simplified Chinese, Romanian, Italian, Turkish, Bulgarian, Spanish, Greek and French, all left to right (no right-to-left languages yet). All visible text goes through `useI18n()` (`src/hooks/use-i18n.tsx`): interface text in `src/lib/i18n/en.ts` (`ui`), and one file per language in `src/lib/i18n/<code>.ts` with the same shape. English rule, step, gallery and resource copy stays in `rules.ts`, `lessons.ts`, `junctions.ts` and `resources.ts`; `en.ts` reads it from there, and translations are keyed by part id, kind, lesson id, gallery id and resource id. `src/test/translations.test.ts` checks every language for the same keys, list lengths and `{slots}`. Dutch names (`dutch`) are never translated, and are hidden on the Dutch page when they repeat the label. Why: the owner wants the site in these languages, and a new or changed English text must be translated in every language file.
+- The language is chosen in the header (`LanguagePicker` in `SiteChrome.tsx`), kept in local storage by `src/lib/language-preference.ts`, and restored after hydration; the first visit follows the browser's languages. The server renders English. Why: same hydration-safe pattern as the other preferences.

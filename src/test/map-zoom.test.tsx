@@ -28,7 +28,11 @@ const fakeLeaflet = {
       getZoom: () => 13,
       invalidateSize: () => map,
       createPane: () => ({ style: {} }),
-      attributionControl: { setPrefix: () => {}, addAttribution: () => {} },
+      attributionControl: {
+        setPrefix: () => {},
+        addAttribution: () => {},
+        removeAttribution: () => {},
+      },
     };
     return map;
   },

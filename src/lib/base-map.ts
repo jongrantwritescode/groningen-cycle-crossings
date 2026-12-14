@@ -23,11 +23,11 @@ const bases = {
   /** BRT-Achtergrondkaart, the pastel style: soft enough for red bike lanes and coloured dots */
   map: {
     url: `${PDOK}/brt/achtergrondkaart/wmts/v2_0/pastel/EPSG:3857/{z}/{x}/{y}.png`,
-    attribution: `Map &copy; ${KADASTER} (PDOK)`,
+    source: `${KADASTER} (PDOK)`,
   },
   aerial: {
     url: `${PDOK}/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg`,
-    attribution: "Aerial photo &copy; Beeldmateriaal Nederland (PDOK)",
+    source: "Beeldmateriaal Nederland (PDOK)",
   },
 } as const;
 
@@ -37,21 +37,55 @@ export type BaseMap = keyof typeof bases;
 const PDOK_MAX_ZOOM = 19;
 export const MAX_ZOOM = 21;
 
+/** The base map's pictures; its credit comes from addControls, in the visitor's language. */
 export function baseMapLayer(L: LeafletModule, base: BaseMap): Leaflet.TileLayer {
   return L.tileLayer(bases[base].url, {
     minZoom: 6,
     maxNativeZoom: PDOK_MAX_ZOOM,
     maxZoom: MAX_ZOOM,
-    attribution: bases[base].attribution,
   });
 }
 
-/** Credit for what we draw on top: the junctions and bike lanes come from OpenStreetMap. */
-export function creditOverlays(map: Leaflet.Map) {
+/** The words a map shows, in the visitor's language. */
+export type MapWords = {
+  zoomIn: string;
+  zoomOut: string;
+  /** names the credit for each base map */
+  map: string;
+  aerial: string;
+  bikeData: string;
+};
+
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+/**
+ * Zoom buttons and credits in the visitor's language: for the base map shown, and for what we draw
+ * on top (the junctions and bike lanes come from OpenStreetMap). Returns a function that takes
+ * them off again, for a change of language or base map.
+ */
+export function addControls(
+  L: LeafletModule,
+  map: Leaflet.Map,
+  base: BaseMap,
+  words: MapWords,
+): () => void {
   map.attributionControl.setPrefix(
     '<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>',
   );
-  map.attributionControl.addAttribution(`Bike data &copy; ${OSM}`);
+  const zoom = L.control
+    .zoom({ position: "bottomright", zoomInTitle: words.zoomIn, zoomOutTitle: words.zoomOut })
+    .addTo(map);
+  const credits = [
+    `${escapeHtml(words[base])} &copy; ${bases[base].source}`,
+    `${escapeHtml(words.bikeData)} &copy; ${OSM}`,
+  ];
+  credits.forEach((credit) => map.attributionControl.addAttribution(credit));
+  return () => {
+    zoom.remove();
+    credits.forEach((credit) => map.attributionControl.removeAttribution(credit));
+  };
 }
 
 /** Ground metres covered by one screen pixel at this latitude and zoom (256-pixel tiles). */
