@@ -77,6 +77,34 @@ All of the street data comes from one OpenStreetMap download of Groningen. To re
 
 4. Run `npm test`. The gallery tests fail if a junction that a step or gallery names is no longer in the data.
 
+## Deploying
+
+The site goes online at fiets-wijs.nl only after you do the five steps below. You only need to do them once. After that, each time a change reaches the main branch (from Lovable, for example) and GitHub's checks pass, GitHub builds the site and puts it online at https://fiets-wijs.nl, on Cloudflare. The last of GitHub's checks, a step called `deploy` (in the `Check` workflow, `.github/workflows/check.yml`), does this once the others pass. It uploads the site to Cloudflare as a Worker named `fietswijs`. A Worker is a small program that Cloudflare runs on its own servers; this one serves the site. The Lovable site at https://groningen-cycle-crossings.lovable.app stays online as before.
+
+Until the setup is done, GitHub skips the `deploy` step, and the checks still pass. Take these steps in order:
+
+1. **Put the domain on Cloudflare.** Make a free Cloudflare account and add fiets-wijs.nl as a domain, on the Free plan. At the company where you bought the domain (the registrar), replace its nameservers (the servers that tell browsers where to find the domain) with the two that Cloudflare shows. Wait until Cloudflare says that the domain is active, which can take up to a day.
+2. **Delete the old records for fiets-wijs.nl and www.** DNS records are the entries that tell browsers which server to use for each name, such as `fiets-wijs.nl` or `www`. In Cloudflare, open fiets-wijs.nl, then DNS → Records. Delete each record whose Type is A, AAAA or CNAME and whose Name is `fiets-wijs.nl` or `www`. Cloudflare copied these records from your old nameservers, and it can't attach the Worker to a name that already has an A, AAAA or CNAME record.
+3. **Make an API token**, a password that lets GitHub put the site on your Cloudflare account. In Cloudflare, open My Profile → API Tokens and create a token from the "Edit Cloudflare Workers" template. Under "Zone Resources" (Cloudflare calls a domain a zone), choose fiets-wijs.nl. Copy the token when Cloudflare shows it. Cloudflare shows it only once, and you need it in step 4.
+4. **Give GitHub the token and your account ID.** In the repository on GitHub, open Settings → Secrets and variables → Actions. GitHub hides a secret once it's saved, but a variable stays readable, so the token goes in a secret and the account ID in a variable.
+   - On the Secrets tab, add a secret named `CLOUDFLARE_API_TOKEN` that holds the token.
+   - On the Variables tab, add a variable named `CLOUDFLARE_ACCOUNT_ID` that holds your account ID. It's the long code that follows `dash.cloudflare.com/` in the address bar when you're signed in to Cloudflare.
+5. **Deploy.** Run the `Check` workflow by hand (on GitHub, Actions → Check → Run workflow, then the green Run workflow button in the box that opens), or wait for the next change to reach the main branch, for example from Lovable. The first run connects fiets-wijs.nl and www.fiets-wijs.nl to the Worker, and Cloudflare sets up HTTPS for both. When the run shows a green tick, open https://fiets-wijs.nl to check that the site is there.
+
+If the run shows a red cross, open it and read the message under the `deploy` step. If that message is about permission for the domain, go back to My Profile → API Tokens in Cloudflare, edit the token, add one more permission, and choose Zone, DNS and Edit in its three lists. Then run the workflow again, as in step 5.
+
+The Worker uses Cloudflare's free plan for Workers, which is separate from the domain's Free plan in step 1. On it, Cloudflare serves up to 100,000 requests for pages a day. Each page that a visitor opens counts as one request at most, so the site can show at least 100,000 pages a day. That limit doesn't include requests for files, such as the scripts and the junction data. On a day that goes over it, visitors see a Cloudflare error page instead of the site until the count starts again at midnight UTC (1:00 in the Netherlands in winter, 2:00 in summer).
+
+### Street View on fiets-wijs.nl
+
+Street View on fiets-wijs.nl may need a Google Maps key of your own. Unless you add a key of your own, the site on fiets-wijs.nl uses the Google Maps key that Lovable supplies (`VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, see "Running it locally"), and that key may work only on Lovable's own web addresses. Without a key that works, the rest of the site still works, but Street View shows only an "Open in Google Maps" link. To check, open a junction on fiets-wijs.nl after step 5 and switch to Street view. If you see only that link, add a key of your own:
+
+1. In the Google Cloud console (console.cloud.google.com), make a project and add a billing account to it (your payment details). Then open APIs & Services → Library, find the Maps JavaScript API and click Enable. Google charges for Street View only after a set number of free views each month; Google's Maps pricing page gives the number.
+2. In APIs & Services → Credentials, create an API key. Under "Application restrictions", choose "Websites" and add `https://fiets-wijs.nl/*` and `https://www.fiets-wijs.nl/*`. Under "API restrictions", allow only the Maps JavaScript API.
+3. Add the key as a secret named `GOOGLE_MAPS_BROWSER_KEY`, in the same place as the Cloudflare token (step 4 under "Deploying"). Then deploy again, as in step 5 above. From then on, each time GitHub puts the site online, it uses your key instead of the key from Lovable.
+
+Every visitor's browser receives the key, as with any Maps key, so the two web addresses that you added under "Application restrictions" are what stop other sites from using it.
+
 ## Data and licences
 
 Street data © OpenStreetMap contributors, available under the Open Database Licence (ODbL). The drawing pop-up shows this credit, as the licence requires. The base map and aerial photos come from PDOK (© Kadaster and Beeldmateriaal Nederland), and address search also uses PDOK.
