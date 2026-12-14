@@ -299,7 +299,7 @@
   filter: drop-shadow(0 0 1.5px var(--scene-ink));
 }
 .scene-overlay .scene-streets {
-  opacity: 0.8;
+  opacity: 0.5;
 }
 /* White give-way triangles remain legible even on pale map roads. */
 .scene-overlay .scene-teeth {

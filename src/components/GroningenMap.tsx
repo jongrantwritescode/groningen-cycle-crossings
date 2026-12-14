@@ -6,7 +6,7 @@ import { loadMaps, onMapsRefused } from "@/lib/maps-loader";
 
 // The Maps API draws markers itself and needs plain colour values. These mirror the
 // --primary, --kind-* and --success tokens in src/styles.css.
-const PIN: Record<JunctionKind | "step" | "done" | "outline", string> = {
+const PIN: Record<JunctionKind | "step" | "done" | "outline" | "bike" | "road", string> = {
   step: "#1b4fb6",
   roundabout: "#2456c7",
   signals: "#d2472e",
@@ -14,10 +14,26 @@ const PIN: Record<JunctionKind | "step" | "done" | "outline", string> = {
   plain: "#6d7482",
   done: "#0c7d43",
   outline: "#ffffff",
+  // --scene-bikepath and --scene-ink
+  bike: "#cf5a3c",
+  road: "#141b33",
 };
 
 // step pins are small road signs: a rounded square, two units across, centred on the spot
 const SIGN = "M-0.72-1H0.72Q1-1 1-0.72V0.72Q1 1 0.72 1H-0.72Q-1 1-1 0.72V-0.72Q-1-1-0.72-1Z";
+
+/** Lines drawn under the pins: the citywide bike space, or a planned route. */
+export type MapLine = {
+  id: string;
+  /** bike = red bike space, road = shared with cars, outline = white edge under a route */
+  tone: "bike" | "road" | "outline";
+  weight: number;
+  opacity?: number;
+  paths: [lat: number, lng: number][][];
+};
+
+// the Martinitoren, for a map without pins
+const CENTRE = { lat: 53.2194, lng: 6.5683 };
 
 export type MapPin = {
   id: string;
@@ -47,14 +63,19 @@ function pinIcon(pin: MapPin, done: boolean): google.maps.Symbol {
 
 export function GroningenMap({
   pins,
+  lines,
   frame,
+  autoFit = true,
   visited,
   onSelect,
   onMapClick,
 }: {
   pins: MapPin[];
+  lines?: MapLine[] | undefined;
   /** the map zooms to fit its pins whenever this changes, and not when pins are only filtered */
   frame: string;
+  /** Disable automatic framing to preserve the visitor's zoom and position. */
+  autoFit?: boolean;
   visited: ReadonlySet<string>;
   onSelect: (id: string) => void;
   /** a click beside the pins: where it landed and how far (in metres) a click may be off at this zoom */
@@ -92,7 +113,7 @@ export function GroningenMap({
         const map =
           mapRef.current ??
           new google.maps.Map(el, {
-            center: bounds.getCenter(),
+            center: pins.length > 0 ? bounds.getCenter() : CENTRE,
             zoom: 13,
             clickableIcons: false,
             mapTypeControl: false,
@@ -111,7 +132,8 @@ export function GroningenMap({
             onMapClickRef.current?.(spot.lat(), spot.lng(), Math.max(40, 24 * metresPerPixel));
           });
         }
-        if (framedRef.current !== frameRef.current && pins.length > 0) {
+        if (!autoFit) framedRef.current = null;
+        if (autoFit && framedRef.current !== frameRef.current && pins.length > 1) {
           framedRef.current = frameRef.current;
           map.fitBounds(bounds, 50);
         }
@@ -140,7 +162,7 @@ export function GroningenMap({
       markers.forEach((m) => m.setMap(null));
       markers.clear();
     };
-  }, [pins]);
+  }, [pins, autoFit, frame]);
 
   useEffect(() => {
     if (status !== "ready") return;
@@ -148,6 +170,29 @@ export function GroningenMap({
       markersRef.current.get(pin.id)?.setIcon(pinIcon(pin, visited.has(pin.id)));
     }
   }, [visited, status, pins]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (status !== "ready" || !map || !lines) return;
+    // one layer per line, added in order: later lines lie on top of earlier ones
+    const layers = lines.map((line) => {
+      const layer = new google.maps.Data();
+      layer.add({
+        geometry: new google.maps.Data.MultiLineString(
+          line.paths.map((path) => path.map(([lat, lng]) => ({ lat, lng }))),
+        ),
+      });
+      layer.setStyle({
+        strokeColor: PIN[line.tone],
+        strokeWeight: line.weight,
+        strokeOpacity: line.opacity ?? 1,
+        clickable: false,
+      });
+      layer.setMap(map);
+      return layer;
+    });
+    return () => layers.forEach((layer) => layer.setMap(null));
+  }, [lines, status]);
 
   return (
     <div className="relative h-full min-h-[420px] w-full overflow-hidden rounded-xl border bg-muted">
