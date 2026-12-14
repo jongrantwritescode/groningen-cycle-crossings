@@ -393,7 +393,7 @@ export const de: Messages = {
       intro:
         "Eine Groninger Spezialität: Alle Fahrradampeln werden gleichzeitig grün, während alle Autos warten. Für ein paar Sekunden gehört die Kreuzung dir.",
       order: [
-        "Alle Radfahrenden, aus allen Richtungen gleichzeitig. Treffen zwei aufeinander, fährt zuerst, wer von rechts kommt.",
+        "Alle Radfahrenden, aus allen Richtungen gleichzeitig. Niemand auf dem Rad hat Vorfahrt vor den anderen. Schaut euch also an und lasst einander Platz.",
         "Autos: Sie bleiben hinter ihren Haltlinien, bis die Fahrradphase vorbei ist.",
       ],
       takeaway:

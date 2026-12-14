@@ -390,7 +390,7 @@ export const tr: Messages = {
       intro:
         "Groningen’e özgü bir uygulama: tüm arabalar beklerken bütün bisiklet ışıkları aynı anda yeşile döner. Kavşak birkaç saniyeliğine sizindir.",
       order: [
-        "Her yönden aynı anda tüm bisikletliler. İki bisikletli karşılaştığında önce sağdan gelen geçer.",
+        "Her yönden aynı anda tüm bisikletliler. Hiçbir bisikletli diğerinden önce geçmez; bu yüzden birbirinize bakın ve birbirinize yer açın.",
         "Arabalar: bisiklet aşaması bitene kadar dur çizgilerinin gerisinde kalırlar.",
       ],
       takeaway:

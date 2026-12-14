@@ -392,7 +392,7 @@ export const es: Messages = {
       intro:
         "Una especialidad de Groningen: todos los semáforos para bicis se ponen en verde a la vez mientras todos los coches esperan. Durante unos segundos, el cruce es tuyo.",
       order: [
-        "Todos los ciclistas, desde todas las direcciones a la vez. Cuando se encuentran dos ciclistas, pasa primero el que viene por la derecha.",
+        "Todos los ciclistas, desde todas las direcciones a la vez. Ningún ciclista pasa antes que otro, así que miraos y dejaos sitio.",
         "Los coches: se quedan detrás de sus líneas de detención hasta que termina la fase de las bicis.",
       ],
       takeaway:

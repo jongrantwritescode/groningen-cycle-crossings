@@ -389,7 +389,7 @@ export const nl: Messages = {
       intro:
         "Een Groningse specialiteit: alle fietslichten springen tegelijk op groen terwijl alle auto’s wachten. Een paar seconden lang is het kruispunt van jou.",
       order: [
-        "Alle fietsers, uit alle richtingen tegelijk. Als twee fietsers elkaar tegenkomen, gaat wie van rechts komt eerst.",
+        "Alle fietsers, uit alle richtingen tegelijk. Geen fietser gaat voor een ander. Kijk dus naar elkaar en geef elkaar ruimte.",
         "Auto’s: die blijven achter hun stopstreep tot de fietsfase voorbij is.",
       ],
       takeaway:

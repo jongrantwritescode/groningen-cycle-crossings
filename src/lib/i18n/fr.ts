@@ -394,7 +394,7 @@ export const fr: Messages = {
       intro:
         "Une spécialité de Groningen : tous les feux vélo passent au vert en même temps pendant que toutes les voitures attendent. Le carrefour est à vous pendant quelques secondes.",
       order: [
-        "Tous les cyclistes, venant de toutes les directions à la fois. Quand deux cyclistes se croisent, celui qui vient de droite passe en premier.",
+        "Tous les cyclistes, venant de toutes les directions à la fois. Aucun cycliste ne passe avant un autre. Regardez-vous donc et laissez-vous de la place.",
         "Les voitures : elles restent derrière leur ligne d’arrêt jusqu’à la fin de la phase vélo.",
       ],
       takeaway:

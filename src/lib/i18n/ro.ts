@@ -391,7 +391,7 @@ export const ro: Messages = {
       intro:
         "O specialitate a orașului Groningen: toate semafoarele pentru biciclete se fac verzi deodată, în timp ce toate mașinile așteaptă. Pentru câteva secunde, intersecția este a ta.",
       order: [
-        "Toți bicicliștii, din toate direcțiile deodată. Când se întâlnesc doi bicicliști, trece primul cel care vine din dreapta.",
+        "Toți bicicliștii, din toate direcțiile deodată. Niciun biciclist nu trece înaintea altuia, așa că uitați-vă unii la alții și faceți-vă loc unii altora.",
         "Mașinile: rămân în spatele liniilor de oprire până se termină faza pentru biciclete.",
       ],
       takeaway:

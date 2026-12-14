@@ -392,7 +392,7 @@ export const pap: Messages = {
       intro:
         "Un spesialidat di Groningen: tur lus di baiskel ta bira bèrdè na mes momento, miéntras tur outo ta warda. Pa algun sekònde e krusada ta di bo.",
       order: [
-        "Tur siklista, for di tur direkshon na mes momento. Ora dos siklista topa, esun ku ta bini for di banda drechi ta pasa promé.",
+        "Tur siklista, for di tur direkshon na mes momento. Ningun siklista no ta bai promé ku otro, pues wak otro i duna otro lugá.",
         "Outonan: nan ta keda tras di nan liña di stop te ora e fase di baiskel kaba.",
       ],
       takeaway:
