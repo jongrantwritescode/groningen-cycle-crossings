@@ -1,11 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { Languages } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useId } from "react";
 
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { useI18n } from "@/hooks/use-i18n";
 import { isLanguage, languages } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+
+import type { ReactNode } from "react";
+import type { SiteTab } from "./types/SiteTab";
+
+export type { SiteTab } from "./types/SiteTab";
 
 const tab =
   "shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4";
@@ -55,9 +60,6 @@ function LanguagePicker() {
     </div>
   );
 }
-
-export type SiteTab = "learn" | "explore" | "plan" | "resources";
-
 /** The site's name, its four tabs and, on the right, whatever the page counts (`children`). */
 export function SiteHeader({
   active,

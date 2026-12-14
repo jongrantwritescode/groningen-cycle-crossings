@@ -1,11 +1,13 @@
 import { ArrowLeft, ArrowRight, Images } from "lucide-react";
 import { useMemo } from "react";
 
-import { JunctionBody, type StepText } from "@/components/JunctionModal";
+import { JunctionBody } from "@/components/JunctionModal";
 import { backButton } from "@/components/MoreModal";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/use-i18n";
+
+import type { StepText } from "@/components/JunctionModal";
 import type { Lesson } from "@/lib/lessons";
 
 /** One of the six guided steps: its own rule text on the real drawing of its junction. */

@@ -1,6 +1,9 @@
+import type { OverlayPreferences } from "./types/OverlayPreferences";
+
+export type { OverlayPreferences } from "./types/OverlayPreferences";
+
 export const OVERLAY_KEY = "fietswijs.overlays.v1";
 export const OVERLAY_EVENT = "fietswijs-overlays-changed";
-export type OverlayPreferences = { annotations: boolean; traffic: boolean };
 export const defaultOverlays: OverlayPreferences = { annotations: true, traffic: true };
 
 export function parseOverlays(raw: string | null): OverlayPreferences {

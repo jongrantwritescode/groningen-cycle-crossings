@@ -1,26 +1,8 @@
-import type { JunctionSummary } from "./junctions";
+import type { Lesson } from "./types/Lesson";
 
-/**
- * One of the six guided steps: a rule taught on a real Groningen junction. The drawing is generated
- * from that junction's street data, so it matches the map and street view of the same spot.
- */
-export type Lesson = {
-  id: string;
-  /** The real junction this step is drawn from (a row of the generated junction data). */
-  junction: JunctionSummary;
-  title: string;
-  dutch: string;
-  intro: string;
-  /** Who goes first, strictly in order of priority. */
-  order: string[];
-  /**
-   * Where each entry of `order` sits in the drawing, in metres from the junction centre
-   * (x east, y south); entry 0 holds the spots for whoever goes first.
-   */
-  spots: [number, number][][];
-  takeaway: string;
-};
+export type { Lesson } from "./types/Lesson";
 
+/** lessons - The six guided steps, each a rule taught on one real Groningen junction. */
 export const lessons: Lesson[] = [
   {
     id: "sharkteeth",
@@ -39,6 +21,7 @@ export const lessons: Lesson[] = [
       "Cars and cyclists already on the main road.",
       "Anyone coming out of the side street: they wait behind the shark teeth until it is clear.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [
       [
         [10, 15],
@@ -46,6 +29,7 @@ export const lessons: Lesson[] = [
       ],
       [[18, -16]],
     ],
+    /* eslint-enable no-magic-numbers */
     takeaway: "Teeth pointing at you = you wait for everyone on the road you are joining.",
   },
   {
@@ -66,7 +50,9 @@ export const lessons: Lesson[] = [
       "Cars already on the roundabout; they wait for the ring when they leave.",
       "Cars waiting to enter.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [[[-17, 15]], [[10, -9]], [[4, 33]]],
+    /* eslint-enable no-magic-numbers */
     takeaway: "Ride anticlockwise, check the teeth, and stick your arm out when you leave.",
   },
   {
@@ -87,7 +73,9 @@ export const lessons: Lesson[] = [
       "You, riding in from the south.",
       "Traffic coming from your left, on the west arm — it waits for you.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [[[13, 0]], [[1, 13]], [[-13, 1]]],
+    /* eslint-enable no-magic-numbers */
     takeaway: "No signs or teeth? Whoever comes from your right goes first — bike or car.",
   },
   {
@@ -107,6 +95,7 @@ export const lessons: Lesson[] = [
       "All cyclists, from every direction at once. When two cyclists meet, the one coming from the right goes first.",
       "Cars: they stay behind their stop lines until the bike phase is over.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [
       [
         [-13, 2],
@@ -117,6 +106,7 @@ export const lessons: Lesson[] = [
         [31, -11],
       ],
     ],
+    /* eslint-enable no-magic-numbers */
     takeaway: "All bikes go together — cross any way you like, but watch each other.",
   },
   {
@@ -137,6 +127,7 @@ export const lessons: Lesson[] = [
       "A car on the bicycle street — a guest, it follows at your pace.",
       "Traffic on the crossing street: the shark teeth tell it to wait.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [
       [
         [4, 14],
@@ -148,6 +139,7 @@ export const lessons: Lesson[] = [
         [-14, 5],
       ],
     ],
+    /* eslint-enable no-magic-numbers */
     takeaway: "On a bicycle street you set the pace; cars follow.",
   },
   {
@@ -168,7 +160,9 @@ export const lessons: Lesson[] = [
       "When your light turns green: cyclists waiting in the red box set off first.",
       "Cars and lorries behind the box follow.",
     ],
+    /* eslint-disable no-magic-numbers -- each pair places a priority number, in metres from the junction centre; a name per number would say nothing */
     spots: [[[-26, 6]], [[10, 12]], [[6, 26]]],
+    /* eslint-enable no-magic-numbers */
     takeaway: "Wait in the box where drivers can see you, never beside a lorry.",
   },
 ];

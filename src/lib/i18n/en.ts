@@ -3,12 +3,14 @@ import { lessons } from "@/lib/lessons";
 import { resources } from "@/lib/resources";
 import { kinds, partOrder, parts } from "@/lib/rules";
 
+export type { Messages } from "./types/Messages";
+
 /**
  * The English text of the site. Rule, step, gallery and resource copy comes from the files that
  * own it (rules.ts, lessons.ts, junctions.ts, resources.ts); only the interface text lives here.
  * Every other language file has exactly this shape: `{name}` marks a value filled in at run time.
  */
-const ui = {
+export const ui = {
   // header, footer and site-wide bits
   siteTagline: "Bike-wise in Groningen",
   homeLabel: "Fietswijs home",
@@ -214,11 +216,31 @@ const ui = {
   noticeTranslation: "",
 };
 
+/** One entry of a record, typed as a pair so that Object.fromEntries keeps the value's type. */
+function entry<V>(key: string, value: V): [string, V] {
+  return [key, value];
+}
+
+function hasEveryKey<K extends string, V>(
+  record: Record<string, V>,
+  keys: readonly K[],
+): record is Record<K, V> {
+  return keys.every((key) => key in record);
+}
+
+/** A record with one value for each of `keys`, typed by those keys. */
+function recordOver<K extends string, V>(keys: readonly K[], value: (key: K) => V): Record<K, V> {
+  const record = Object.fromEntries(keys.map((key) => entry(key, value(key))));
+  if (!hasEveryKey(record, keys)) throw new Error("A record built from its keys lost one of them");
+  return record;
+}
+
 export const en = {
   ui,
-  parts: Object.fromEntries(
-    partOrder.map((id) => [id, { label: parts[id].label, description: parts[id].description }]),
-  ) as Record<(typeof partOrder)[number], { label: string; description: string }>,
+  parts: recordOver(partOrder, (id) => ({
+    label: parts[id].label,
+    description: parts[id].description,
+  })),
   kinds: {
     roundabout: { ...kinds.roundabout },
     signals: { ...kinds.signals },
@@ -226,30 +248,27 @@ export const en = {
     plain: { ...kinds.plain },
   },
   lessons: Object.fromEntries(
-    lessons.map((l) => [
-      l.id,
-      { title: l.title, intro: l.intro, order: l.order, takeaway: l.takeaway },
-    ]),
-  ) as Record<string, { title: string; intro: string; order: string[]; takeaway: string }>,
+    lessons.map((l) =>
+      entry(l.id, { title: l.title, intro: l.intro, order: l.order, takeaway: l.takeaway }),
+    ),
+  ),
   galleries: Object.fromEntries(
-    [mainGallery, ...Object.values(lessonGalleries)].map((g) => [
-      g.id,
-      { title: g.title, description: g.description, levels: g.items.flatMap((i) => i.level ?? []) },
-    ]),
-  ) as Record<string, { title: string; description: string; levels: string[] }>,
+    [mainGallery, ...Object.values(lessonGalleries)].map((g) =>
+      entry(g.id, {
+        title: g.title,
+        description: g.description,
+        levels: g.items.flatMap((i) => i.level ?? []),
+      }),
+    ),
+  ),
   resources: Object.fromEntries(
-    resources.map((r) => [
-      r.id,
-      { title: r.title, description: r.description, format: r.format, action: r.action },
-    ]),
-  ) as Record<string, { title: string; description: string; format: string; action: string }>,
-};
-
-export type Messages = {
-  ui: Record<keyof typeof ui, string>;
-  parts: typeof en.parts;
-  kinds: typeof en.kinds;
-  lessons: typeof en.lessons;
-  galleries: typeof en.galleries;
-  resources: typeof en.resources;
+    resources.map((r) =>
+      entry(r.id, {
+        title: r.title,
+        description: r.description,
+        format: r.format,
+        action: r.action,
+      }),
+    ),
+  ),
 };

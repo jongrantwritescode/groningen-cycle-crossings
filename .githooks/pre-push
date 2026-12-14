@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs the same checks as CI before a push. Installed by `npm install` (the `prepare` script).
+set -e
+npm run typecheck
+npm run lint
+npm run lint:changed
+npm run test

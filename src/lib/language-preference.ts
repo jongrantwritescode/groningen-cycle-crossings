@@ -1,4 +1,6 @@
-import { isLanguage, languages, type Language } from "@/lib/i18n";
+import { isLanguage, languages } from "@/lib/i18n";
+
+import type { Language } from "@/lib/i18n";
 
 export const LANGUAGE_KEY = "fietswijs.language.v1";
 export const LANGUAGE_EVENT = "fietswijs-language-changed";

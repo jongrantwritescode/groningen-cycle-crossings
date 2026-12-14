@@ -1,16 +1,57 @@
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/hooks/use-i18n";
+import { ACTOR_KIND, MARK_TYPE } from "@/lib/kinds";
+import { SIZE } from "@/lib/scene-model";
+
+import { ANNOTATION } from "./annotation";
+
 import type { PartId } from "@/lib/rules";
-import { SIZE, type Actor, type CrossMark, type SceneModel } from "@/lib/scene-model";
+import type {
+  Actor,
+  Badge,
+  CrossMark,
+  FlowLine,
+  Label,
+  OrderMark,
+  SceneModel,
+} from "@/lib/scene-model";
+import type { Annotation } from "./types/Annotation";
+import type { HotPart } from "./types/HotPart";
+
+export type { Annotation } from "./types/Annotation";
+
+/** JunctionScene - Renders a scene model as an SVG drawing: streets, traffic, markings, road users, labels and annotations. */
+
+// Sizes of painted markings: `_M` in metres (times the scene's pixels per metre), `_PX` in pixels.
+const ZEBRA_BAR_LENGTH_M = 3;
+const ZEBRA_BAR_WIDTH_M = 0.55;
+const BIKE_BOX_DEPTH_M = 4.5;
+const BIKE_BOX_MIN_DEPTH_PX = 20;
+const BIKE_BOX_LINE_M = 0.35;
+const BIKE_BOX_MIN_LINE_PX = 2;
+/** how far each wheel of the painted bicycle sits from the middle of the bike box */
+const BICYCLE_WHEEL_OFFSET_PX = 4;
+const STOP_LINE_WIDTH_M = 0.6;
+const STOP_LINE_MIN_WIDTH_PX = 3.5;
+const TEETH_COUNT = 3;
+const TOOTH_BASE_M = 1.1;
+const TOOTH_MIN_BASE_PX = 8;
+/** the row's length in tooth bases that three teeth take: 3 × TOOTH_STEP − TOOTH_GAP */
+const TEETH_ROW_IN_BASES = 3.6;
+const TOOTH_LENGTH_M = 1.6;
+const TOOTH_MIN_LENGTH_PX = 11;
+/** distance from the start of one tooth to the next, in tooth bases */
+const TOOTH_STEP = 1.3;
+/** the gap after a tooth, in tooth bases */
+const TOOTH_GAP = 0.3;
+/** how far below the yellow bike its "you" label sits, in the bike's own units */
+const YOU_LABEL_OFFSET = 30;
 
 /** bike space is the one surface that also shows on the map view, where the streets are the map's */
 const bikeSpace: ReadonlySet<PartId> = new Set(["bikelane", "cyclepath", "fietsstraat"]);
-
-export type Annotation = "markings" | "priority";
-
 function ActorShape({ actor }: { actor: Actor }) {
   const transform = `translate(${actor.x.toFixed(1)} ${actor.y.toFixed(1)}) rotate(${actor.rot.toFixed(0)}) scale(${actor.size.toFixed(2)})`;
-  if (actor.kind === "car") {
+  if (actor.kind === ACTOR_KIND.car) {
     return (
       <g transform={transform}>
         <rect
@@ -47,23 +88,23 @@ function ActorShape({ actor }: { actor: Actor }) {
 
 function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
   const transform = `translate(${mark.x.toFixed(1)} ${mark.y.toFixed(1)}) rotate(${mark.angle})`;
-  if (mark.type === "zebra") {
+  if (mark.type === MARK_TYPE.zebra) {
     return (
       <line
         transform={transform}
         y1={mark.from}
         y2={mark.to}
         stroke="var(--scene-marking)"
-        strokeWidth={3 * scale}
-        strokeDasharray={`${0.55 * scale} ${0.55 * scale}`}
+        strokeWidth={ZEBRA_BAR_LENGTH_M * scale}
+        strokeDasharray={`${ZEBRA_BAR_WIDTH_M * scale} ${ZEBRA_BAR_WIDTH_M * scale}`}
       />
     );
   }
-  if (mark.type === "box") {
+  if (mark.type === MARK_TYPE.box) {
     // a bike box: red waiting area running forward from the cars' stop line to the bikes' own
-    const depth = Math.max(4.5 * scale, 20);
+    const depth = Math.max(BIKE_BOX_DEPTH_M * scale, BIKE_BOX_MIN_DEPTH_PX);
     const mid = (mark.from + mark.to) / 2;
-    const line = Math.max(0.35 * scale, 2);
+    const line = Math.max(BIKE_BOX_LINE_M * scale, BIKE_BOX_MIN_LINE_PX);
     return (
       <g transform={transform}>
         <rect
@@ -80,31 +121,39 @@ function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
         </g>
         {/* the white bicycle painted in the box */}
         <g fill="none" stroke="var(--scene-marking)" strokeWidth={1.4}>
-          <circle cx={depth / 2 - 4} cy={mid} r={2.6} />
-          <circle cx={depth / 2 + 4} cy={mid} r={2.6} />
-          <line x1={depth / 2 - 4} x2={depth / 2 + 4} y1={mid} y2={mid} />
+          <circle cx={depth / 2 - BICYCLE_WHEEL_OFFSET_PX} cy={mid} r={2.6} />
+          <circle cx={depth / 2 + BICYCLE_WHEEL_OFFSET_PX} cy={mid} r={2.6} />
+          <line
+            x1={depth / 2 - BICYCLE_WHEEL_OFFSET_PX}
+            x2={depth / 2 + BICYCLE_WHEEL_OFFSET_PX}
+            y1={mid}
+            y2={mid}
+          />
         </g>
       </g>
     );
   }
-  if (mark.type === "stop") {
+  if (mark.type === MARK_TYPE.stop) {
     return (
       <line
         transform={transform}
         y1={mark.from}
         y2={mark.to}
         stroke="var(--scene-marking)"
-        strokeWidth={Math.max(0.6 * scale, 3.5)}
+        strokeWidth={Math.max(STOP_LINE_WIDTH_M * scale, STOP_LINE_MIN_WIDTH_PX)}
       />
     );
   }
   // shark teeth: points face the traffic that has to give way
   // Fit three teeth even across narrow bike lanes, without extending the mapped row.
-  const count = 3;
-  const base = Math.min(Math.max(1.1 * scale, 8), (mark.to - mark.from) / 3.6);
-  const long = Math.max(1.6 * scale, 11);
-  const step = base * 1.3;
-  const start = mark.from + (mark.to - mark.from - (count * step - base * 0.3)) / 2;
+  const count = TEETH_COUNT;
+  const base = Math.min(
+    Math.max(TOOTH_BASE_M * scale, TOOTH_MIN_BASE_PX),
+    (mark.to - mark.from) / TEETH_ROW_IN_BASES,
+  );
+  const long = Math.max(TOOTH_LENGTH_M * scale, TOOTH_MIN_LENGTH_PX);
+  const step = base * TOOTH_STEP;
+  const start = mark.from + (mark.to - mark.from - (count * step - base * TOOTH_GAP)) / 2;
   return (
     <g
       className="scene-teeth"
@@ -144,6 +193,170 @@ function SignalIcon({ x, y }: { x: number; y: number }) {
   );
 }
 
+function hotPart(
+  interactive: boolean,
+  active: PartId | null,
+  onActivate: ((part: PartId) => void) | undefined,
+): HotPart {
+  return (part) =>
+    interactive
+      ? {
+          className: cn("scene-part", active === part && "is-active"),
+          onMouseEnter: () => onActivate?.(part),
+          onClick: () => onActivate?.(part),
+        }
+      : {};
+}
+
+function SceneStreets({
+  model,
+  overlay,
+  hot,
+}: {
+  model: SceneModel;
+  overlay: boolean;
+  hot: HotPart;
+}) {
+  const strokes = overlay ? model.strokes.filter((s) => bikeSpace.has(s.part)) : model.strokes;
+  return (
+    <g aria-hidden="true" fill="none" strokeLinejoin="round" className="scene-streets">
+      {strokes.map((stroke, i) => (
+        <path
+          key={i}
+          d={stroke.d}
+          stroke={stroke.color}
+          strokeWidth={stroke.width}
+          strokeLinecap={stroke.cap ?? "round"}
+          strokeDasharray={stroke.dash}
+          {...(stroke.inert ? { pointerEvents: "none" } : hot(stroke.part))}
+        />
+      ))}
+    </g>
+  );
+}
+
+function SceneMarkings({ marks, scale, hot }: { marks: CrossMark[]; scale: number; hot: HotPart }) {
+  return marks.map((mark, i) => (
+    <g key={i} {...hot(mark.part)}>
+      <Marking mark={mark} scale={scale} />
+    </g>
+  ));
+}
+
+function SceneActors({ actors, you }: { actors: Actor[]; you: string }) {
+  return (
+    <g aria-hidden="true" className="scene-actors">
+      {actors.map((actor, i) => (
+        <g key={i}>
+          <ActorShape actor={actor} />
+          {actor.kind === ACTOR_KIND.you && (
+            <text x={actor.x} y={actor.y + YOU_LABEL_OFFSET * actor.size}>
+              {you}
+            </text>
+          )}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function SceneLabelPaths({ labels }: { labels: Label[] }) {
+  return labels.map((label) => <path key={label.id} id={label.id} d={label.d} />);
+}
+
+function SceneLabels({ labels }: { labels: Label[] }) {
+  return labels.map((label) => (
+    <text key={label.id}>
+      <textPath href={`#${label.id}`} startOffset="50%">
+        {label.text}
+      </textPath>
+    </text>
+  ));
+}
+
+function SceneOrder({ order }: { order: OrderMark[] }) {
+  return (
+    <g aria-hidden="true" className="scene-order">
+      {order.map((mark, i) => (
+        <g key={i}>
+          <circle cx={mark.x} cy={mark.y} r={11} />
+          <text x={mark.x} y={mark.y}>
+            {mark.n}
+          </text>
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function SceneBadges({
+  badges,
+  overlay,
+  active,
+  onActivate,
+}: {
+  badges: Badge[];
+  overlay: boolean;
+  active: PartId | null;
+  onActivate: ((part: PartId) => void) | undefined;
+}) {
+  const { m } = useI18n();
+  return badges.map((badge) => (
+    <g
+      key={badge.part}
+      role="button"
+      tabIndex={overlay ? -1 : 0}
+      aria-label={m.parts[badge.part].label}
+      aria-pressed={active === badge.part}
+      className={cn("scene-part scene-badge", active === badge.part && "is-active")}
+      onMouseEnter={() => onActivate?.(badge.part)}
+      onFocus={() => onActivate?.(badge.part)}
+      onClick={() => onActivate?.(badge.part)}
+    >
+      <circle cx={badge.x} cy={badge.y} r={13} />
+      <text x={badge.x} y={badge.y}>
+        {badge.letter}
+      </text>
+    </g>
+  ));
+}
+
+function SceneTraffic({ flows }: { flows: FlowLine[] }) {
+  return flows.map((flow, i) => <path key={i} d={flow.d} className={`flow flow-${flow.kind}`} />);
+}
+
+/** The svg element's class and role: a still picture is an image, a live drawing a group of parts. */
+function sceneFrame(still: boolean, overlay: boolean) {
+  return {
+    className: cn("block h-auto w-full", still && "scene-still", overlay && "scene-overlay"),
+    role: still ? "img" : "group",
+  };
+}
+
+function SceneGround({ overlay }: { overlay: boolean }) {
+  return overlay ? null : <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />;
+}
+
+/** Priority numbers or letter callouts, whichever annotation is chosen. */
+function SceneAnnotations({
+  model,
+  annotation,
+  overlay,
+  active,
+  onActivate,
+}: {
+  model: SceneModel;
+  annotation: Annotation;
+  overlay: boolean;
+  active: PartId | null;
+  onActivate: ((part: PartId) => void) | undefined;
+}) {
+  if (annotation === ANNOTATION.priority) return <SceneOrder order={model.order} />;
+  return (
+    <SceneBadges badges={model.badges} overlay={overlay} active={active} onActivate={onActivate} />
+  );
+}
+
 export function JunctionScene({
   model,
   name,
@@ -151,7 +364,7 @@ export function JunctionScene({
   onActivate,
   still = false,
   overlay = false,
-  annotation = "markings",
+  annotation = ANNOTATION.markings,
   showAnnotations = true,
   showTraffic = true,
 }: {
@@ -170,63 +383,33 @@ export function JunctionScene({
   /** Show or hide the animated traffic-direction lines independently of annotations. */
   showTraffic?: boolean;
 }) {
-  const { m, t } = useI18n();
-  const hot = (part: PartId) =>
-    still || !showAnnotations || annotation === "priority"
-      ? {}
-      : {
-          className: cn("scene-part", active === part && "is-active"),
-          onMouseEnter: () => onActivate?.(part),
-          onClick: () => onActivate?.(part),
-        };
+  const { t } = useI18n();
+  const annotated = !still && showAnnotations;
+  const hot = hotPart(annotated && annotation !== ANNOTATION.priority, active, onActivate);
+  // the street names, road users and label paths belong to the full drawing only
+  const full = !still && !overlay;
+  const teeth = model.marks.filter((mark) => mark.type === MARK_TYPE.teeth);
+  const otherMarks = model.marks.filter((mark) => mark.type !== MARK_TYPE.teeth);
 
   return (
     <svg
       viewBox={`0 0 ${SIZE} ${SIZE}`}
-      className={cn("block h-auto w-full", still && "scene-still", overlay && "scene-overlay")}
-      role={still ? "img" : "group"}
+      {...sceneFrame(still, overlay)}
       aria-label={t("drawingOf", { name })}
     >
       <defs>
         {/* label paths are looked up by id, which several still pictures on one page would share */}
-        {!still &&
-          !overlay &&
-          model.labels.map((label) => <path key={label.id} id={label.id} d={label.d} />)}
+        {full && <SceneLabelPaths labels={model.labels} />}
       </defs>
 
-      {!overlay && <rect width={SIZE} height={SIZE} fill="var(--scene-grass)" />}
+      <SceneGround overlay={overlay} />
 
-      <g aria-hidden="true" fill="none" strokeLinejoin="round" className="scene-streets">
-        {(overlay ? model.strokes.filter((s) => bikeSpace.has(s.part)) : model.strokes).map(
-          (stroke, i) => (
-            <path
-              key={i}
-              d={stroke.d}
-              stroke={stroke.color}
-              strokeWidth={stroke.width}
-              strokeLinecap={stroke.cap ?? "round"}
-              strokeDasharray={stroke.dash}
-              {...(stroke.inert ? { pointerEvents: "none" } : hot(stroke.part))}
-            />
-          ),
-        )}
-      </g>
+      <SceneStreets model={model} overlay={overlay} hot={hot} />
+
+      <g aria-hidden="true">{showTraffic && <SceneTraffic flows={model.flows} />}</g>
 
       <g aria-hidden="true">
-        {showTraffic &&
-          model.flows.map((flow, i) => (
-            <path key={i} d={flow.d} className={`flow flow-${flow.kind}`} />
-          ))}
-      </g>
-
-      <g aria-hidden="true">
-        {model.marks
-          .filter((mark) => mark.type !== "teeth")
-          .map((mark, i) => (
-            <g key={i} {...hot(mark.part)}>
-              <Marking mark={mark} scale={model.scale} />
-            </g>
-          ))}
+        <SceneMarkings marks={otherMarks} scale={model.scale} hot={hot} />
         {model.signals.map(([x, y], i) => (
           <g key={i} {...hot("signals")}>
             <SignalIcon x={x} y={y} />
@@ -234,78 +417,26 @@ export function JunctionScene({
         ))}
       </g>
 
-      {!still && !overlay && (
-        <g aria-hidden="true" className="scene-actors">
-          {model.actors.map((actor, i) => (
-            <g key={i}>
-              <ActorShape actor={actor} />
-              {actor.kind === "you" && (
-                <text x={actor.x} y={actor.y + 30 * actor.size}>
-                  {t("sceneYou")}
-                </text>
-              )}
-            </g>
-          ))}
-        </g>
-      )}
+      {full && <SceneActors actors={model.actors} you={t("sceneYou")} />}
 
       <g aria-hidden="true" className="scene-label">
-        {!still &&
-          !overlay &&
-          model.labels.map((label) => (
-            <text key={label.id}>
-              <textPath href={`#${label.id}`} startOffset="50%">
-                {label.text}
-              </textPath>
-            </text>
-          ))}
+        {full && <SceneLabels labels={model.labels} />}
       </g>
 
       {/* Teeth stay above painted bike space, other markings and decorative traffic in both views. */}
       <g aria-hidden="true">
-        {model.marks
-          .filter((mark) => mark.type === "teeth")
-          .map((mark, i) => (
-            <g key={i} {...hot(mark.part)}>
-              <Marking mark={mark} scale={model.scale} />
-            </g>
-          ))}
+        <SceneMarkings marks={teeth} scale={model.scale} hot={hot} />
       </g>
 
-      {!still && showAnnotations && annotation === "priority" && (
-        <g aria-hidden="true" className="scene-order">
-          {model.order.map((mark, i) => (
-            <g key={i}>
-              <circle cx={mark.x} cy={mark.y} r={11} />
-              <text x={mark.x} y={mark.y}>
-                {mark.n}
-              </text>
-            </g>
-          ))}
-        </g>
+      {annotated && (
+        <SceneAnnotations
+          model={model}
+          annotation={annotation}
+          overlay={overlay}
+          active={active}
+          onActivate={onActivate}
+        />
       )}
-
-      {!still &&
-        showAnnotations &&
-        annotation === "markings" &&
-        model.badges.map((badge) => (
-          <g
-            key={badge.part}
-            role="button"
-            tabIndex={overlay ? -1 : 0}
-            aria-label={m.parts[badge.part].label}
-            aria-pressed={active === badge.part}
-            className={cn("scene-part scene-badge", active === badge.part && "is-active")}
-            onMouseEnter={() => onActivate?.(badge.part)}
-            onFocus={() => onActivate?.(badge.part)}
-            onClick={() => onActivate?.(badge.part)}
-          >
-            <circle cx={badge.x} cy={badge.y} r={13} />
-            <text x={badge.x} y={badge.y}>
-              {badge.letter}
-            </text>
-          </g>
-        ))}
     </svg>
   );
 }

@@ -1,4 +1,7 @@
 import type { JunctionKind } from "./junctions";
+import type { PartId } from "./types/PartId";
+
+export type { PartId } from "./types/PartId";
 
 /** Everything a drawing can contain that has a rule attached, in the order it is numbered. */
 export const partOrder = [
@@ -17,9 +20,6 @@ export const partOrder = [
   "bus",
   "footpath",
 ] as const;
-
-export type PartId = (typeof partOrder)[number];
-
 export const parts: Record<PartId, { label: string; dutch: string; description: string }> = {
   roundabout: {
     label: "Roundabout",

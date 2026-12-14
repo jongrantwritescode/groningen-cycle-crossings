@@ -1,19 +1,15 @@
-/** A planned route the visitor chose to keep. Kept in this browser only (local storage) for now. */
-export type SavedRoute = {
-  id: string;
-  name: string;
-  /** a junction id or "lat,lng", as in the planning page's address */
-  from: string;
-  to: string;
-  metres: number;
-  savedAt: number;
-};
+import type { SavedRoute } from "./types/SavedRoute";
+
+export type { SavedRoute } from "./types/SavedRoute";
 
 const KEY = "fietswijs.routes.v1";
 
-function isSavedRoute(value: unknown): value is SavedRoute {
-  if (typeof value !== "object" || value === null) return false;
-  const row = value as Record<string, unknown>;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isSavedRoute(row: unknown): row is SavedRoute {
+  if (!isRecord(row)) return false;
   return (
     typeof row["id"] === "string" &&
     typeof row["name"] === "string" &&

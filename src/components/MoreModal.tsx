@@ -10,10 +10,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { fetchJunction, type Gallery, type JunctionSummary } from "@/lib/junctions";
+import { fetchJunction } from "@/lib/junctions";
 import { useI18n } from "@/hooks/use-i18n";
 import { buildScene } from "@/lib/scene-model";
 import { cn } from "@/lib/utils";
+
+import type { Gallery, JunctionSummary } from "@/lib/junctions";
 
 export const backButton =
   "inline-flex items-center gap-1.5 rounded-lg border-[1.5px] border-primary bg-card px-3 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground";

@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/hooks/use-i18n";
-import { searchAddresses, type AddressResult } from "@/lib/address-search";
+import { searchAddresses } from "@/lib/address-search";
+
+import type { AddressResult } from "@/lib/address-search";
+
+/** AddressPicker - Searches Groningen addresses on submit and sets one end of a planned ride. */
+
+const RIDE_END = { start: "start", destination: "destination" } as const;
+/** Shorter queries match too much of the city to be useful. */
+const MIN_QUERY_LENGTH = 3;
 
 export function AddressPicker({
   label,
@@ -31,8 +39,11 @@ export function AddressPicker({
     setResults([]);
     setMessage(null);
     if (value !== chosen.current) setQuery(currentName);
+    // The cleanup bumps the live counter on purpose, so that a search still in flight is
+    // ignored; it holds the ref itself, not a copy of its value.
+    const requests = request;
     return () => {
-      request.current++;
+      requests.current++;
       controller.current?.abort();
     };
   }, [value, currentName]);
@@ -87,10 +98,10 @@ export function AddressPicker({
       </label>
       <button
         type="submit"
-        disabled={loading || query.trim().length < 3}
+        disabled={loading || query.trim().length < MIN_QUERY_LENGTH}
         className="self-start rounded-lg border-[1.5px] border-primary bg-card px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
       >
-        {loading ? t("searching") : end === "start" ? t("findStart") : t("findDestination")}
+        {loading ? t("searching") : end === RIDE_END.start ? t("findStart") : t("findDestination")}
       </button>
       <div role="status" className="text-xs text-muted-foreground">
         {message ??
