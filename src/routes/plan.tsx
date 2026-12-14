@@ -100,10 +100,9 @@ const chips: { kind: JunctionKind; label: string }[] = [
 /** stretches shorter than this are too small to list */
 const SHORT = 30;
 
-const field =
-  "w-full rounded-lg border-2 border-border bg-card px-3 py-2 text-sm font-normal hover:border-foreground";
+const field = "w-full rounded-lg border bg-card px-3 py-2 text-sm font-normal hover:border-primary";
 const smallButton =
-  "inline-flex items-center justify-center gap-1.5 rounded-lg border-2 border-foreground bg-card px-3 py-1.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-pop disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-lg border-[1.5px] border-primary bg-card px-3 py-1.5 text-sm font-bold text-primary transition-all hover:-translate-y-0.5 hover:shadow-pop disabled:pointer-events-none disabled:opacity-50";
 
 const nothingVisited: ReadonlySet<string> = new Set();
 
@@ -340,7 +339,7 @@ function Plan() {
           </div>
 
           {network.isError && (
-            <p role="alert" className="rounded-lg border-2 border-destructive px-3 py-2 text-sm">
+            <p role="alert" className="rounded-lg border border-destructive px-3 py-2 text-sm">
               The street data for planning couldn't be loaded.{" "}
               <button
                 type="button"
@@ -355,10 +354,7 @@ function Plan() {
             <p className="text-sm text-muted-foreground">Working out your route…</p>
           )}
           {start && finish && network.data && !route && (
-            <p
-              role="alert"
-              className="rounded-lg border-2 border-foreground bg-card px-3 py-2 text-sm"
-            >
+            <p role="alert" className="rounded-lg border bg-card px-3 py-2 text-sm">
               We couldn't find a way to cycle between these two spots. Try a spot closer to a
               street.
             </p>
@@ -366,10 +362,7 @@ function Plan() {
 
           {route && (
             <>
-              <section
-                aria-labelledby="route-summary"
-                className="rounded-xl border-2 border-foreground bg-card p-4 shadow-pop"
-              >
+              <section aria-labelledby="route-summary" className="rounded-lg border bg-card p-4">
                 <h2 id="route-summary" className="font-display text-lg font-extrabold">
                   Your route
                 </h2>
@@ -419,16 +412,14 @@ function Plan() {
                     .map((chip) => (
                       <li
                         key={chip.kind}
-                        className="flex items-center gap-1.5 rounded-full border-2 border-border px-2.5 py-1"
+                        className="flex items-center gap-1.5 rounded-md border px-2.5 py-1"
                       >
                         <span className={cn("h-2.5 w-2.5 rounded-full", kindDot[chip.kind])} />
                         {count(chip.kind)} × {chip.label}
                       </li>
                     ))}
                   {boxes > 0 && (
-                    <li className="rounded-full border-2 border-border px-2.5 py-1">
-                      {boxes} × with a bike box
-                    </li>
+                    <li className="rounded-md border px-2.5 py-1">{boxes} × with a bike box</li>
                   )}
                 </ul>
               </section>
@@ -447,7 +438,7 @@ function Plan() {
                         <button
                           type="button"
                           onClick={() => setOpenId(item.junction.id)}
-                          className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border-2 border-border bg-card px-3 py-2 text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                          className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border bg-card px-3 py-2 text-left transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-pop"
                         >
                           <span
                             className={cn(
@@ -508,10 +499,7 @@ function Plan() {
                 </h2>
                 <dl className="mt-2 flex flex-col gap-2 text-sm">
                   {perSpace.map((row) => (
-                    <div
-                      key={row.space}
-                      className="rounded-lg border-2 border-border bg-card px-3 py-2"
-                    >
+                    <div key={row.space} className="rounded-lg border bg-card px-3 py-2">
                       <dt className="font-semibold">{spaces[row.space].label}</dt>
                       <dd className="text-muted-foreground">{spaces[row.space].description}</dd>
                     </div>
@@ -520,7 +508,7 @@ function Plan() {
               </section>
 
               <form
-                className="flex flex-col gap-2 rounded-xl border-2 border-foreground bg-secondary p-4 text-secondary-foreground"
+                className="flex flex-col gap-2 rounded-lg bg-callout p-4 text-callout-foreground"
                 onSubmit={(event) => {
                   event.preventDefault();
                   save();
@@ -565,8 +553,8 @@ function Plan() {
                       to="/plan"
                       search={ends(row.from, row.to)}
                       className={cn(
-                        "min-w-0 rounded-xl border-2 bg-card px-3 py-2 transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop",
-                        row.from === from && row.to === to ? "border-foreground" : "border-border",
+                        "min-w-0 rounded-lg border bg-card px-3 py-2 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-pop",
+                        row.from === from && row.to === to ? "border-primary" : "border-border",
                       )}
                     >
                       <span className="block truncate font-semibold leading-tight">{row.name}</span>
@@ -583,7 +571,7 @@ function Plan() {
                           "Route deleted.",
                         )
                       }
-                      className="flex w-11 items-center justify-center rounded-xl border-2 border-border bg-card transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                      className="flex w-11 items-center justify-center rounded-lg border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary hover:shadow-pop"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

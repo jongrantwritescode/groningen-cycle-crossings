@@ -196,7 +196,7 @@ const views: { id: View; label: string; icon: typeof MapIcon }[] = [
 ];
 
 const choice =
-  "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold transition-colors";
+  "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-semibold transition-colors";
 
 /** The drawing of a junction, with a switch to a map and to street view photos of the same spot. */
 export function DrawingOrStreetView({
@@ -227,7 +227,7 @@ export function DrawingOrStreetView({
       <div
         role="group"
         aria-label="Drawing, map or street view"
-        className="mb-3 inline-flex max-w-full flex-wrap gap-1 rounded-3xl border-2 border-foreground bg-card p-1"
+        className="mb-3 inline-flex max-w-full flex-wrap gap-1 rounded-lg border bg-card p-1"
       >
         {views.map(({ id, label, icon: Icon }) => (
           <button
@@ -244,7 +244,7 @@ export function DrawingOrStreetView({
           </button>
         ))}
       </div>
-      <div className="overflow-hidden rounded-xl border-2 border-foreground shadow-pop">
+      <div className="overflow-hidden rounded-lg border">
         {/* the drawing stays in place underneath so its letters and hover state survive a look elsewhere */}
         <div hidden={view !== "drawing"}>{children}</div>
         {/* loaded on first use, then kept: no second load, and the visitor's position is remembered */}

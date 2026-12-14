@@ -1,28 +1,35 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { cn } from "@/lib/utils";
 
 const tab =
-  "rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4";
-const tabOn = "bg-primary text-primary-foreground";
-const tabOff = "text-foreground hover:bg-muted";
+  "shrink-0 rounded-md px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4";
+const tabOn = "bg-card font-extrabold text-primary";
+const tabOff = "text-primary-foreground hover:bg-primary-foreground/10";
 
+/** Shark teeth on a blue sign with a white border, like the header it sits in. */
 function Logo() {
   return (
-    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0" aria-hidden="true">
-      <rect width={64} height={64} rx={16} className="fill-primary" />
-      <path
-        d="M8 22h14l-7 20zM25 22h14l-7 20zM42 22h14l-7 20z"
-        className="fill-primary-foreground"
+    <svg viewBox="0 0 44 44" className="h-10 w-10 shrink-0" aria-hidden="true">
+      <rect
+        x={1.25}
+        y={1.25}
+        width={41.5}
+        height={41.5}
+        rx={9}
+        strokeWidth={2.5}
+        className="fill-primary stroke-primary-foreground"
       />
+      <path d="M8 15h8l-4 13zM18 15h8l-4 13zM28 15h8l-4 13z" className="fill-primary-foreground" />
     </svg>
   );
 }
 
-export type SiteTab = "learn" | "explore" | "plan";
+export type SiteTab = "learn" | "explore" | "plan" | "resources";
 
-/** The site's name, its three tabs and, on the right, whatever the page counts (`children`). */
+/** The site's name, its four tabs and, on the right, whatever the page counts (`children`). */
 export function SiteHeader({
   active,
   onNavigate,
@@ -36,18 +43,18 @@ export function SiteHeader({
   const current = (name: SiteTab) => (active === name ? ("page" as const) : undefined);
   const look = (name: SiteTab) => cn(tab, active === name ? tabOn : tabOff);
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b-2 border-foreground px-4 py-3 sm:px-6">
+    <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 bg-primary px-4 py-3 text-primary-foreground sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <Logo />
         <div className="min-w-0">
           <p className="font-display text-xl font-extrabold leading-none">Fietswijs</p>
-          <p className="truncate text-xs text-muted-foreground">Bike-wise in Groningen</p>
+          <p className="truncate text-xs opacity-85">Bike-wise in Groningen</p>
         </div>
       </div>
 
       <nav
         aria-label="Views"
-        className="order-last flex w-full gap-1 overflow-x-auto rounded-full border-2 border-foreground bg-card p-1 sm:justify-center md:order-none md:w-auto"
+        className="order-last flex w-full gap-1 overflow-x-auto rounded-lg bg-primary-foreground/15 p-1 sm:justify-center lg:order-none lg:w-auto"
       >
         <Link
           to="/"
@@ -56,7 +63,7 @@ export function SiteHeader({
           aria-current={current("learn")}
           className={look("learn")}
         >
-          Learn the basics
+          Learn<span className="hidden sm:inline"> the basics</span>
         </Link>
         <Link
           to="/"
@@ -65,7 +72,7 @@ export function SiteHeader({
           aria-current={current("explore")}
           className={look("explore")}
         >
-          Explore the full map
+          Explore<span className="hidden sm:inline"> the full map</span>
         </Link>
         <Link
           to="/plan"
@@ -76,18 +83,29 @@ export function SiteHeader({
         >
           Planning
         </Link>
+        <Link
+          to="/resources"
+          onClick={onNavigate}
+          aria-current={current("resources")}
+          className={look("resources")}
+        >
+          Resources
+        </Link>
       </nav>
 
-      <p className="shrink-0 rounded-full border-2 border-foreground bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">
-        {children}
-      </p>
+      {children && (
+        <p className="flex shrink-0 items-center gap-2 text-sm font-semibold">
+          <PriorityDiamond className="h-5 w-5" />
+          {children}
+        </p>
+      )}
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-foreground bg-card px-4 py-4 text-xs text-muted-foreground sm:px-6">
+    <footer className="border-t bg-card px-4 py-4 text-xs text-muted-foreground sm:px-6">
       <p className="max-w-4xl">
         <strong className="font-semibold text-foreground">Disclaimer.</strong> Fietswijs is a
         learning aid, not an official source and not legal advice. The drawings are made from

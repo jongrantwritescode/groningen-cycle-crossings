@@ -8,6 +8,7 @@ import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenM
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
+import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { fetchBikeLayer } from "@/lib/bike-network";
 import {
@@ -84,7 +85,12 @@ const junctionPins: MapPin[] = junctions.map((j) => ({
 }));
 
 const actionLink =
-  "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-foreground px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-pop";
+  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition-all hover:-translate-y-0.5 hover:shadow-pop";
+const actionPrimary = "bg-primary text-primary-foreground";
+const actionOutline = "border-[1.5px] border-primary bg-card text-primary";
+// rows in the step list and the legend: thin border, a soft lift on hover
+const row =
+  "rounded-lg border bg-card transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-pop";
 function Index() {
   const { view, kind: filter } = Route.useSearch();
   const exploring = view === "explore";
@@ -187,7 +193,7 @@ function Index() {
       <SiteHeader active={exploring ? "explore" : "learn"} onNavigate={close}>
         {exploring
           ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
-          : `${stepsDone}/${lessons.length} steps`}
+          : `${stepsDone} of ${lessons.length} steps`}
       </SiteHeader>
 
       <main className="grid flex-1 gap-5 p-4 sm:p-6 lg:grid-cols-[380px_minmax(0,1fr)]">
@@ -222,10 +228,9 @@ function Index() {
                         activeOptions={{ exact: true, includeSearch: true }}
                         aria-current={on ? "true" : undefined}
                         className={cn(
-                          "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop",
-                          on
-                            ? "border-foreground bg-secondary text-secondary-foreground"
-                            : "border-border bg-card",
+                          row,
+                          "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-left",
+                          on && "border-primary bg-secondary text-secondary-foreground",
                           filter && !on && "opacity-60",
                         )}
                       >
@@ -242,7 +247,10 @@ function Index() {
                         onClick={() => open(kindExample[kind])}
                         aria-label={`Example: ${kinds[kind].label}`}
                         title="See the worked example"
-                        className="flex w-11 items-center justify-center rounded-xl border-2 border-border bg-card transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                        className={cn(
+                          row,
+                          "flex w-11 items-center justify-center hover:text-primary",
+                        )}
                       >
                         <Info className="h-5 w-5" />
                       </button>
@@ -271,7 +279,7 @@ function Index() {
               <select
                 value=""
                 onChange={(event) => event.target.value && open(event.target.value)}
-                className="w-full rounded-lg border-2 border-border bg-card px-3 py-2 text-sm font-normal hover:border-foreground"
+                className="w-full rounded-lg border bg-card px-3 py-2 text-sm font-normal hover:border-primary"
               >
                 <option value="">Choose a junction…</option>
                 {kindOrder
@@ -310,14 +318,15 @@ function Index() {
                     <button
                       type="button"
                       onClick={() => open(l.id)}
-                      className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border-2 border-border bg-card px-3 py-2.5 text-left transition-all hover:-translate-y-0.5 hover:border-foreground hover:shadow-pop"
+                      className={cn(
+                        row,
+                        "grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-3 px-3 py-2.5 text-left",
+                      )}
                     >
                       <span
                         className={cn(
-                          "flex h-9 w-9 items-center justify-center rounded-full font-display text-sm font-extrabold",
-                          done
-                            ? "bg-success text-success-foreground"
-                            : "bg-primary text-primary-foreground",
+                          "sign-tile flex h-10 w-10 items-center justify-center rounded-md font-display text-base font-extrabold",
+                          done && "is-done",
                         )}
                       >
                         {done ? <Check className="h-4 w-4" aria-label="done" /> : index + 1}
@@ -341,14 +350,16 @@ function Index() {
             <button
               type="button"
               onClick={() => openGallery("main")}
-              className={cn(actionLink, "bg-secondary text-secondary-foreground")}
+              className={cn(actionLink, actionPrimary)}
             >
               <Images className="h-4 w-4" /> See more: six harder junctions
             </button>
 
             {allDone ? (
-              <div className="rounded-xl border-2 border-foreground bg-secondary p-4 text-secondary-foreground shadow-pop">
-                <p className="font-display text-lg font-extrabold">All six steps done!</p>
+              <div className="rounded-lg bg-callout p-4 text-callout-foreground">
+                <p className="flex items-center gap-2 font-display text-lg font-extrabold">
+                  <PriorityDiamond className="h-5 w-5" /> All six steps done!
+                </p>
                 <p className="mt-1 text-sm">
                   Ready for the real thing? See how {junctions.length} junctions across Groningen
                   are actually laid out.
@@ -356,13 +367,13 @@ function Index() {
                 <Link
                   to="/"
                   search={{ view: "explore" }}
-                  className={cn(actionLink, "mt-3 bg-primary text-primary-foreground")}
+                  className={cn(actionLink, actionPrimary, "mt-3")}
                 >
                   Continue to the full map <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             ) : (
-              <Link to="/" search={{ view: "explore" }} className={cn(actionLink, "bg-card")}>
+              <Link to="/" search={{ view: "explore" }} className={cn(actionLink, actionOutline)}>
                 Skip the steps <ArrowRight className="h-4 w-4" />
               </Link>
             )}
