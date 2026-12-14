@@ -305,7 +305,7 @@ export function JunctionBody({
         </Tabs>
       </div>
       <p className="border-t px-5 py-4 text-xs text-muted-foreground md:col-span-2 sm:px-6">
-        North is up. Moving arrows show the direction of traffic; the yellow bike is you, and the
+        North is up. Moving dashes show the direction of traffic; the yellow bike is you, and the
         cars are examples, not live traffic. Drawn from the real street layout; markings that aren't
         recorded in the map data don't appear. ©{" "}
         <a
