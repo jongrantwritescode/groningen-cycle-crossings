@@ -374,6 +374,7 @@ function Index() {
             pins={pins}
             lines={lines}
             frame={exploring ? "explore" : "steps"}
+            autoFit={!exploring}
             visited={visited}
             onSelect={open}
             onMapClick={exploring ? clickMap : undefined}

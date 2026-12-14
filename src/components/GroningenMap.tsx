@@ -62,6 +62,7 @@ export function GroningenMap({
   pins,
   lines,
   frame,
+  autoFit = true,
   visited,
   onSelect,
   onMapClick,
@@ -70,6 +71,8 @@ export function GroningenMap({
   lines?: MapLine[] | undefined;
   /** the map zooms to fit its pins whenever this changes, and not when pins are only filtered */
   frame: string;
+  /** Disable automatic framing to preserve the visitor's zoom and position. */
+  autoFit?: boolean;
   visited: ReadonlySet<string>;
   onSelect: (id: string) => void;
   /** a click beside the pins: where it landed and how far (in metres) a click may be off at this zoom */
@@ -126,7 +129,8 @@ export function GroningenMap({
             onMapClickRef.current?.(spot.lat(), spot.lng(), Math.max(40, 24 * metresPerPixel));
           });
         }
-        if (framedRef.current !== frameRef.current && pins.length > 1) {
+        if (!autoFit) framedRef.current = null;
+        if (autoFit && framedRef.current !== frameRef.current && pins.length > 1) {
           framedRef.current = frameRef.current;
           map.fitBounds(bounds, 50);
         }
@@ -155,7 +159,7 @@ export function GroningenMap({
       markers.forEach((m) => m.setMap(null));
       markers.clear();
     };
-  }, [pins]);
+  }, [pins, autoFit, frame]);
 
   useEffect(() => {
     if (status !== "ready") return;
