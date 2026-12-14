@@ -4,10 +4,12 @@ import { ArrowRight, Check, Images, Info } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
 import { ComingSoonModal } from "@/components/ComingSoonModal";
-import { GroningenMap, type MapPin } from "@/components/GroningenMap";
+import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenMap";
 import { JunctionModal } from "@/components/JunctionModal";
 import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
+import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { fetchBikeLayer } from "@/lib/bike-network";
 import {
   fetchMinorJunctions,
   junctions,
@@ -83,23 +85,6 @@ const junctionPins: MapPin[] = junctions.map((j) => ({
 
 const actionLink =
   "inline-flex items-center justify-center gap-2 rounded-lg border-2 border-foreground px-4 py-2 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-pop";
-const tab =
-  "rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4";
-const tabOn = "bg-primary text-primary-foreground";
-const tabOff = "text-foreground hover:bg-muted";
-
-function Logo() {
-  return (
-    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0" aria-hidden="true">
-      <rect width={64} height={64} rx={16} className="fill-primary" />
-      <path
-        d="M8 22h14l-7 20zM25 22h14l-7 20zM42 22h14l-7 20z"
-        className="fill-primary-foreground"
-      />
-    </svg>
-  );
-}
-
 function Index() {
   const { view, kind: filter } = Route.useSearch();
   const exploring = view === "explore";
@@ -126,6 +111,19 @@ function Index() {
     staleTime: Infinity,
     enabled: exploring,
   });
+  // every cycle path, bike lane and bicycle street in the city, drawn in red over the map
+  const { data: bikeLayer } = useQuery({
+    queryKey: ["bike-layer"],
+    queryFn: fetchBikeLayer,
+    staleTime: Infinity,
+  });
+  const lines = useMemo<MapLine[]>(
+    () =>
+      bikeLayer
+        ? [{ id: "bike-space", tone: "bike", weight: 2, opacity: 0.75, paths: bikeLayer }]
+        : [],
+    [bikeLayer],
+  );
   const clickMap = useCallback(
     (lat: number, lng: number, reach: number) => {
       const hit = nearestJunction([...junctions, ...minor], lat, lng, reach);
@@ -186,45 +184,11 @@ function Index() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b-2 border-foreground px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <Logo />
-          <div className="min-w-0">
-            <p className="font-display text-xl font-extrabold leading-none">Fietswijs</p>
-            <p className="truncate text-xs text-muted-foreground">Bike-wise in Groningen</p>
-          </div>
-        </div>
-
-        <nav
-          aria-label="Views"
-          className="order-last flex w-full justify-center gap-1 rounded-full border-2 border-foreground bg-card p-1 md:order-none md:w-auto"
-        >
-          <Link
-            to="/"
-            search={{}}
-            onClick={close}
-            aria-current={exploring ? undefined : "page"}
-            className={cn(tab, exploring ? tabOff : tabOn)}
-          >
-            Learn the basics
-          </Link>
-          <Link
-            to="/"
-            search={{ view: "explore" }}
-            onClick={close}
-            aria-current={exploring ? "page" : undefined}
-            className={cn(tab, exploring ? tabOn : tabOff)}
-          >
-            Explore the full map
-          </Link>
-        </nav>
-
-        <p className="shrink-0 rounded-full border-2 border-foreground bg-secondary px-3 py-1 text-sm font-semibold text-secondary-foreground">
-          {exploring
-            ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
-            : `${stepsDone}/${lessons.length} steps`}
-        </p>
-      </header>
+      <SiteHeader active={exploring ? "explore" : "learn"} onNavigate={close}>
+        {exploring
+          ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
+          : `${stepsDone}/${lessons.length} steps`}
+      </SiteHeader>
 
       <main className="grid flex-1 gap-5 p-4 sm:p-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         {exploring ? (
@@ -286,6 +250,9 @@ function Index() {
                   );
                 })}
               </ul>
+              <div className="mt-3">
+                <BikeSpaceKey />
+              </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="flex items-center gap-2">
                   <span className="h-3 w-3 shrink-0 rounded-full bg-success" />
@@ -369,6 +336,8 @@ function Index() {
               })}
             </ol>
 
+            <BikeSpaceKey />
+
             <button
               type="button"
               onClick={() => openGallery("main")}
@@ -403,6 +372,7 @@ function Index() {
         <section className="order-first h-[420px] lg:order-none lg:h-auto">
           <GroningenMap
             pins={pins}
+            lines={lines}
             frame={exploring ? "explore" : "steps"}
             visited={visited}
             onSelect={open}
@@ -411,15 +381,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t-2 border-foreground bg-card px-4 py-4 text-xs text-muted-foreground sm:px-6">
-        <p className="max-w-4xl">
-          <strong className="font-semibold text-foreground">Disclaimer.</strong> Fietswijs is a
-          learning aid, not an official source and not legal advice. The drawings are made from
-          volunteer-mapped street data and can be incomplete or out of date; the cars and the "You"
-          bike are examples, not live traffic. On the street, always follow the actual signs, lights
-          and road markings and the Dutch traffic rules, and ride at your own risk.
-        </p>
-      </footer>
+      <SiteFooter />
 
       <LessonModal
         lesson={lesson}

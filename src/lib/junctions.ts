@@ -9,6 +9,8 @@ export type JunctionSummary = {
   kind: JunctionKind;
   lat: number;
   lng: number;
+  /** what the drawing contains ("box" = bike box, "teeth", "cycle", ...); only on dotted junctions */
+  f?: string[];
 };
 
 export type WayKind = "road" | "bus" | "cycle" | "foot" | "zebra";
