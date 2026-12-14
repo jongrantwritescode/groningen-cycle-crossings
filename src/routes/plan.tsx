@@ -4,6 +4,7 @@ import { ArrowLeftRight, Save, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { GroningenMap, type MapLine, type MapPin } from "@/components/GroningenMap";
+import { AddressPicker } from "@/components/AddressPicker";
 import { JunctionModal } from "@/components/JunctionModal";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { fetchBikeLayer, fetchNetwork, type BikeSpace, type LatLng } from "@/lib/bike-network";
@@ -14,6 +15,7 @@ import {
   type JunctionKind,
 } from "@/lib/junctions";
 import { junctionsAlong, planRoute } from "@/lib/route-planner";
+import { planningJunctionPins } from "@/lib/planning-pins";
 import { kinds, parts } from "@/lib/rules";
 import { loadRoutes, storeRoutes, withRoute, type SavedRoute } from "@/lib/saved-routes";
 import { cn } from "@/lib/utils";
@@ -31,10 +33,10 @@ function spotOrNothing(value: unknown): string | undefined {
 
 export const Route = createFileRoute("/plan")({
   // where the ride starts and ends: each a junction id or "lat,lng"
-  validateSearch: (search: Record<string, unknown>): { from?: string; to?: string } => {
+  validateSearch: (search: Record<string, unknown>): { from?: string; to?: string; entry?: "address" } => {
     const from = spotOrNothing(search["from"]);
     const to = spotOrNothing(search["to"]);
-    return { ...(from ? { from } : {}), ...(to ? { to } : {}) };
+    return { ...(from ? { from } : {}), ...(to ? { to } : {}), ...(search["entry"] === "address" ? { entry: "address" as const } : {}) };
   },
   head: () => ({
     meta: [
@@ -107,12 +109,12 @@ const smallButton =
 const nothingVisited: ReadonlySet<string> = new Set();
 
 function Plan() {
-  const { from, to } = Route.useSearch();
+  const { from, to, entry } = Route.useSearch();
   const navigate = Route.useNavigate();
   const setEnds = useCallback(
     (nextFrom: string | undefined, nextTo: string | undefined) =>
-      void navigate({ to: "/plan", search: ends(nextFrom, nextTo) }),
-    [navigate],
+      void navigate({ to: "/plan", search: { ...ends(nextFrom, nextTo), ...(entry ? { entry } : {}) } }),
+    [navigate, entry],
   );
 
   const network = useQuery({
@@ -205,18 +207,9 @@ function Plan() {
         size: "step",
         label: "B",
       });
-    for (const { junction } of marked) {
-      out.push({
-        id: junction.id,
-        lat: junction.lat,
-        lng: junction.lng,
-        title: `${kinds[junction.kind].label}: ${junction.name}`,
-        tone: junction.kind,
-        size: "small",
-      });
-    }
+    out.push(...planningJunctionPins(passed));
     return out;
-  }, [start, finish, from, to, marked]);
+  }, [start, finish, from, to, passed]);
 
   const lines = useMemo<MapLine[]>(() => {
     const out: MapLine[] = [];
@@ -309,14 +302,24 @@ function Plan() {
             </h1>
             <p className="mt-3 text-sm text-muted-foreground">
               Choose where you start (A) and where you're going (B) — from the lists, or by clicking
-              the map: the first click sets A, the next sets B. The route prefers cycle paths and
+              the map, or search for an address: the first map click sets A, the next sets B. The route prefers cycle paths and
               bicycle streets, and lists the bike rules you'll need along the way.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
-            {picker("From (A)", from, (next) => setEnds(next, to))}
-            {picker("To (B)", to, (next) => setEnds(from, next))}
+            <nav aria-label="Route entry options" className="flex gap-2">
+              <Link to="/plan" search={ends(from, to)} aria-current={!entry ? "page" : undefined} className={cn(smallButton, !entry && "bg-primary text-primary-foreground")}>Choose junctions</Link>
+              <Link to="/plan" search={{ ...ends(from, to), entry: "address" }} aria-current={entry ? "page" : undefined} className={cn(smallButton, entry && "bg-primary text-primary-foreground")}>Enter addresses</Link>
+            </nav>
+            {entry === "address" ? <>
+              <AddressPicker label="From (A) address" value={from} currentName={nameOf(from)} onSelect={(spot) => setEnds(spot, to)} />
+              <AddressPicker label="To (B) address" value={to} currentName={nameOf(to)} onSelect={(spot) => setEnds(from, spot)} />
+              <p className="text-xs text-muted-foreground">Groningen addresses from <a href="https://www.pdok.nl/" target="_blank" rel="noreferrer" className="underline">PDOK / BAG</a>. Choose a result, then repeat for the other end. Routes join the nearest bike-accessible street.</p>
+            </> : <>
+              {picker("From (A)", from, (next) => setEnds(next, to))}
+              {picker("To (B)", to, (next) => setEnds(from, next))}
+            </>}
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -336,6 +339,17 @@ function Plan() {
               </button>
             </div>
             <BikeSpaceKey />
+            <div aria-label="Route junction dots" className="rounded-lg border-2 border-border bg-card p-3">
+              <p className="text-xs font-semibold">Dots = junctions along your route. Click one to see its drawing.</p>
+              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-2 text-xs">
+                {(["signals", "roundabout", "priority", "plain"] as const).map((kind) => (
+                  <li key={kind} className="flex items-center gap-1.5">
+                    <span className={cn("h-2.5 w-2.5 shrink-0 rounded-full", kindDot[kind])} />
+                    {kinds[kind].label}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {network.isError && (
