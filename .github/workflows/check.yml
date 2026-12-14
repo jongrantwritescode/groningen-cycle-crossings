@@ -27,20 +27,40 @@ jobs:
           LINT_BASE: origin/${{ github.base_ref }}
 
   # Puts main online at fiets-wijs.nl on Cloudflare Workers once the checks pass.
-  # GitHub skips it until the repository has the CLOUDFLARE_ACCOUNT_ID variable.
+  # Its secrets live in the `prod` environment, which only this job names. It skips its
+  # steps until prod has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+  # A job's `if` can't read secrets, so the first step checks for them instead.
   deploy:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_ACCOUNT_ID != ''
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment:
+      name: prod
+      url: https://fiets-wijs.nl
     # One deploy at a time, in the order of the pushes.
     concurrency:
       group: deploy-cloudflare
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
+      - name: Check for the Cloudflare secrets
+        id: cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not deploying: add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the prod environment."
+          fi
+      - if: steps.cloudflare.outputs.ready == 'true'
+        uses: actions/checkout@v4
+      - if: steps.cloudflare.outputs.ready == 'true'
+        uses: oven-sh/setup-bun@v2
+      - if: steps.cloudflare.outputs.ready == 'true'
+        run: bun install --frozen-lockfile
       - name: Build
+        if: steps.cloudflare.outputs.ready == 'true'
         env:
           GOOGLE_MAPS_BROWSER_KEY: ${{ secrets.GOOGLE_MAPS_BROWSER_KEY }}
         # Vite lets an empty variable replace the key in .env, so the key is set only when the
@@ -52,8 +72,9 @@ jobs:
           fi
           bun run build
       - name: Deploy
+        if: steps.cloudflare.outputs.ready == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         # The build writes .wrangler/deploy/config.json, which points wrangler at the Worker.
         run: npx --yes wrangler@4.173.1 deploy --name fietswijs --domain fiets-wijs.nl --domain www.fiets-wijs.nl

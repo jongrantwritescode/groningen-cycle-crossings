@@ -34,7 +34,7 @@ Other scripts:
 | `npm run lint`    | Checks the code with ESLint      |
 | `npm run format`  | Formats the code with Prettier   |
 
-The maps need no key. They use Leaflet with the free base map and aerial photos of PDOK, a public map service of the Dutch government. Only Street View needs a key: a browser key for the Google Maps API. The site reads that key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Without the key, Street View shows a link to Google Maps instead, and the rest of the site still works.
+The maps need no key. They use Leaflet with the free base map and aerial photos of PDOK, a public map service of the Dutch government. Only Street View needs a key: a browser key for the Google Maps API. The site reads that key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Git ignores `.env`, so a key that you put there stays on your own computer. Without the key, Street View shows a link to Google Maps instead, and the rest of the site still works.
 
 ## More documentation
 
