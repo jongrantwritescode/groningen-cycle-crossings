@@ -9,8 +9,11 @@ export const METRES_PER_DEGREE_LNG_AT_EQUATOR = 111_320;
 /** The latitude at which scripts/build_junctions.py measures longitude for all of Groningen. */
 export const GRONINGEN_LAT = 53.2194;
 
-/** Metres per pixel of a Web Mercator map (Google Maps) at zoom 0, on the equator. */
-const MERCATOR_METRES_PER_PIXEL = 156_543.03392;
+/** The longitude of the Martinitoren, which a map without pins centres on. */
+const MARTINITOREN_LNG = 6.5683;
+
+/** The centre of Groningen, at the Martinitoren. */
+export const CITY_CENTRE: [lat: number, lng: number] = [GRONINGEN_LAT, MARTINITOREN_LNG];
 
 const DEGREES_PER_HALF_TURN = 180;
 
@@ -25,8 +28,3 @@ export function toDegrees(radians: number): number {
 /** Metres in one degree of longitude in Groningen, as scripts/build_junctions.py measures it. */
 export const METRES_PER_DEGREE_LNG =
   METRES_PER_DEGREE_LNG_AT_EQUATOR * Math.cos(toRadians(GRONINGEN_LAT));
-
-/** Metres that one pixel covers on a Google map at this latitude and zoom. */
-export function metresPerPixel(lat: number, zoom: number): number {
-  return (MERCATOR_METRES_PER_PIXEL * Math.cos(toRadians(lat))) / 2 ** zoom;
-}
