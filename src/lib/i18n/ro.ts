@@ -53,7 +53,7 @@ export const ro: Messages = {
     chooseJunction: "Alege o intersecție…",
     learnTitle: "Învață regulile olandeze pentru bicicliști în șase pași.",
     learnIntro:
-      "Parcurge cele șase intersecții numerotate de pe harta orașului Groningen. Fiecare deschide un desen — treci cu mouse-ul peste marcaje și indicatoare ca să afli ce înseamnă.",
+      "Parcurge cele șase intersecții numerotate de pe harta orașului Groningen. Fiecare deschide un desen — treci cu mouse-ul peste marcaje și indicatoare sau atinge-le ca să afli ce înseamnă.",
     done: "gata",
     seeMoreHarder: "Vezi mai multe: șase intersecții mai grele",
     allDoneTitle: "Ai terminat toți cei șase pași!",
@@ -89,7 +89,7 @@ export const ro: Messages = {
     markings: "Marcaje",
     priority: "Prioritate",
     markingsHint:
-      "Treci cu mouse-ul peste o bandă, un marcaj sau o literă din desen — sau alege una mai jos.",
+      "Treci cu mouse-ul peste o bandă, un marcaj sau o literă din desen ori atinge-le — sau alege una mai jos.",
     whoGoesFirst: "Cine trece primul",
     numbersStep: "Numerele din desen arată unde se află fiecare.",
     numbersTeeth: "Numerele din desen arată acest lucru la fiecare rând de dinți de rechin.",
@@ -124,7 +124,7 @@ export const ro: Messages = {
     chipPriority: "dinți de rechin",
     bikeBox: "zonă de așteptare pentru biciclete",
     storeFailed:
-      "Acest browser nu a vrut să salveze traseul. Verifică dacă stocarea nu este blocată.",
+      "Acest browser nu a vrut să salveze traseul. Verifică dacă setările browserului permit acestui site să salveze date (cookie-uri și date ale site-urilor).",
     savedOnDevice: "Salvat pe acest dispozitiv.",
     routeDeleted: "Traseu șters.",
     startPin: "Plecare: {name}",
@@ -278,8 +278,8 @@ export const ro: Messages = {
       intro:
         "Aici toată lumea circulă în sens invers acelor de ceasornic. În oraș, bicicliștii de pe inelul roșu au de obicei prioritate față de mașinile care intră sau ies — acolo unde există dinți de rechin, aceștia arată cine trebuie să aștepte.",
       order: [
-        "Bicicliștii de pe inelul roșu și mașinile aflate deja în sensul giratoriu.",
-        "Traficul care iese din sensul giratoriu, după ce inelul este liber.",
+        "Bicicliștii de pe inelul roșu și mașinile care circulă în sensul giratoriu.",
+        "Mașinile care ies din sensul giratoriu, după ce nu mai sunt bicicliști pe inel în fața lor.",
         "Traficul care așteaptă să intre în sensul giratoriu.",
       ],
       takeaway:
@@ -314,8 +314,8 @@ export const ro: Messages = {
         "Aici nu sunt înregistrate semafoare sau dinți de rechin, așa că uită-te după indicatoare. Acolo unde nu există niciunul, are prioritate traficul care vine din dreapta ta.",
       order: [
         "Traficul care vine din dreapta — fie bicicletă, fie mașină.",
-        "Traficul care merge înainte.",
-        "Traficul care virează la stânga, peste traiectoria celor care vin din față.",
+        "Apoi, între cei care vin din direcții opuse: traficul care merge înainte.",
+        "La final: traficul care virează la stânga, peste traiectoria celor care vin din față.",
       ],
       takeaway:
         "Fără indicatoare, fără dinți, fără semafoare? Cine vine din dreapta trece primul — bicicletă sau mașină.",
@@ -361,7 +361,7 @@ export const ro: Messages = {
       intro:
         "O specialitate a orașului Groningen: toate semafoarele pentru biciclete se fac verzi deodată, în timp ce toate mașinile așteaptă. Pentru câteva secunde, intersecția este a ta.",
       order: [
-        "Toți bicicliștii, din toate direcțiile deodată — iar dintre ei, cine vine din dreapta.",
+        "Toți bicicliștii, din toate direcțiile deodată. Când se întâlnesc doi bicicliști, trece primul cel care vine din dreapta.",
         "Mașinile: rămân în spatele liniilor de oprire până se termină faza pentru biciclete.",
       ],
       takeaway:

@@ -50,7 +50,7 @@ export const zh: Messages = {
     chooseJunction: "选择一个路口……",
     learnTitle: "六步学会荷兰自行车交通规则。",
     learnIntro:
-      "依次查看 Groningen 地图上编号的六个路口。每个路口都会打开一幅示意图，把鼠标移到标线和标志上，就能了解它们的含义。",
+      "依次查看 Groningen 地图上编号的六个路口。每个路口都会打开一幅示意图，把鼠标移到标线和标志上或轻点它们，就能了解它们的含义。",
     done: "已完成",
     seeMoreHarder: "查看更多：六个更难的路口",
     allDoneTitle: "六个步骤全部完成！",
@@ -82,7 +82,7 @@ export const zh: Messages = {
     remember: "请记住",
     markings: "标线",
     priority: "通行顺序",
-    markingsHint: "把鼠标移到图中的车道、标线或字母上，或在下方选择一项。",
+    markingsHint: "把鼠标移到图中的车道、标线或字母上或轻点它们，或在下方选择一项。",
     whoGoesFirst: "谁先走",
     numbersStep: "图中的数字标出了各方所在的位置。",
     numbersTeeth: "图中的数字在每一排鲨鱼齿标线处标出了这一顺序。",
@@ -116,7 +116,8 @@ export const zh: Messages = {
     chipRoundabout: "环岛",
     chipPriority: "鲨鱼齿标线",
     bikeBox: "自行车待行区",
-    storeFailed: "此浏览器无法保存这条路线。请检查存储功能是否被阻止。",
+    storeFailed:
+      "此浏览器无法保存这条路线。请检查浏览器设置是否允许本网站保存数据（Cookie 和网站数据）。",
     savedOnDevice: "已保存在此设备上。",
     routeDeleted: "路线已删除。",
     startPin: "起点：{name}",
@@ -166,7 +167,7 @@ export const zh: Messages = {
     noAddresses: "在 Groningen 没有找到地址。请输入街道名和门牌号试试。",
     addressFailed: "地址搜索无法加载。请重试，或者选择一个路口或地图上的一个地点。",
     searchingAddresses: "正在搜索 Groningen 的地址……",
-    currentLocation: "当前位置：{name}",
+    currentLocation: "所选地点：{name}",
     chooseResult: "选择一个搜索结果来设定此位置。",
     addressResults: "{label}搜索结果",
     resourcesTitle: "资料",
@@ -263,8 +264,8 @@ export const zh: Messages = {
       intro:
         "这里所有人都按逆时针方向绕行。在城区，红色环形车道上的骑车人通常优先于正在驶入或驶出的汽车；如果有鲨鱼齿标线，就看标线来判断谁必须等待。",
       order: [
-        "红色环形车道上的骑车人，以及已在环岛内的汽车。",
-        "驶出环岛的车辆，须等环形车道上没有车后再通过。",
+        "红色环形车道上的骑车人，以及正在环岛内绕行的汽车。",
+        "驶出环岛的汽车，须等前方环形车道上没有骑车人后再驶出。",
         "等待驶入环岛的车辆。",
       ],
       takeaway: "逆时针骑行，看清鲨鱼齿的朝向，离开前打手势示意。",
@@ -292,7 +293,11 @@ export const zh: Messages = {
       label: "路口",
       intro:
         "这里没有记录信号灯或鲨鱼齿标线，所以请留意交通标志。如果没有标志，从你右方来的车辆先行。",
-      order: ["右方来车，无论是自行车还是汽车。", "直行车辆。", "左转并横穿对向车流的车辆。"],
+      order: [
+        "右方来车，无论是自行车还是汽车。",
+        "其次，在相对方向驶来的车辆之间：直行车辆。",
+        "最后：左转并横穿对向车流的车辆。",
+      ],
       takeaway: "没有标志、没有鲨鱼齿、没有信号灯？右方来的先行，无论是自行车还是汽车。",
     },
   },
@@ -333,7 +338,7 @@ export const zh: Messages = {
       intro:
         "这是 Groningen 的一大特色：所有自行车信号灯同时变绿，而所有汽车都在等待。在这几秒钟里，整个路口都属于你。",
       order: [
-        "来自各个方向的所有骑车人同时通行，他们之间右方来的先行。",
+        "来自各个方向的所有骑车人同时通行。两名骑车人相遇时，右方来的先行。",
         "汽车：它们停在各自的停止线后，直到自行车通行阶段结束。",
       ],
       takeaway: "所有自行车一起走：你可以随意选择方向穿过路口，但要互相留意。",

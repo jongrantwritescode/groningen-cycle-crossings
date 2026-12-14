@@ -54,7 +54,7 @@ export const it: Messages = {
     chooseJunction: "Scegli un incrocio…",
     learnTitle: "Impara le regole olandesi per la bici in sei passi.",
     learnIntro:
-      "Segui i sei incroci numerati sulla mappa di Groningen. Ognuno apre un disegno: passa il mouse sulla segnaletica e sui cartelli per scoprire cosa significano.",
+      "Segui i sei incroci numerati sulla mappa di Groningen. Ognuno apre un disegno: passa il mouse o tocca la segnaletica e i cartelli per scoprire cosa significano.",
     done: "fatto",
     seeMoreHarder: "Vedi altro: sei incroci più difficili",
     allDoneTitle: "Hai completato tutti e sei i passi!",
@@ -90,7 +90,7 @@ export const it: Messages = {
     markings: "Segnaletica",
     priority: "Precedenza",
     markingsHint:
-      "Passa il mouse su una corsia, una segnaletica o una lettera nel disegno, oppure scegline una qui sotto.",
+      "Passa il mouse o tocca una corsia, una segnaletica o una lettera nel disegno, oppure scegline una qui sotto.",
     whoGoesFirst: "Chi passa per primo",
     numbersStep: "I numeri nel disegno mostrano dove si trova ciascuno.",
     numbersTeeth: "I numeri nel disegno lo mostrano a ogni fila di denti di squalo.",
@@ -125,7 +125,7 @@ export const it: Messages = {
     chipPriority: "denti di squalo",
     bikeBox: "casa avanzata",
     storeFailed:
-      "Questo browser non ha permesso di salvare il percorso. Controlla che la memorizzazione dei dati non sia bloccata.",
+      "Questo browser non ha permesso di salvare il percorso. Controlla che le impostazioni del browser consentano a questo sito di salvare dati (cookie e dati dei siti).",
     savedOnDevice: "Salvato su questo dispositivo.",
     routeDeleted: "Percorso eliminato.",
     startPin: "Partenza: {name}",
@@ -180,7 +180,7 @@ export const it: Messages = {
     addressFailed:
       "Impossibile caricare la ricerca degli indirizzi. Riprova, oppure scegli un incrocio o un punto sulla mappa.",
     searchingAddresses: "Ricerca degli indirizzi di Groningen in corso…",
-    currentLocation: "Posizione attuale: {name}",
+    currentLocation: "Punto scelto: {name}",
     chooseResult: "Scegli un risultato della ricerca per impostare questa posizione.",
     addressResults: "{label}: risultati della ricerca",
     resourcesTitle: "Risorse",
@@ -279,8 +279,8 @@ export const it: Messages = {
       intro:
         "Qui tutti girano in senso antiorario. In città i ciclisti sull’anello rosso di solito hanno la precedenza sulle auto che entrano o escono; dove ci sono i denti di squalo, sono loro a indicare chi deve aspettare.",
       order: [
-        "I ciclisti sull’anello rosso e le auto già nella rotatoria.",
-        "Il traffico che esce dalla rotatoria, quando l’anello è libero.",
+        "I ciclisti sull’anello rosso e le auto che girano nella rotatoria.",
+        "Le auto che escono dalla rotatoria, quando sull’anello davanti a loro non ci sono ciclisti.",
         "Il traffico in attesa di entrare nella rotatoria.",
       ],
       takeaway:
@@ -315,8 +315,8 @@ export const it: Messages = {
         "Qui non sono registrati semafori né denti di squalo, quindi cerca i cartelli. Se non ce ne sono, ha la precedenza il traffico che viene dalla tua destra.",
       order: [
         "Il traffico che viene da destra, che sia una bici o un’auto.",
-        "Il traffico che va dritto.",
-        "Il traffico che svolta a sinistra tagliando la strada a chi arriva di fronte.",
+        "Poi, tra chi arriva da direzioni opposte: il traffico che va dritto.",
+        "Per ultimo: il traffico che svolta a sinistra tagliando la strada a chi arriva di fronte.",
       ],
       takeaway:
         "Niente cartelli, niente denti, niente semafori? Chi viene da destra passa per primo, bici o auto che sia.",
@@ -362,7 +362,7 @@ export const it: Messages = {
       intro:
         "Una specialità di Groningen: tutti i semafori per bici diventano verdi insieme mentre tutte le auto aspettano. Per qualche secondo l’incrocio è tuo.",
       order: [
-        "Tutti i ciclisti, da ogni direzione contemporaneamente; tra loro, chi viene da destra.",
+        "Tutti i ciclisti, da ogni direzione contemporaneamente. Quando due ciclisti si incontrano, passa per primo chi viene da destra.",
         "Le auto: restano dietro le linee di arresto finché non finisce la fase per le bici.",
       ],
       takeaway:
