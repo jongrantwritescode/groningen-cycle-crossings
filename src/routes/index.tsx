@@ -10,6 +10,7 @@ import { LessonModal } from "@/components/LessonModal";
 import { MoreModal } from "@/components/MoreModal";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { BikeSpaceKey, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { useVisitedProgress } from "@/hooks/use-visited-progress";
 import { fetchBikeLayer } from "@/lib/bike-network";
 import {
   fetchMinorJunctions,
@@ -112,12 +113,16 @@ function Index() {
       ? "Back to the map"
       : "Back to the steps";
   const back = () => dispatchModal({ type: "back" });
-  const [visited, setVisited] = useState<ReadonlySet<string>>(() => new Set());
+  const { visited, visit, saveFailed } = useVisitedProgress();
 
-  const open = useCallback((id: string) => {
-    dispatchModal({ type: "open", modal: { type: "detail", id } });
-    setVisited((prev) => new Set(prev).add(id));
-  }, []);
+  const open = useCallback(
+    (id: string) => {
+      dispatchModal({ type: "open", modal: { type: "detail", id } });
+      const lesson = lessons.find((l) => l.id === id);
+      visit(id, ...(lesson ? [lesson.junction.id] : []));
+    },
+    [visit],
+  );
   const [comingSoon, setComingSoon] = useState(false);
   // smaller junctions have no dot; they are opened by clicking their spot on the full map
   const { data: minor = [] } = useQuery({
@@ -181,6 +186,11 @@ function Index() {
           ? `${[...junctions, ...minor].filter((j) => visited.has(j.id)).length} explored`
           : `${stepsDone} of ${lessons.length} steps`}
       </SiteHeader>
+      {saveFailed && (
+        <p role="status" className="border-b bg-callout px-4 py-2 text-sm text-callout-foreground">
+          This browser couldn't save your progress. It will last only until you leave this page.
+        </p>
+      )}
 
       <main className="grid flex-1 gap-5 p-4 sm:p-6 lg:grid-cols-[380px_minmax(0,1fr)]">
         {exploring ? (

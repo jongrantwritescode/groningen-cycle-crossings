@@ -151,6 +151,8 @@ export function JunctionScene({
   still = false,
   overlay = false,
   annotation = "markings",
+  showAnnotations = true,
+  showTraffic = true,
 }: {
   model: SceneModel;
   name: string;
@@ -162,11 +164,15 @@ export function JunctionScene({
   overlay?: boolean;
   /** Switch callout letters and priority numbers without hiding real road markings. */
   annotation?: Annotation;
+  /** Hide callout letters and priority numbers, keeping physical markings and street names. */
+  showAnnotations?: boolean;
+  /** Show or hide the animated traffic-direction lines independently of annotations. */
+  showTraffic?: boolean;
 }) {
   // an overlay shares the page with the full drawing, so its arrowheads need ids of their own
   const arrow = overlay ? "map-arrow" : "arrow";
   const hot = (part: PartId) =>
-    still || annotation === "priority"
+    still || !showAnnotations || annotation === "priority"
       ? {}
       : {
           className: cn("scene-part", active === part && "is-active"),
@@ -221,14 +227,15 @@ export function JunctionScene({
       </g>
 
       <g aria-hidden="true">
-        {model.flows.map((flow, i) => (
-          <path
-            key={i}
-            d={flow.d}
-            className={`flow flow-${flow.kind}`}
-            markerEnd={flow.head ? `url(#${arrow}-${flow.kind})` : undefined}
-          />
-        ))}
+        {showTraffic &&
+          model.flows.map((flow, i) => (
+            <path
+              key={i}
+              d={flow.d}
+              className={`flow flow-${flow.kind}`}
+              markerEnd={flow.head ? `url(#${arrow}-${flow.kind})` : undefined}
+            />
+          ))}
       </g>
 
       <g aria-hidden="true">
@@ -284,7 +291,7 @@ export function JunctionScene({
           ))}
       </g>
 
-      {!still && annotation === "priority" && (
+      {!still && showAnnotations && annotation === "priority" && (
         <g aria-hidden="true" className="scene-order">
           {model.order.map((mark, i) => (
             <g key={i}>
@@ -298,6 +305,7 @@ export function JunctionScene({
       )}
 
       {!still &&
+        showAnnotations &&
         annotation === "markings" &&
         model.badges.map((badge) => (
           <g

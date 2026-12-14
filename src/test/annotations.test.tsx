@@ -25,6 +25,55 @@ vi.mock("@/components/StreetView", () => ({
 }));
 
 describe("Detail annotation tabs", () => {
+  it("independently hides annotations and traffic in both views without hiding road markings", () => {
+    const lesson = lessons[0];
+    if (!lesson) throw new Error("Missing first lesson");
+    const data = JSON.parse(
+      readFileSync(`public/junctions/${lesson.junction.id}.json`, "utf8"),
+    ) as JunctionData;
+    const client = new QueryClient();
+    client.setQueryData(["junction", lesson.junction.id], data);
+    const { container } = render(
+      <QueryClientProvider client={client}>
+        <Dialog open>
+          <JunctionBody junction={lesson.junction} />
+        </Dialog>
+      </QueryClientProvider>,
+    );
+    const annotations = screen.getByRole("switch", { name: "Annotations" });
+    const traffic = screen.getByRole("switch", { name: "Traffic" });
+    const check = (letters: boolean, flows: boolean) => {
+      const views = container.querySelectorAll("svg[aria-label^='Drawing of']");
+      expect(views).toHaveLength(2);
+      for (const view of views) {
+        expect(view.querySelectorAll(".scene-badge").length > 0).toBe(letters);
+        expect(view.querySelectorAll(".flow").length > 0).toBe(flows);
+        expect(view.querySelectorAll(".scene-teeth").length).toBeGreaterThan(0);
+      }
+    };
+    check(true, true);
+    fireEvent.click(annotations);
+    expect(annotations).not.toBeChecked();
+    expect(traffic).toBeChecked();
+    check(false, true);
+    fireEvent.click(traffic);
+    check(false, false);
+    fireEvent.click(annotations);
+    check(true, false);
+    fireEvent.mouseDown(screen.getByRole("tab", { name: "Priority" }), {
+      button: 0,
+      ctrlKey: false,
+    });
+    expect(container.querySelectorAll(".scene-order text").length).toBeGreaterThan(0);
+    fireEvent.click(annotations);
+    expect(container.querySelectorAll(".scene-order text")).toHaveLength(0);
+    expect(screen.getByRole("heading", { name: "Who goes first" })).toBeVisible();
+    fireEvent.click(traffic);
+    check(false, true);
+    fireEvent.click(annotations);
+    expect(container.querySelectorAll(".scene-order text").length).toBeGreaterThan(0);
+  });
+
   it("switches letter callouts and priority numbers together in drawing and map, keeping street details and real markings", () => {
     const lesson = lessons[0];
     if (!lesson) throw new Error("Missing first lesson");

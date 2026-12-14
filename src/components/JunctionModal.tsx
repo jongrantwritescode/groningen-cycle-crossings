@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 
 import { JunctionScene, type Annotation } from "@/components/JunctionScene";
 import { DrawingOrStreetView } from "@/components/StreetView";
@@ -13,6 +13,8 @@ import {
 } from "@/components/ui/dialog";
 import { backButton } from "@/components/MoreModal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
+import { useVisitedProgress } from "@/hooks/use-visited-progress";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
@@ -50,6 +52,13 @@ export function JunctionBody({
 }) {
   const [active, setActive] = useState<PartId | null>(null);
   const [annotation, setAnnotation] = useState<Annotation>("markings");
+  const [showAnnotations, setShowAnnotations] = useState(true);
+  const [showTraffic, setShowTraffic] = useState(true);
+  const controlsId = useId();
+  const { visit, saveFailed } = useVisitedProgress();
+  useEffect(() => {
+    visit(junction.id);
+  }, [junction.id, visit]);
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["junction", junction.id],
     queryFn: () => fetchJunction(junction.id),
@@ -64,6 +73,35 @@ export function JunctionBody({
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border bg-card px-3 py-2.5">
+          <label
+            htmlFor={`${controlsId}-annotations`}
+            className="flex items-center gap-2 text-sm font-semibold"
+          >
+            <Switch
+              id={`${controlsId}-annotations`}
+              checked={showAnnotations}
+              onCheckedChange={setShowAnnotations}
+            />
+            Annotations
+          </label>
+          <label
+            htmlFor={`${controlsId}-traffic`}
+            className="flex items-center gap-2 text-sm font-semibold"
+          >
+            <Switch
+              id={`${controlsId}-traffic`}
+              checked={showTraffic}
+              onCheckedChange={setShowTraffic}
+            />
+            Traffic
+          </label>
+        </div>
+        {saveFailed && (
+          <p role="status" className="mb-3 text-xs text-muted-foreground">
+            This browser couldn't save this explored junction for your next visit.
+          </p>
+        )}
         <DrawingOrStreetView
           lat={junction.lat}
           lng={junction.lng}
@@ -74,8 +112,10 @@ export function JunctionBody({
                   <JunctionScene
                     model={model}
                     name={junction.name}
-                    active={annotation === "markings" ? active : null}
+                    active={showAnnotations && annotation === "markings" ? active : null}
                     annotation={annotation}
+                    showAnnotations={showAnnotations}
+                    showTraffic={showTraffic}
                     overlay
                   />
                 ),
@@ -87,8 +127,10 @@ export function JunctionBody({
             <JunctionScene
               model={model}
               name={junction.name}
-              active={annotation === "markings" ? active : null}
+              active={showAnnotations && annotation === "markings" ? active : null}
               annotation={annotation}
+              showAnnotations={showAnnotations}
+              showTraffic={showTraffic}
               onActivate={setActive}
             />
           ) : (
