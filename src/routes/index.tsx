@@ -120,7 +120,7 @@ function Index() {
   const lines = useMemo<MapLine[]>(
     () =>
       bikeLayer
-        ? [{ id: "bike-space", tone: "bike", weight: 2, opacity: 0.75, paths: bikeLayer }]
+        ? [{ id: "bike-space", tone: "bike", weight: 2, opacity: 0.5, paths: bikeLayer }]
         : [],
     [bikeLayer],
   );

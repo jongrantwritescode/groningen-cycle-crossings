@@ -222,7 +222,7 @@ function Plan() {
   const lines = useMemo<MapLine[]>(() => {
     const out: MapLine[] = [];
     if (bikeLayer)
-      out.push({ id: "bike-space", tone: "bike", weight: 2, opacity: 0.6, paths: bikeLayer });
+      out.push({ id: "bike-space", tone: "bike", weight: 2, opacity: 0.5, paths: bikeLayer });
     if (route) {
       out.push({ id: "edge", tone: "outline", weight: 10, paths: [route.path] });
       const shared = route.stretches.filter((s) => s.space === "road").map((s) => s.path);
