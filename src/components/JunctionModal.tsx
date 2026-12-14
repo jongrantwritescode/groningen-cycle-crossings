@@ -73,30 +73,6 @@ export function JunctionBody({
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border bg-card px-3 py-2.5">
-          <label
-            htmlFor={`${controlsId}-annotations`}
-            className="flex items-center gap-2 text-sm font-semibold"
-          >
-            <Switch
-              id={`${controlsId}-annotations`}
-              checked={showAnnotations}
-              onCheckedChange={setShowAnnotations}
-            />
-            Annotations
-          </label>
-          <label
-            htmlFor={`${controlsId}-traffic`}
-            className="flex items-center gap-2 text-sm font-semibold"
-          >
-            <Switch
-              id={`${controlsId}-traffic`}
-              checked={showTraffic}
-              onCheckedChange={setShowTraffic}
-            />
-            Traffic
-          </label>
-        </div>
         {saveFailed && (
           <p role="status" className="mb-3 text-xs text-muted-foreground">
             This browser couldn't save this explored junction for your next visit.
@@ -122,6 +98,36 @@ export function JunctionBody({
               }
             : {})}
           name={junction.name}
+          controls={
+            <div
+              role="group"
+              aria-label="Overlay visibility"
+              className="mb-3 grid w-full grid-cols-2 gap-3 py-1"
+            >
+              <label
+                htmlFor={`${controlsId}-annotations`}
+                className="flex items-center justify-between gap-2 text-sm font-semibold"
+              >
+                <Switch
+                  id={`${controlsId}-annotations`}
+                  checked={showAnnotations}
+                  onCheckedChange={setShowAnnotations}
+                />
+                Annotations
+              </label>
+              <label
+                htmlFor={`${controlsId}-traffic`}
+                className="flex items-center justify-between gap-2 text-sm font-semibold"
+              >
+                <Switch
+                  id={`${controlsId}-traffic`}
+                  checked={showTraffic}
+                  onCheckedChange={setShowTraffic}
+                />
+                Traffic
+              </label>
+            </div>
+          }
         >
           {model ? (
             <JunctionScene

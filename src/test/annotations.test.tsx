@@ -13,11 +13,14 @@ vi.mock("@/components/StreetView", () => ({
   DrawingOrStreetView: ({
     children,
     mapOverlay,
+    controls,
   }: {
     children: ReactNode;
     mapOverlay: ReactNode;
+    controls?: ReactNode;
   }) => (
     <div>
+      {controls}
       {children}
       {mapOverlay}
     </div>
