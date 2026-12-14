@@ -11,7 +11,7 @@ The site has four tabs:
 - **Planning** (`/plan`): plans a bike route between two junctions or addresses and lists the bike lanes and the junction drawings along the way. Routes can be saved in the browser.
 - **Resources** (`/resources`): links to outside material about cycling in the Netherlands.
 
-Each junction opens in a pop-up with three views of the same square area around the junction: a drawing, a Google map with the drawing laid over it, and Google Street View, which starts facing north. The drawing shows road markings, traffic flow, and numbers that show who goes first.
+Each junction opens in a pop-up with three views of the same square area around the junction: a drawing, a map or aerial photo with the drawing laid over it, and Google Street View, which starts facing north. The drawing shows road markings, traffic flow, and numbers that show who goes first.
 
 The site is in twelve languages: English, Dutch, German, Papiamentu, Simplified Chinese, Romanian, Italian, Turkish, Bulgarian, Spanish, Greek and French.
 
@@ -34,7 +34,7 @@ Other scripts:
 | `npm run lint`    | Checks the code with ESLint      |
 | `npm run format`  | Formats the code with Prettier   |
 
-The maps and Street View need a browser key for the Google Maps API. The site reads the key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Without a key, the maps don't show, but the drawings, the steps, the list of junctions beside the map and the route planner still work.
+The maps need no key. They use Leaflet with the free base map and aerial photos of PDOK, a public map service of the Dutch government. Only Street View needs a key: a browser key for the Google Maps API. The site reads that key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Without the key, Street View shows a link to Google Maps instead, and the rest of the site still works.
 
 ## How the code is organised
 
@@ -78,7 +78,7 @@ All of the street data comes from one OpenStreetMap download of Groningen. To re
 
 ## Data and licences
 
-Street data © OpenStreetMap contributors, available under the Open Database Licence (ODbL). The drawing pop-up shows this credit, as the licence requires. Address search uses the public PDOK service of the Dutch government.
+Street data © OpenStreetMap contributors, available under the Open Database Licence (ODbL). The drawing pop-up shows this credit, as the licence requires. The base map and aerial photos come from PDOK (© Kadaster and Beeldmateriaal Nederland), and address search also uses PDOK.
 
 Fietswijs is a learning aid, not an official source and not legal advice. On the street, always follow the actual signs, lights and road markings.
 
