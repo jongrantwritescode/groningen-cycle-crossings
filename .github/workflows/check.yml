@@ -27,13 +27,17 @@ jobs:
           LINT_BASE: origin/${{ github.base_ref }}
 
   # Puts main online at fiets-wijs.nl on Cloudflare Workers once the checks pass.
-  # It skips its steps until the repository has the secrets CLOUDFLARE_API_TOKEN and
-  # CLOUDFLARE_ACCOUNT_ID: see "Deploying" in the README. A job's `if` can't read secrets,
-  # so the first step checks for them instead.
+  # Its secrets live in the `prod` environment, which only this job names. It skips its
+  # steps until prod has the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID: see
+  # "Deploying" in the README. A job's `if` can't read secrets, so the first step checks
+  # for them instead.
   deploy:
     needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment:
+      name: prod
+      url: https://fiets-wijs.nl
     # One deploy at a time, in the order of the pushes.
     concurrency:
       group: deploy-cloudflare
@@ -48,7 +52,7 @@ jobs:
           if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Not deploying: add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see Deploying in the README)."
+            echo "::notice::Not deploying: add the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the prod environment (see Deploying in the README)."
           fi
       - if: steps.cloudflare.outputs.ready == 'true'
         uses: actions/checkout@v4
