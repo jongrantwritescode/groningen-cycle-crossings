@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Persist Annotations and Traffic choices across detail pop-ups and refreshes in local storage.
+
 - [x] Add breathing room between Remember and the lesson action buttons.
 
 - [x] Save completed-step and explored-junction progress in local storage across refreshes and page visits.

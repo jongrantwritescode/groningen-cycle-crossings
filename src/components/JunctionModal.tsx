@@ -15,6 +15,7 @@ import { backButton } from "@/components/MoreModal";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { useVisitedProgress } from "@/hooks/use-visited-progress";
+import { useOverlayPreferences } from "@/hooks/use-overlay-preferences";
 import { PriorityDiamond } from "@/components/PriorityDiamond";
 import { fetchJunction, type JunctionSummary } from "@/lib/junctions";
 import { kinds, parts, type PartId } from "@/lib/rules";
@@ -52,8 +53,9 @@ export function JunctionBody({
 }) {
   const [active, setActive] = useState<PartId | null>(null);
   const [annotation, setAnnotation] = useState<Annotation>("markings");
-  const [showAnnotations, setShowAnnotations] = useState(true);
-  const [showTraffic, setShowTraffic] = useState(true);
+  const { preferences, change, saveFailed: overlaySaveFailed } = useOverlayPreferences();
+  const showAnnotations = preferences.annotations;
+  const showTraffic = preferences.traffic;
   const controlsId = useId();
   const { visit, saveFailed } = useVisitedProgress();
   useEffect(() => {
@@ -73,6 +75,11 @@ export function JunctionBody({
   return (
     <div className="grid gap-0 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
       <div className="bg-muted p-4 sm:p-6">
+        {overlaySaveFailed && (
+          <p role="status" className="mb-3 text-xs text-muted-foreground">
+            This browser couldn't save your switch choices for other pop-ups or your next visit.
+          </p>
+        )}
         {saveFailed && (
           <p role="status" className="mb-3 text-xs text-muted-foreground">
             This browser couldn't save this explored junction for your next visit.
@@ -111,7 +118,7 @@ export function JunctionBody({
                 <Switch
                   id={`${controlsId}-annotations`}
                   checked={showAnnotations}
-                  onCheckedChange={setShowAnnotations}
+                  onCheckedChange={(enabled) => change("annotations", enabled)}
                 />
                 Annotations
               </label>
@@ -122,7 +129,7 @@ export function JunctionBody({
                 <Switch
                   id={`${controlsId}-traffic`}
                   checked={showTraffic}
-                  onCheckedChange={setShowTraffic}
+                  onCheckedChange={(enabled) => change("traffic", enabled)}
                 />
                 Traffic
               </label>
