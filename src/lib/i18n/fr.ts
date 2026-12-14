@@ -95,7 +95,7 @@ export const fr: Messages = {
     numbersStep: "Les numéros du dessin indiquent où se trouve chacun.",
     numbersTeeth: "Les numéros du dessin l’indiquent à chaque rangée de dents de requin.",
     drawingCredit:
-      "Le nord est en haut. Les flèches animées indiquent le sens de circulation ; le vélo jaune, c’est vous, et les voitures sont des exemples, pas la circulation en temps réel. Dessiné d’après la configuration réelle des rues ; les marquages absents des données cartographiques n’apparaissent pas. ©",
+      "Le nord est en haut. Les pointillés animés indiquent le sens de circulation ; le vélo jaune, c’est vous, et les voitures sont des exemples, pas la circulation en temps réel. Dessiné d’après la configuration réelle des rues ; les marquages absents des données cartographiques n’apparaissent pas. ©",
     osmContributors: "les contributeurs d’OpenStreetMap",
     drawingOf: "Dessin de {name}",
     sceneYou: "Vous",

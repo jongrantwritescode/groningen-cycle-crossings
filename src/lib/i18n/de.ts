@@ -95,7 +95,7 @@ export const de: Messages = {
     numbersStep: "Die Zahlen in der Zeichnung zeigen, wo sich jeder befindet.",
     numbersTeeth: "Die Zahlen in der Zeichnung zeigen dies an jeder Reihe Haifischzähne.",
     drawingCredit:
-      "Norden ist oben. Bewegte Pfeile zeigen die Fahrtrichtung; das gelbe Fahrrad bist du, und die Autos sind Beispiele, kein Live-Verkehr. Nach dem echten Straßenverlauf gezeichnet; Markierungen, die in den Kartendaten nicht erfasst sind, erscheinen nicht. ©",
+      "Norden ist oben. Bewegte Strichlinien zeigen die Fahrtrichtung; das gelbe Fahrrad bist du, und die Autos sind Beispiele, kein Live-Verkehr. Nach dem echten Straßenverlauf gezeichnet; Markierungen, die in den Kartendaten nicht erfasst sind, erscheinen nicht. ©",
     osmContributors: "OpenStreetMap-Mitwirkende",
     drawingOf: "Zeichnung von {name}",
     sceneYou: "Du",

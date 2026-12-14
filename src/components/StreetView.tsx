@@ -274,7 +274,7 @@ export function DrawingOrStreetView({
 }: {
   lat: number;
   lng: number;
-  /** the drawing's arrows, markings, letters and numbers, laid over the map when the two match */
+  /** the drawing's traffic lines, markings, letters and numbers, laid over the map when the two match */
   mapOverlay?: ReactNode;
   /** half the width of ground the drawing shows, in metres */
   radius?: number;
