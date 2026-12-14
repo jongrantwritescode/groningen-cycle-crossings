@@ -76,8 +76,9 @@ function Resources() {
           <p>
             Fietswijs is an independent learning project. It is not affiliated with, endorsed by,
             sponsored by or otherwise connected to the University of Twente, Verkeerswijzer
-            Groningen, or any other organisation or person whose material is listed or linked on
-            this page, and none of them has reviewed or approved Fietswijs.
+            Groningen, International Welcome Center North (IWCN), or any other organisation or
+            person whose material is listed or linked on this page, and none of them has reviewed or
+            approved Fietswijs.
           </p>
           <p>
             All linked material, including its text, illustrations, names and logos, is the property

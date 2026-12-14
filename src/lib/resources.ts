@@ -17,6 +17,15 @@ export type Resource = {
 
 export const resources: Resource[] = [
   {
+    title: "FietsFriend: cycling with confidence",
+    description:
+      "IWCN’s FietsFriend initiative helps people learn to cycle, understand Dutch road rules and discover the city by bike. Visit their page for FietsFriend Festival information and how to ask about one-on-one biking lessons.",
+    publisher: "International Welcome Center North (IWCN)",
+    format: "Cycling initiative and lessons",
+    action: "Explore FietsFriend",
+    url: "https://iwcn.nl/about-us/our-integration-programs/fietsfriend/",
+  },
+  {
     title: "Traffic in the Netherlands: safe walking and cycling",
     dutch: "Verkeer in Nederland: veilig lopen en fietsen",
     description:
