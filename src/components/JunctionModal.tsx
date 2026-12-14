@@ -106,7 +106,7 @@ export function JunctionBody({
             >
               <label
                 htmlFor={`${controlsId}-annotations`}
-                className="flex items-center justify-between gap-2 text-sm font-semibold"
+                className="flex items-center gap-2 text-sm font-semibold"
               >
                 <Switch
                   id={`${controlsId}-annotations`}
@@ -117,7 +117,7 @@ export function JunctionBody({
               </label>
               <label
                 htmlFor={`${controlsId}-traffic`}
-                className="flex items-center justify-between gap-2 text-sm font-semibold"
+                className="flex items-center gap-2 text-sm font-semibold"
               >
                 <Switch
                   id={`${controlsId}-traffic`}

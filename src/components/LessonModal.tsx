@@ -60,7 +60,7 @@ export function LessonModal({
             junction={lesson.junction}
             step={text}
             footer={
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                 <Button
                   variant="outline"
                   onClick={onMore}

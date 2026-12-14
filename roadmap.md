@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add breathing room between Remember and the lesson action buttons.
+
 - [x] Save completed-step and explored-junction progress in local storage across refreshes and page visits.
 
 - [x] Add independent Annotations and Traffic switches to junction and lesson pop-ups; check both Drawing and Map.
