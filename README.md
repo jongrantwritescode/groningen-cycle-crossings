@@ -34,7 +34,7 @@ Other scripts:
 | `npm run lint`    | Checks the code with ESLint      |
 | `npm run format`  | Formats the code with Prettier   |
 
-The maps need no key. They use Leaflet with the free base map and aerial photos of PDOK, a public map service of the Dutch government. Only Street View needs a key: a browser key for the Google Maps API. The site reads that key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Without the key, Street View shows a link to Google Maps instead, and the rest of the site still works.
+The maps need no key. They use Leaflet with the free base map and aerial photos of PDOK, a public map service of the Dutch government. Only Street View needs a key: a browser key for the Google Maps API. The site reads that key from the environment variable `VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, for example from a `.env` file. Git ignores `.env`, so a key that you put there stays on your own computer. Without the key, Street View shows a link to Google Maps instead, and the rest of the site still works.
 
 ## How the code is organised
 
@@ -86,9 +86,9 @@ Until the setup is done, GitHub skips the `deploy` step, and the checks still pa
 1. **Put the domain on Cloudflare.** Make a free Cloudflare account and add fiets-wijs.nl as a domain, on the Free plan. At the company where you bought the domain (the registrar), replace its nameservers (the servers that tell browsers where to find the domain) with the two that Cloudflare shows. Wait until Cloudflare says that the domain is active, which can take up to a day.
 2. **Delete the old records for fiets-wijs.nl and www.** DNS records are the entries that tell browsers which server to use for each name, such as `fiets-wijs.nl` or `www`. In Cloudflare, open fiets-wijs.nl, then DNS → Records. Delete each record whose Type is A, AAAA or CNAME and whose Name is `fiets-wijs.nl` or `www`. Cloudflare copied these records from your old nameservers, and it can't attach the Worker to a name that already has an A, AAAA or CNAME record.
 3. **Make an API token**, a password that lets GitHub put the site on your Cloudflare account. In Cloudflare, open My Profile → API Tokens and create a token from the "Edit Cloudflare Workers" template. Under "Zone Resources" (Cloudflare calls a domain a zone), choose fiets-wijs.nl. Copy the token when Cloudflare shows it. Cloudflare shows it only once, and you need it in step 4.
-4. **Give GitHub the token and your account ID.** In the repository on GitHub, open Settings → Secrets and variables → Actions. GitHub hides a secret once it's saved, but a variable stays readable, so the token goes in a secret and the account ID in a variable.
-   - On the Secrets tab, add a secret named `CLOUDFLARE_API_TOKEN` that holds the token.
-   - On the Variables tab, add a variable named `CLOUDFLARE_ACCOUNT_ID` that holds your account ID. It's the long code that follows `dash.cloudflare.com/` in the address bar when you're signed in to Cloudflare.
+4. **Give GitHub the token and your account ID, as two secrets.** In the repository on GitHub, open Settings → Secrets and variables → Actions, and stay on the Secrets tab. GitHub hides a secret once it's saved, so nobody can read either value on GitHub.
+   - Add a secret named `CLOUDFLARE_API_TOKEN` that holds the token.
+   - Add a secret named `CLOUDFLARE_ACCOUNT_ID` that holds your account ID. It's the long code that follows `dash.cloudflare.com/` in the address bar when you're signed in to Cloudflare.
 5. **Deploy.** Run the `Check` workflow by hand (on GitHub, Actions → Check → Run workflow, then the green Run workflow button in the box that opens), or wait for the next change to reach the main branch, for example from Lovable. The first run connects fiets-wijs.nl and www.fiets-wijs.nl to the Worker, and Cloudflare sets up HTTPS for both. When the run shows a green tick, open https://fiets-wijs.nl to check that the site is there.
 
 If the run shows a red cross, open it and read the message under the `deploy` step. If that message is about permission for the domain, go back to My Profile → API Tokens in Cloudflare, edit the token, add one more permission, and choose Zone, DNS and Edit in its three lists. Then run the workflow again, as in step 5.
@@ -97,11 +97,11 @@ The Worker uses Cloudflare's free plan for Workers, which is separate from the d
 
 ### Street View on fiets-wijs.nl
 
-Street View on fiets-wijs.nl may need a Google Maps key of your own. Unless you add a key of your own, the site on fiets-wijs.nl uses the Google Maps key that Lovable supplies (`VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY`, see "Running it locally"), and that key may work only on Lovable's own web addresses. Without a key that works, the rest of the site still works, but Street View shows only an "Open in Google Maps" link. To check, open a junction on fiets-wijs.nl after step 5 and switch to Street view. If you see only that link, add a key of your own:
+Street View on fiets-wijs.nl needs a Google Maps key of your own. The repository has no `.env` file, so GitHub builds the site without the key that Lovable supplies. Without a key, the rest of the site still works, but Street View shows only an "Open in Google Maps" link. To add a key of your own:
 
 1. In the Google Cloud console (console.cloud.google.com), make a project and add a billing account to it (your payment details). Then open APIs & Services → Library, find the Maps JavaScript API and click Enable. Google charges for Street View only after a set number of free views each month; Google's Maps pricing page gives the number.
 2. In APIs & Services → Credentials, create an API key. Under "Application restrictions", choose "Websites" and add `https://fiets-wijs.nl/*` and `https://www.fiets-wijs.nl/*`. Under "API restrictions", allow only the Maps JavaScript API.
-3. Add the key as a secret named `GOOGLE_MAPS_BROWSER_KEY`, in the same place as the Cloudflare token (step 4 under "Deploying"). Then deploy again, as in step 5 above. From then on, each time GitHub puts the site online, it uses your key instead of the key from Lovable.
+3. Add the key as a secret named `GOOGLE_MAPS_BROWSER_KEY`, in the same place as the Cloudflare token (step 4 under "Deploying"). Then deploy again, as in step 5 above. From then on, each time GitHub puts the site online, it uses your key.
 
 Every visitor's browser receives the key, as with any Maps key, so the two web addresses that you added under "Application restrictions" are what stop other sites from using it.
 
