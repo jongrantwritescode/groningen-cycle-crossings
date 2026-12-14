@@ -1,10 +1,15 @@
+import { bg } from "./bg";
 import { de } from "./de";
 import { el } from "./el";
 import { en, type Messages } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
+import { it } from "./it";
 import { nl } from "./nl";
+import { pap } from "./pap";
+import { ro } from "./ro";
 import { tr } from "./tr";
+import { zh } from "./zh";
 
 export type { Messages } from "./en";
 
@@ -12,16 +17,34 @@ export type { Messages } from "./en";
 export const languages = [
   { code: "en", name: "English" },
   { code: "nl", name: "Nederlands" },
-  { code: "fr", name: "Français" },
   { code: "de", name: "Deutsch" },
+  { code: "pap", name: "Papiamentu" },
+  { code: "zh", name: "中文（简体）" },
+  { code: "ro", name: "Română" },
+  { code: "it", name: "Italiano" },
+  { code: "tr", name: "Türkçe" },
+  { code: "bg", name: "Български" },
   { code: "es", name: "Español" },
   { code: "el", name: "Ελληνικά" },
-  { code: "tr", name: "Türkçe" },
+  { code: "fr", name: "Français" },
 ] as const;
 
 export type Language = (typeof languages)[number]["code"];
 
-export const messages: Record<Language, Messages> = { en, nl, fr, de, es, el, tr };
+export const messages: Record<Language, Messages> = {
+  en,
+  nl,
+  de,
+  pap,
+  zh,
+  ro,
+  it,
+  tr,
+  bg,
+  es,
+  el,
+  fr,
+};
 
 export function isLanguage(value: unknown): value is Language {
   return languages.some((l) => l.code === value);
