@@ -98,10 +98,11 @@ function Marking({ mark, scale }: { mark: CrossMark; scale: number }) {
     );
   }
   // shark teeth: points face the traffic that has to give way
-  const base = Math.max(1.1 * scale, 8);
+  // Fit three teeth even across narrow bike lanes, without extending the mapped row.
+  const count = 3;
+  const base = Math.min(Math.max(1.1 * scale, 8), (mark.to - mark.from) / 3.6);
   const long = Math.max(1.6 * scale, 11);
   const step = base * 1.3;
-  const count = Math.max(1, Math.floor((mark.to - mark.from - base * 0.3) / step));
   const start = mark.from + (mark.to - mark.from - (count * step - base * 0.3)) / 2;
   return (
     <g

@@ -44,13 +44,19 @@ export function SiteHeader({
   const look = (name: SiteTab) => cn(tab, active === name ? tabOn : tabOff);
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 bg-primary px-4 py-3 text-primary-foreground sm:px-6">
-      <div className="flex min-w-0 items-center gap-3">
+      <Link
+        to="/"
+        search={{}}
+        onClick={onNavigate}
+        aria-label="Fietswijs home"
+        className="flex min-w-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
         <Logo />
         <div className="min-w-0">
           <p className="font-display text-xl font-extrabold leading-none">Fietswijs</p>
           <p className="truncate text-xs opacity-85">Bike-wise in Groningen</p>
         </div>
-      </div>
+      </Link>
 
       <nav
         aria-label="Views"

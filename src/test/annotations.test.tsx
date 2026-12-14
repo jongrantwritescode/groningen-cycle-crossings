@@ -57,6 +57,9 @@ describe("Detail annotation tabs", () => {
         expect(drawing.querySelectorAll(".scene-badge").length > 0).toBe(mode === "markings");
         expect(drawing.querySelectorAll(".scene-order text").length > 0).toBe(mode === "priority");
         expect(drawing.querySelectorAll(".scene-teeth").length).toBeGreaterThan(0);
+        for (const row of drawing.querySelectorAll(".scene-teeth")) {
+          expect(row.querySelectorAll("polygon")).toHaveLength(3);
+        }
       }
       expect(screen.getByText(`${lesson.junction.name}.`)).toBeVisible();
       expect(screen.getByText(lesson.intro, { exact: false })).toBeVisible();

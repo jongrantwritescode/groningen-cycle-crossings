@@ -155,6 +155,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
   const strokes: Stroke[] = [];
   const flows: FlowLine[] = [];
   const tracks: { pts: readonly Pt[]; kind: "bike" | "car" }[] = [];
+  const crossings: { a: Pt; b: Pt; half: number }[] = [];
   const candidates = new Map<PartId, Pt[]>();
   const labelBest = new Map<string, { pts: Pt[]; len: number; half: number }>();
 
@@ -189,6 +190,11 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
       continue;
     }
     if (w.k === "zebra") {
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1];
+        const b = pts[i];
+        if (a && b) crossings.push({ a, b, half: width / 2 });
+      }
       strokes.push({
         part,
         d,
@@ -304,16 +310,94 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     note(part, [p]);
   }
 
-  const labels: Label[] = [...labelBest.entries()]
+  // Keep the entire annotation circle clear of painted features, not just their centre.
+  const clearPaint = (p: Pt, radius: number) => {
+    const gap = radius + 4;
+    for (const { a, b, half } of crossings) {
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const t = Math.max(
+        0,
+        Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)),
+      );
+      if (Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy) <= half + gap) return false;
+    }
+    for (const m of marks) {
+      const a = (m.angle * Math.PI) / 180;
+      const dx = p[0] - m.x;
+      const dy = p[1] - m.y;
+      const along = dx * Math.cos(a) + dy * Math.sin(a);
+      const across = -dx * Math.sin(a) + dy * Math.cos(a);
+      const start =
+        m.type === "teeth"
+          ? -Math.max(1.6 * s, 11)
+          : m.type === "box"
+            ? 0
+            : -Math.max((m.type === "zebra" ? 1.5 : 0.3) * s, 2);
+      const end = m.type === "box" ? Math.max(4.5 * s, 20) : m.type === "teeth" ? 0 : -start;
+      const xGap = Math.max(start - along, 0, along - end);
+      const yGap = Math.max(m.from - across, 0, across - m.to);
+      if (Math.hypot(xGap, yGap) <= gap) return false;
+    }
+    return signals.every(([x, y]) => Math.hypot(p[0] - x, p[1] - y) > gap + 14);
+  };
+  // Reserve the text's centred run on its path, including its height and halo.
+  const labelSpace: Pt[] = [];
+  const labels: Label[] = [];
+  for (const [text, { pts, half }] of [...labelBest.entries()]
     .sort((a, b) => b[1].len - a[1].len)
-    .slice(0, 4)
-    .map(([text, { pts, half }], i) => {
-      const first = pts[0];
-      const last = pts[pts.length - 1];
-      const leftToRight = !first || !last || last[0] >= first[0];
-      const line = offset(leftToRight ? pts : [...pts].reverse(), -(half + 9));
-      return { id: `street-label-${i}`, d: toPath(line), text };
-    });
+    .slice(0, 4)) {
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const ordered = !first || !last || last[0] >= first[0] ? pts : [...pts].reverse();
+    for (const side of [-1, 1]) {
+      let placed = false;
+      for (const extra of [9, 27, 45, 63, 81]) {
+        const line = offset(ordered, side * (half + extra));
+        const run = samples(line, 6);
+        const middle = length(line) / 2;
+        const textPoints = run
+          .filter((_, i) => Math.abs(3 + i * 6 - middle) <= text.length * 4 + 8)
+          .map(({ p }) => p);
+        if (
+          !textPoints.length ||
+          !textPoints.every(
+            (p) =>
+              inView(p, 12) &&
+              clearPaint(p, 10) &&
+              labelSpace.every(([x, y]) => Math.hypot(x - p[0], y - p[1]) > 22),
+          )
+        )
+          continue;
+        labels.push({ id: `street-label-${labels.length}`, d: toPath(line), text });
+        labelSpace.push(...textPoints);
+        placed = true;
+        break;
+      }
+      if (placed) break;
+    }
+  }
+  const clearAnnotation = (p: Pt, radius: number) =>
+    clearPaint(p, radius) &&
+    labelSpace.every(([x, y]) => Math.hypot(x - p[0], y - p[1]) > radius + 14);
+  const besidePaint = (origin: Pt, radius: number, occupied: readonly Pt[]): Pt => {
+    const free = (p: Pt) =>
+      inView(p, radius + 4) &&
+      clearAnnotation(p, radius) &&
+      occupied.every(([x, y]) => Math.hypot(p[0] - x, p[1] - y) > radius * 2 + 8);
+    if (free(origin)) return origin;
+    for (let distance = 24; distance <= 240; distance += 12) {
+      for (let i = 0; i < 16; i++) {
+        const angle = (i * Math.PI) / 8;
+        const p: Pt = [
+          origin[0] + distance * Math.cos(angle),
+          origin[1] + distance * Math.sin(angle),
+        ];
+        if (free(p)) return p;
+      }
+    }
+    return origin;
+  };
 
   // one lettered badge per kind of thing, spread out so they don't pile up
   const badges: Badge[] = [];
@@ -351,6 +435,11 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
       x += (dx / len) * 22;
       y += (dy / len) * 22;
     }
+    [x, y] = besidePaint(
+      [x, y],
+      13,
+      badges.map((b): Pt => [b.x, b.y]),
+    );
     badges.push({ part, letter: String.fromCharCode(65 + badges.length), x, y });
   }
 
@@ -400,6 +489,13 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     }
   }
 
+  const placedOrder: Pt[] = [];
+  for (const mark of order) {
+    const p = besidePaint([mark.x, mark.y], 11, placedOrder);
+    [mark.x, mark.y] = p;
+    placedOrder.push(p);
+  }
+
   // Cartoon road users, each on a real flow line and heading for the junction: the visitor's own
   // bike coming up from the bottom of the drawing where it can, and up to three cars.
   const actors: Actor[] = [];
@@ -416,6 +512,7 @@ export function buildScene(j: JunctionData, spots?: [number, number][][]): Scene
     );
   const free = (p: Pt, gap: number, letterGap = 30) =>
     badges.every((b) => Math.hypot(b.x - p[0], b.y - p[1]) > letterGap) &&
+    labelSpace.every(([x, y]) => Math.hypot(x - p[0], y - p[1]) > 30) &&
     // a bike box is small: nothing may park on top of it
     marks.every((m) => m.type !== "box" || Math.hypot(m.x - p[0], m.y - p[1]) > 44) &&
     order.every((o) => Math.hypot(o.x - p[0], o.y - p[1]) > 28) &&
